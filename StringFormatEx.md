@@ -1,0 +1,1 @@
+For usage information, see http://www.codeproject.com/KB/string/Custom_Formatting.aspx
