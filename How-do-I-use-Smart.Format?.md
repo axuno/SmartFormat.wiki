@@ -1,4 +1,4 @@
-StringFormatEx is a full replacement for String.Format.  Therefore, it can be used in place of String.Format in your existing code.
+Smart.Format is a full replacement for String.Format.  Therefore, it can be used in place of String.Format in your existing code.
 
 If you aren't familiar with String.Format, here is the run-down:
 String.Format is a function that converts data into a string, based on a template.  It inputs a template, followed by a list of arguments.  A simple example would be:
