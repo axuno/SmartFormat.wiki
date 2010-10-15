@@ -1,7 +1,7 @@
 First of all, there are 2 types of plugins: _Source plugins_ and _Formatter plugins_.
 Source plugins are applied to the selector strings of a placeholder, and Formatter plugins are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [format string terminology](format string terminology).
 
-Let's create a Formatter plugin.  This plugin will override the formatting of boolean values, so that instead of outputting "True" or "False", they will output "Yes" or "No".
+Let's create a Formatter plugin.  This plugin will override the formatting of boolean values, so that instead of outputting `"True"` or `"False"`, they will output `"Yes"` or `"No"`.
 
 To begin, let's create a class that implements `IFormatterPlugin`.
 <pre>public class BooleanFormatterPlugin : IFormatterPlugin
@@ -11,7 +11,7 @@ To begin, let's create a class that implements `IFormatterPlugin`.
     }
 }</pre>
 
-First, we need to check if the current object being formatted is a `boolean`.  If it isn't, we just `return` and that's it.
+First, we need to check if the current object being formatted is a `boolean`.  If it isn't, we just `return;` and that's it.
 <pre>        if (!current is bool) return; </pre>
 Next, we will determine our output:
 <pre>        string outputText;
@@ -68,7 +68,7 @@ Here's an example of how to do that:
     
     Assert.AreEqual(expected, actual);
 }
-<pre>
+</pre>
 
 That's all there is to a simple plugin!
 
