@@ -1,7 +1,13 @@
+# What is SmartFormat?
+
 **SmartFormat** is a string composition tool for .NET that allows you to easily compose natural-language text from data.
 
-It uses a familiar and easy to learn **template** syntax, replacing and enhancing .NET's built-in `String.Format`.  A simple example: <pre>Smart.Format("User {0} is {1} years old and he has {2} friends.", user.Name, user.Age, user.Friends.Count)</pre>
+# How can I use it in my code?
+
+SmartFormat uses a familiar and easy to learn **template** syntax, replacing and enhancing .NET's built-in `String.Format`.  A simple example: <pre>Smart.Format("User {0} is {1} years old and he has {2} friends.", user.Name, user.Age, user.Friends.Count)</pre>
 would result in `User Scott is 28 years old and he has 1 friends.`
+
+# What features does it have?
 
 `String.Format` has many shortcomings, but `Smart.Format` aims to replace it by boasting numerous features:
 
