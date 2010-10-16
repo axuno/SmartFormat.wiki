@@ -4,10 +4,15 @@ It uses a familiar and easy to learn **template** syntax, replacing and enhancin
 would result in `User Scott is 28 years old and he has 1 friends.`
 
 `String.Format` has many shortcomings, but `Smart.Format` aims to replace it by boasting numerous features:
+
 * Reflection: The above example can be rewritten `Smart.Format("User {Name} is {Age} years old and he has {Friends.Count} friends.", user)`
+
 * Conditional Formatting: Gives you the power to easily use correct grammar in your output: `Smart.Format("User {Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user)`
+
 * Array Formatting: Outputs collections of items using sub-templates and joins them naturally: `Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)` would output `Scott's friends: Michael, Jim, Pam, and Dwight`
+
 * Extensibility: SmartFormat uses a plugin model that allows it to be easily extended to support additional features!  Reflection, Conditional Formatting, and Array Formatting are actually just built-in plugins.  Plugins are simple to create and can add a lot of functionality to your templates.
+
 * Performance: Even with all these features, SmartFormat remains lightweight and performs extremely well.  Features and plugins can be added or removed at runtime, and parsing results can even be cached for ultimate performance.  At its core, `Smart.Format` performs nearly as well as `String.Format` -- creating output in mere nanoseconds.
 
 
