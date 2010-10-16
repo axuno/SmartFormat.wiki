@@ -22,3 +22,7 @@ would result in `User Scott is 28 years old and he has 1 friends.`
 
 
 For format string information - that is, all the cool extra stuff you can do over System.String.Format - see [[http://www.codeproject.com/KB/string/Custom_Formatting.aspx]]
+
+## How do I use SmartFormat in my code?
+
+See [Using SmartFormat in my code](How do i use smartformat).
