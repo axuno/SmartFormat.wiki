@@ -11,6 +11,6 @@ In this example, the template contains 2 placeholders: `{0}` and `{1}`.  The `{0
 
 To use **SmartFormat**, you follow the exact same syntax:
 
-<pre>var message = **Smart**.Format("Hello. My name is {0} and I am {1} years old.", "Scott", 28);
+<pre>var message = Smart.Format("Hello. My name is {0} and I am {1} years old.", "Scott", 28);
 var result = "Hello. My name is Scott and I am 28 years old.";</pre>
 
