@@ -7,7 +7,7 @@ If you aren't familiar with `String.Format`, here is the run-down:
 <pre>var message = String.Format("Hello. My name is {0} and I am {1} years old.", "Scott", 28);
 var result = "Hello. My name is Scott and I am 28 years old.";</pre>
 
-In this example, the template contains 2 placeholders: "{0}" and "{1}".  The "0" refers to the first argument, `Scott`, and the "1" refers to the second argument, `28`.
+In this example, the template contains 2 placeholders: `{0}` and `{1}`.  The `{0}` refers to the first argument, `"Scott"`, and the `{1}` refers to the second argument, `28`.
 
 To use **SmartFormat**, you follow the exact same syntax:
 
