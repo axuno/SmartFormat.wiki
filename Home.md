@@ -25,4 +25,4 @@ For format string information - that is, all the cool extra stuff you can do ove
 
 ## How do I use SmartFormat in my code?
 
-See [Using SmartFormat in my code](How do i use smartformat).
+See [How Do I Use SmartFormat?](How do i use smartformat?).
