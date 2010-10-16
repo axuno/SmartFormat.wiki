@@ -7,7 +7,7 @@ would result in `User Scott is 28 years old and he has 1 friends.`
 
 ## What features does it have?
 
-`String.Format` has many shortcomings, but `Smart.Format` aims to replace it by boasting numerous features:
+`Smart.Format` is fully compatible with `String.Format`, but aims to replace it by boasting numerous additional features:
 
 * **Reflection**: The above example can be rewritten <pre>Smart.Format("User {Name} is {Age} years old and he has {Friends.Count} friends.", user)</pre>
 
