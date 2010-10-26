@@ -5,7 +5,7 @@ It is very lightweight and has numerous features, including **named placeholders
 
 SmartFormat uses a simple template with placeholders for your data.  For example:
 <pre>var output = Smart.Format("{Name} is {Age} years old and {Sex:he|she} has {Friends.Count} friends.", user);</pre>
-would result in `Scott is 28 years old and he has 1 friends.`
+would result in `Scott is 28 years old and he has 2 friends.`
 
 ## What features does it have?
 
