@@ -1,28 +1,31 @@
 # What is SmartFormat?
 
-**SmartFormat** is a string composition tool for .NET that allows you to easily compose natural-language text from data.
+**SmartFormat** is a **string composition** library for .NET that allows you to easily compose **natural-language text** from data.  
+It is very lightweight and has numerous features, including **named placeholders** and **conditional formatting**.  It also has great **extensibility**, so you can add your own features very easily.
 
-SmartFormat uses a familiar and easy to learn **template** syntax, replacing and enhancing .NET's built-in `String.Format`.  A simple example: <pre>Smart.Format("User {0} is {1} years old and he has {2} friends.", user.Name, user.Age, user.Friends.Count)</pre>
-would result in `User Scott is 28 years old and he has 1 friends.`
+SmartFormat uses a simple template with placeholders for your data.  For example:
+<pre>var output = Smart.Format("{Name} is {Age} years old and {Sex:he|she} has {Friends.Count} friends.", user);</pre>
+would result in `Scott is 28 years old and he has 1 friends.`
 
 ## What features does it have?
 
-`Smart.Format` is fully compatible with `String.Format`, but aims to replace it by boasting numerous additional features:
+* **Compatibility**: `Smart.Format` is fully backwards-compatible with `String.Format`, and can completely replace it: <pre>var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);</pre>
 
-* **Reflection**: The above example can be rewritten <pre>Smart.Format("User {Name} is {Age} years old and he has {Friends.Count} friends.", user)</pre>
+* **Named Placeholders** (using Reflection): The first example template uses `Name`, `Age`, and `Friends.Count` as placeholders for the data, instead of numbered placeholders.  This enhances the readability and manageability of the template.
 
-* **Conditional Formatting**: Gives you the power to easily use correct grammar in your output: <pre>Smart.Format("User {Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user)</pre>
+* **Conditional Formatting**: Gives you the power to easily use **correct grammar** in your output.  Conditional formatting can be used to select the correct gender or plural form of any word.  This eliminates phrases like `"There are 1 items remaining..."`.  <pre>var output = Smart.Format("{Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user);</pre>
+This could result in `"Scott is 28 years old and he has 2 friends."` or `"Jennie is 1 year old and she has 1 friend."`.
 
-* **Array Formatting**: Outputs collections of items using sub-templates and joins them naturally: <pre>Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)</pre> would output `Scott's friends: Michael, Jim, Pam, and Dwight`
+* **Array Formatting**: Outputs collections of items using a template and joins them naturally: <pre>Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)</pre> would output `Scott's friends: Michael, Jim, Pam, and Dwight`
 
-* **Extensibility**: SmartFormat uses a plugin model that allows it to be easily extended to support additional features.  Reflection, Conditional Formatting, and Array Formatting are actually just built-in plugins!  Plugins are simple to create and can add a lot of functionality to your templates.  For more information, please read [[How do I write a plugin?]].
+* **Extensibility**: SmartFormat uses plenty of abstraction and a plugin model that allows it to be easily extended to support additional features.  **Reflection**, **Conditional Formatting**, and **Array Formatting** are actually just built-in plugins!  Plugins are simple to create and can add a lot of functionality to your templates.  For more information, please read [[How do I write a plugin?]].
 
 * **Performance**: Even with all these features, SmartFormat remains lightweight and performs extremely well.  Features and plugins can be added or removed at runtime, and parsing results can even be cached for ultimate performance.  At its core, `Smart.Format` performs nearly as well as `String.Format` -- creating output in mere *microseconds*.
-
 
 
 For format string information - that is, all the cool extra stuff you can do over System.String.Format - see [[http://www.codeproject.com/KB/string/Custom_Formatting.aspx]]
 
 ## How do I use SmartFormat in my code?
 
-Please read [[How do I use SmartFormat?]].
+The simple answer is: Import the `SmartFormat` namespace and call the static function `Smart.Format`, the same as you would do with `String.Format`.
+For more detailed usage instructions, please read [[How do I use SmartFormat?]].
