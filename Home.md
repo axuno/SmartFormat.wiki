@@ -2,7 +2,7 @@
 
 **SmartFormat** is a **string composition** library for .NET that allows you to easily compose **natural-language text** from data.  
 
-It has numerous features, including **named placeholders** and **conditional formatting**.  It has great **extensibility**, so additional features can be added very easily.  It is lightweight, efficient, and has [[amazing performance|Performance]]!
+It has numerous features, including **named placeholders** and **conditional formatting**.  It has great **extensibility**, so additional features can be [[added very easily|Plugins]].  It is lightweight, efficient, and has [[amazing performance|Performance]]!
 
 SmartFormat uses a simple template with placeholders for your data.  For example:
 <pre>var output = Smart.Format("{Name} is {Age} years old and {Sex:he|she} has {Friends.Count} friends.", user);</pre>
