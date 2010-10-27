@@ -1,4 +1,4 @@
-# Is Smart.Format compatible with String.Format
+# Is Smart.Format compatible with String.Format?
 
 Absolutely.  The core of `Smart.Format` supports all the following features:
 
@@ -10,4 +10,4 @@ Absolutely.  The core of `Smart.Format` supports all the following features:
 
 * **Brace Escaping**: Escape braces using double-braces: <pre>var result = Smart.Format("{{0}} {{{0}}} {{}}", "Zero"); // result: "{0} {Zero} {}"
 
-* **Localization**: `Smart.Format` uses the current culture info for formatting, but also has an overload that allows you to provide your own IFormatProvider for localization.
+* **Localization**: `Smart.Format` uses the current culture info for formatting, but also has an overload that allows you to provide your own `IFormatProvider` for localization.
