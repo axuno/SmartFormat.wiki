@@ -20,7 +20,7 @@ This could result in `"Scott is 28 years old and he has 2 friends."` or `"Jennie
 
 * **Extensibility**: SmartFormat uses plenty of abstraction and a plugin model that allows it to be easily extended to support additional features.  **Reflection**, **Conditional Formatting**, and **Array Formatting** are actually just built-in plugins!  Plugins are simple to create and can add a lot of functionality to your templates.  For more information, please read [[How do I write a plugin?]].
 
-* **Performance**: Even with all these features, SmartFormat remains lightweight and performs extremely well.  Features and plugins can be added or removed at runtime, and parsing results can even be cached for ultimate performance.  At its core, `Smart.Format` performs nearly as well as `String.Format` -- creating output in mere *microseconds*.
+* **Performance**: Even with all these features, SmartFormat remains [[lightweight and performs extremely well|Performance]].  Features and plugins can be added or removed at runtime, and parsing results can even be cached for ultimate performance.  At its core, `Smart.Format` performs nearly as well as `String.Format` -- creating output in mere *microseconds*.
 
 
 For format string information - that is, all the cool extra stuff you can do over System.String.Format - see [[http://www.codeproject.com/KB/string/Custom_Formatting.aspx]]
