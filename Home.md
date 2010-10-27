@@ -9,7 +9,7 @@ would result in `Scott is 28 years old and he has 2 friends.`
 
 ## What features does it have?
 
-* **Compatibility**: `Smart.Format` is fully backwards-compatible with `String.Format`, and can completely replace it: <pre>var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);</pre>
+* **Compatibility**: `Smart.Format` is [[fully backwards-compatible|Compatibility]] with `String.Format`, and can completely replace it: <pre>var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);</pre>
 
 * **Named Placeholders** (using Reflection): The first example template uses `Name`, `Age`, and `Friends.Count` as placeholders for the data, instead of numbered placeholders.  This enhances the readability and manageability of the template.
 
