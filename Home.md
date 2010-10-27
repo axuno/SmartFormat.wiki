@@ -28,4 +28,9 @@ For format string information - that is, all the cool extra stuff you can do ove
 ## How do I use SmartFormat in my code?
 
 The simple answer is: Import the `SmartFormat` namespace and call the static function `Smart.Format`, the same as you would do with `String.Format`.
+<pre>var result = Smart.Format("{Name} {Age}", user);</pre>
+
+There are also extension methods that allow an alternative syntax:
+<pre>var result = "{Name} {Age}".Format(user); </pre>
+
 For more detailed usage instructions, please read [[How do I use SmartFormat?]].
