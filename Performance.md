@@ -14,7 +14,10 @@ Even with all its features, `SmartFormat` is efficient and has amazing performan
 
 ## Compared to `String.Format`
 
-Due to its caching ability, in some scenarios `Smart.Format` can actually outperform `String.Format`!  For example, a lengthy email template would benefit greatly from the `FormatWithCache` method and could easily outperform `String.Format` by about 25%.
+Due to its caching ability, in some scenarios `Smart.Format` can actually outperform `String.Format`!  
+
+For example, a lengthy email template would benefit greatly from the `FormatWithCache` method and could easily outperform `String.Format` by about 25%.
+
 Even without caching, the basic `Smart.Format` method takes only about 50% longer than `String.Format`.  
 
 ## Compared to other "Named Placeholder" methods
