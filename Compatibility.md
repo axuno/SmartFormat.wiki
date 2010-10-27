@@ -1,7 +1,7 @@
 # Is Smart.Format compatible with String.Format?
 
 Absolutely.  The core of `Smart.Format` supports **all** the features of `String.Format`.  
-You can read about the standard features of `String.Format` [[at Microsoft's Composite Formatting reference page.|http://msdn.microsoft.com/en-us/library/txafckwd.aspx]].  The main features are:
+You can read about the standard features of `String.Format` [[at Microsoft's Composite Formatting reference page|http://msdn.microsoft.com/en-us/library/txafckwd.aspx]].  The main features are:
 
 * **Numbered Placeholders**: Numbers correspond to the argument index: <pre>var result = Smart.Format("{0} {1}", "Hello", "World"); // result: "Hello World"</pre>
 
