@@ -8,7 +8,7 @@ Even with all its features, `SmartFormat` is efficient and has amazing performan
 
 * **FormatWithCache**: SmartFormatter even has a method called `FormatWithCache` that caches parsing results, resulting in the fastest performance possible!  Plugins can also take advantage of the cache if they need to.
 
-* **IOutput**: SmartFormat uses a custom interface for output, meaning that the results could be directly output to any stream without creating intermediate strings.
+* **IOutput**: SmartFormat uses a custom interface for output, meaning that the results could be directly output to any stream without building intermediate strings.
 
 # Performance Comparisons
 
