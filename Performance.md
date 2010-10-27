@@ -1,14 +1,14 @@
 # How well does Smart.Format perform?
 
-Even with all its features, `SmartFormat` is efficient and has amazing performance.  It has several features that make it as fast as possible.
+Even with all its features, **SmartFormat** is efficient and has amazing performance.  It has several features that make it as fast as possible.
 
 * **Fast Parser**: The parsing engine is written from scratch to maximize speed and efficiency.
 
 * **Plugin System**: You can easily select the set of "plugins" that are used in formatting, and unused plugins can be removed.  Multiple formatters can be created, each with a specific set of plugins.  For example, if you only use the conditional formatting plugin, you can remove the reflection plugin to increase performance.
 
-* **FormatWithCache**: SmartFormatter even has a method called `FormatWithCache` that caches parsing results, resulting in the fastest performance possible!  Plugins can also take advantage of the cache if they need to.
+* **FormatWithCache**: **SmartFormat** even has a `Format` overload that caches parsing results, resulting in the fastest performance possible!  Plugins can also take advantage of the cache if they need to.
 
-* **IOutput**: SmartFormat uses a custom interface for output, meaning that the results could be directly output to any stream without building intermediate strings.
+* **IOutput**: **SmartFormat** uses a custom interface for output, meaning that the results could be directly output to any stream without having to build intermediate strings.
 
 # Performance Comparisons
 
