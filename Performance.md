@@ -40,7 +40,7 @@ Here are my results.  They represent the average of running the test 5 times:
 <pre>HanselFormat took 0.26340 ms
 OskarFormat took 0.32200 ms
 JamesFormat took 0.19280 ms
-HenriFormat took 0.13960 ms  - 3rd fastest
+HenriFormat took 0.13960 ms   - 3rd fastest
 HaackFormat took 0.15880 ms
 SmartFormat took 0.13700 ms   - 2nd fastest
 CacheFormat took 0.12780 ms   - fastest!
