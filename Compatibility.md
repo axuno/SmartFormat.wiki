@@ -5,7 +5,7 @@ You can read about the standard features of `String.Format` [[at Microsoft's Com
 
 * **Numbered Placeholders**: Numbers correspond to the argument index: <pre>var result = Smart.Format("{0} {1}", "Hello", "World"); // result: "Hello World"</pre>
 
-* **Item Formats**: Determines how to format items, such as numbers and dates: <pre>var result = Smart.Format("{0:N3} | {1:yyyy MM-dd}", 5.5, new DateTime(2222,3,4)); // result: "5.500 | 2222 03-04"
+* **Item Formats**: Determines how to format items, such as numbers and dates: <pre>var result = Smart.Format("{0:N3} | {1:MMMM, yyyy}", 5.5, new DateTime(2010,3,4)); // result: "5.500 | March, 2010"
 
 * **Alignment**: Inserts spaces before or after the item, aligning it with other items: <pre>var result = Smart.Format("|{0,-10}|{1,10}|", "Left", "Right"); // result: "|Left      |     Right|"
 
