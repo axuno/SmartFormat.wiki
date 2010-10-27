@@ -1,3 +1,5 @@
+# Format String Terminology
+
 A **Format string** is a template that defines how the data is formatted.
 
 Let's analyze the following example: `"The user {Name} was born in {Birthday:MMMM}, is {Age:000} {Age:year|years} old, and lives in {Address.City}."`
