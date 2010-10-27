@@ -1,3 +1,5 @@
+# How Do I Write A Plugin?
+
 First of all, there are 2 types of plugins: _Source plugins_ and _Formatter plugins_.
 Source plugins are applied to the selector strings of a placeholder, and Formatter plugins are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [format string terminology](format string terminology).
 
