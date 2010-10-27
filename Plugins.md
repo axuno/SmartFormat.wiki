@@ -74,4 +74,4 @@ Here's an example of how to do that:
 
 That's all there is to a simple plugin!
 
-This simple example ignores the **Item Format**, so the text `"this format is ignored in this example"` doesn't do anything.  To enhance the plugin, we could analyze the `format` parameter to get alternate "Yes" and "No" text.  Take a look at the [[Conditional Formatter|Conditional Formatter Syntax]] for an example of how this is done.
+This simple example ignores the **Item Format**, so the text `"this format is ignored in this example"` doesn't do anything.  To enhance the plugin, we could analyze the `format` parameter to get alternate "Yes" and "No" text.  Take a look at the [[Conditional Formatting|Conditional Formatting Syntax]] for an example of how this is done.
