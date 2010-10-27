@@ -4,7 +4,7 @@ Even with all its features, `SmartFormat` is efficient and has amazing performan
 
 * **Fast Parser**: The parsing engine is written from scratch to maximize speed and efficiency.
 
-* **Plugin System**: You can easily select the set of "plugins" that are used in formatting, and unused plugins can be removed.  Multiple formatters can be created, each with a specific set of plugins.  For example, if you only use the conditional formatting plugin, you can remove the Reflection plugin to increase performance.
+* **Plugin System**: You can easily select the set of "plugins" that are used in formatting, and unused plugins can be removed.  Multiple formatters can be created, each with a specific set of plugins.  For example, if you only use the conditional formatting plugin, you can remove the reflection plugin to increase performance.
 
 * **FormatWithCache**: SmartFormatter even has a method called `FormatWithCache` that caches parsing results, resulting in the fastest performance possible!  Plugins can also take advantage of the cache if they need to.
 
