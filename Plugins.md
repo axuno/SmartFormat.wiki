@@ -1,14 +1,14 @@
 # How Do I Write A Plugin?
 
-First of all, there are 2 types of plugins: _Source plugins_ and _Formatter plugins_.
-Source plugins are applied to the selector strings of a placeholder, and Formatter plugins are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [format string terminology](format string terminology).
+First of all, there are 2 types of plugins: *Source plugins* and *Formatter plugins*.
+Source plugins are applied to the selector strings of a placeholder, and Formatter plugins are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [[Format String Terminology|Terminology]].
 
 Let's create a Formatter plugin.  This plugin will override the formatting of boolean values, so that instead of outputting `"True"` or `"False"`, they will output `"Yes"` or `"No"`.
 
 To begin, let's create a class that implements `IFormatterPlugin`.
 <pre>public class BooleanFormatterPlugin : IFormatterPlugin
 {
-    public void EvaluateFormat(SmartFormatter formatter, object[] args, object current, Format format, ref bool handled, IOutput output)
+    public void EvaluateFormat(object current, Format format, ref bool handled, IOutput output, FormatDetails formatDetails)
     {
     }
 }</pre>
@@ -36,7 +36,7 @@ Here's the completed code:
 <pre>
 public class BooleanFormatterPlugin : IFormatterPlugin
 {
-    public void EvaluateFormat(SmartFormatter formatter, object[] args, object current, Format format, ref bool handled, IOutput output)
+    public void EvaluateFormat(object current, Format format, ref bool handled, IOutput output, FormatDetails formatDetails)
     {
         if (!current is bool) return; 
         string outputText;
@@ -60,10 +60,10 @@ Here's an example of how to do that:
 <pre> public void Test_BooleanFormatterPlugin()
 {
     // Add the plugin to the default formatter:
-    Smart.Default.AddFormatterPlugins(new BooleanFormatterPlugin());
+    Smart.Default.AddPlugins(new BooleanFormatterPlugin());
 
     // Let's try it out:
-    var format = "Arg0: {0}, Arg1: {1}, Arg2: {2:this format is ignored}";
+    var format = "Arg0: {0}, Arg1: {1}, Arg2: {2:this format is ignored in this example}";
     var args = new object[]{ "Zero", true, false };
     var expected = "Arg0: Zero, Arg1: Yes, Arg2: No";
     var actual = Smart.Format(format, args);
@@ -74,6 +74,4 @@ Here's an example of how to do that:
 
 That's all there is to a simple plugin!
 
-This simple example doesn't make use of the `format` parameter, so in the example the text `"this format is ignored"` doesn't do anything.  To enhance the plugin, we could analyze the `format` parameter to get alternate "Yes" and "No" text.
-
-For now, I will leave that as an exercise to the reader!
+This simple example ignores the **Item Format**, so the text `"this format is ignored in this example"` doesn't do anything.  To enhance the plugin, we could analyze the `format` parameter to get alternate "Yes" and "No" text.  Take a look at the [[Conditional Formatter|Conditional Formatter Syntax]] for an example of how this is done.
