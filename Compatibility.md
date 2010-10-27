@@ -1,6 +1,6 @@
 # Is Smart.Format compatible with String.Format?
 
-Absolutely.  The core of `Smart.Format` supports **all** the following features:
+Absolutely.  The core of `Smart.Format` supports **all** the features of `String.Format`, including:
 
 * **Numbered Placeholders**: Numbers correspond to the argument index: <pre>var result = Smart.Format("{0} {1}", "Hello", "World"); // result: "Hello World"</pre>
 
