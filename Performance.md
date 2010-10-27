@@ -22,7 +22,7 @@ Even without caching, the basic `Smart.Format` method takes only about 50% longe
 
 ## Compared to other "Named Placeholder" methods
 
-There is a collection of other "Named Placeholder" methods that you can read about on [[Phil Haack's Blog|http://haacked.com/archive/2009/01/14/named-formats-redux.aspx]].  These implementations were created by some people you might have heard of, including [[Scott Hanselman|http://www.hanselman.com/blog/]], [[James Newton-King|http://james.newtonking.com/]], [[Oskar Austegard|http://mo.notono.us/]], and Henri Wiechers.
+There is a collection of other "Named Placeholder" methods that you can read about on [[Phil Haack's Blog|http://haacked.com/archive/2009/01/14/named-formats-redux.aspx]].  These implementations were created by some people you might have heard of, including [[Phil Haack|http://www.haacked.com/]], [[Scott Hanselman|http://www.hanselman.com/blog/]], [[James Newton-King|http://james.newtonking.com/]], [[Oskar Austegard|http://mo.notono.us/]], and Henri Wiechers.
 
 You can [[download the source code|http://research.microsoft.com/en-us/projects/pex/namedstringformatsolution.zip]] from [[Phil Haack's Blog|http://haacked.com/archive/2009/01/14/named-formats-redux.aspx]] or now even as a sample from [[Microsoft's Pex website|http://research.microsoft.com/en-us/downloads/d2279651-851f-4d7a-bf05-16fd7eb26559/default.aspx]].
 
