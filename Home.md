@@ -33,4 +33,4 @@ The simple answer is: Import the `SmartFormat` namespace and call the static fun
 There are also extension methods that allow an alternative syntax:
 <pre>var result = "{Name} {Age}".Format(user); </pre>
 
-For more detailed usage instructions, please read [[How do I use SmartFormat?]].
+For more detailed usage instructions, please read [[How Do I Use SmartFormat?|Using SmartFormat]].
