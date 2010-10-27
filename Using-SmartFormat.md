@@ -1,3 +1,11 @@
+# How Do I Use SmartFormat?
+
+
+
+
+
+
+
 `Smart.Format` is a full replacement for `String.Format`.  Therefore, it can be used in place of `String.Format` in your existing code.
 
 If you aren't familiar with `String.Format`, here is the run-down:
