@@ -20,7 +20,9 @@ Even without caching, the basic `Smart.Format` method takes only about 50% longe
 ## Compared to other "Named Placeholder" methods
 
 There is a collection of other "Named Placeholder" methods.  You can read about them at [[Haack's Blog|http://haacked.com/archive/2009/01/04/fun-with-named-formats-string-parsing-and-edge-cases.aspx]].  You can download the source code from Microsoft's Pex Samples: [[NamedStringFormat|http://research.microsoft.com/en-us/projects/pex/namedstringformatsolution.zip]].
+
 While these methods all have good performance, `Smart.Format` and `Smart.FormatWithCache` are actually the fastest of them all, beating Henri's method by a small fraction!
+
 Modify the performance tests as follows:
 <pre>                MeasureFormatTime("Hanselformat", () => format.HanselFormat(o));
                 MeasureFormatTime("OskarFormat", () => format.OskarFormat(o));
@@ -32,12 +34,14 @@ Modify the performance tests as follows:
                 SmartFormat.Core.FormatCache cache = null;
                 MeasureFormatTime("CacheFormat", () => format.SmartFormat(ref cache, o));
 </pre>
+
 Here are my results.  They represent the average of running the test 5 times:
+
 <pre>HanselFormat took 0.26340 ms
 OskarFormat took 0.32200 ms
 JamesFormat took 0.19280 ms
-HenriFormat took 0.13960 ms
+HenriFormat took 0.13960 ms  <-- 3rd fastest
 HaackFormat took 0.15880 ms
-SmartFormat took 0.13700 ms
-CacheFormat took 0.12780 ms
+SmartFormat took 0.13700 ms   <-- 2nd fastest
+CacheFormat took 0.12780 ms   <-- fastest
 </pre>
