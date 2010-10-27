@@ -18,13 +18,15 @@ Due to its caching ability, in some scenarios `Smart.Format` can actually outper
 
 For example, a lengthy email template would benefit greatly from the `FormatWithCache` method and could easily outperform `String.Format` by about 25%.
 
-Even without caching, the basic `Smart.Format` method takes only about 50% longer than `String.Format`.  
+Even without caching, the basic `Smart.Format` method takes only about 50% longer than `String.Format` on the same format string.
 
 ## Compared to other "Named Placeholder" methods
 
-There is a collection of other "Named Placeholder" methods.  You can read about them at [[Haack's Blog|http://haacked.com/archive/2009/01/04/fun-with-named-formats-string-parsing-and-edge-cases.aspx]].  You can download the source code from Microsoft's Pex Samples: [[NamedStringFormat|http://research.microsoft.com/en-us/projects/pex/namedstringformatsolution.zip]].
+There is a collection of other "Named Placeholder" methods that you can read about on [[Phil Haack's Blog|http://haacked.com/archive/2009/01/14/named-formats-redux.aspx]].  These implementations were created by some people you might have heard of, including [[Scott Hanselman|http://www.hanselman.com/blog/]], [[James Newton-King|http://james.newtonking.com/]], [[Oskar Austegard|http://mo.notono.us/]], and Henri Wiechers.
 
-While these methods all have good performance, `Smart.Format` and `Smart.FormatWithCache` are actually the fastest of them all, beating Henri's method by a small fraction!
+You can [[download the source code|http://research.microsoft.com/en-us/projects/pex/namedstringformatsolution.zip]] from [[Phil Haack's Blog|http://haacked.com/archive/2009/01/14/named-formats-redux.aspx]] or now even as a sample from [[Microsoft's Pex website|http://research.microsoft.com/en-us/downloads/d2279651-851f-4d7a-bf05-16fd7eb26559/default.aspx]].
+
+While these methods all have good performance, `Smart.Format` and `Smart.FormatWithCache` are actually the fastest of them all, beating even Henri's method by a small fraction!
 
 Modify the performance tests as follows:
 <pre>                MeasureFormatTime("Hanselformat", () => format.HanselFormat(o));
@@ -48,3 +50,5 @@ HaackFormat took 0.15880 ms
 SmartFormat took 0.13700 ms   - 2nd fastest
 CacheFormat took 0.12780 ms   - fastest!
 </pre>
+
+As you can see, the performance of `Smart.Format` is wonderful and should compete with any other implementation.
