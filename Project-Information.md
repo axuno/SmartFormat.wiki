@@ -1,3 +1,5 @@
+# Project Information
+
 # Language Specifics
 **SmartFormat** is written purely in C# and uses the .NET 3.5 Framework.
 
