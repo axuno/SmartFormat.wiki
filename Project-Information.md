@@ -15,6 +15,6 @@ The majority of these features simply provide a cleaner syntax than .NET 2.0.  T
 
 
 # Project History
-The **SmartFormat* project originally started as CustomFormat and was written in VB.NET with the .NET 2.0 framework.  It is still available on CodeProject [[CustomFormat|http://www.codeproject.com/KB/string/Custom_Formatting.aspx]].
+The **SmartFormat** project originally started as *CustomFormat* and was written in VB.NET with the .NET 2.0 framework.  It is still available on CodeProject: [[CustomFormat|http://www.codeproject.com/KB/string/Custom_Formatting.aspx]].
 
-The majority of the CustomFormat project was ported to C# by Quentin Starin.  However, the need to reorganize and refactor the project became painfully apparent.  The core was rewritten, simplified, properly split into namespaces with a matching folder structure, and finally renamed to **SmartFormat**.
+The majority of the *CustomFormat* project was ported to C# by Quentin Starin.  However, the need to reorganize and refactor the project became painfully apparent.  The core was rewritten, simplified, properly split into namespaces with a matching folder structure, and finally renamed to **SmartFormat**.
