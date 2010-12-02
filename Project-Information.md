@@ -15,6 +15,7 @@ The majority of these features simply provide a cleaner syntax than .NET 2.0.
 
 If you are familiar with both C# 2.0 and C# 3.5, it should be pretty trivial to convert this project to pure C# 2.0.  The extension methods can be removed, the LINQ methods used are very simple to reproduce, and auto-implemented properties and implicitly-typed variables can easily be refactored.  
 
+Alternatively, the original version of this project was created in VB.NET with the .NET 2.0 framework.  Please see "Project History" below for details and download links.
 
 # Project History
 The **SmartFormat** project originally started as *CustomFormat* and was written in VB.NET with the .NET 2.0 framework.  It is still available on CodeProject: [[CustomFormat|http://www.codeproject.com/KB/string/Custom_Formatting.aspx]].
