@@ -3,6 +3,8 @@
 First of all, there are 2 types of plugins: *Source plugins* and *Formatter plugins*.
 Source plugins are applied to the selector strings of a placeholder, and Formatter plugins are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [[Format String Terminology|Terminology]].
 
+# Creating a Formatter Plugin
+
 Let's create a Formatter plugin.  This plugin will override the formatting of boolean values, so that instead of outputting `"True"` or `"False"`, they will output `"Yes"` or `"No"`.
 
 To begin, let's create a class that implements `IFormatterPlugin`.
