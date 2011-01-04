@@ -32,7 +32,7 @@ The simple answer is: Import the `SmartFormat` namespace and call the static fun
 <pre>var result = Smart.Format("{Name} {Age}", user);</pre>
 
 There are also extension methods that allow an alternative syntax:
-<pre>var result = "{Name} {Age}".Format(user); </pre>
+<pre>var result = "{Name} {Age}".FormatSmart(user); </pre>
 
 For more detailed usage instructions, please read [[How Do I Use SmartFormat?|Using SmartFormat]].
 
