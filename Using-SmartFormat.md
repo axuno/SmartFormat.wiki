@@ -19,4 +19,6 @@ There are also extension methods that allow an alternative syntax:
 
 ## How to change default formatting options
 
-Internally, the static `Smart` class contains a default instance of `SmartFormatter` that does the formatting. The default instance can be accessed at `Smart.Default`.  You can use this instance to add plugins or change parsing options, or you can replace it with a new `SmartFormatter`.  Calling `Smart.Format()` is merely a shortcut for calling `Smart.Default.Format()`
+Internally, the `Smart` class has a static property `Default` that contains an instance of `SmartFormatter` that does the formatting. You can use this Default instance to add plugins and change parsing options, or you can replace it entirely with a new `SmartFormatter`.  
+Calling `Smart.Format()` is merely a shortcut for calling `Smart.Default.Format()`.
+You can even avoid using the `Smart` class altogether. Just create a new `SmartFormatter`, customize its options, and call `Format(...)`.  The system is very flexible.
