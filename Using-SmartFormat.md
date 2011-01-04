@@ -6,7 +6,7 @@ The simple answer is: call the static function `Smart.Format` in the `SmartForma
 <pre>string result = Smart.Format("{Name} {Age}", user);</pre>
 
 There are also extension methods that allow an alternative syntax:
-<pre>string result = "{Name} {Age}".Format(user); </pre>
+<pre>string result = "{Name} {Age}".FormatSmart(user); </pre>
 
 ## How do I use the included plugins?
 
