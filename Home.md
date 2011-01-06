@@ -16,20 +16,24 @@ It boasts numerous features, including **named placeholders** and **conditional 
 
 ## What features does it have?
 
-* **Compatibility**: `Smart.Format` is [[fully backwards-compatible|Compatibility]] with `String.Format`, and can completely replace it: ```C#
+* **Compatibility**: `Smart.Format` is [[fully backwards-compatible|Compatibility]] with `String.Format`, and can completely replace it: 
+```C#
 var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);
 ```
 
-* **Named Placeholders** (Reflection): Property names can be used as placeholders.  This enhances the readability and manageability of the template. ```C#
+* **Named Placeholders** (Reflection): Property names can be used as placeholders.  This enhances the readability and manageability of the template. 
+```C#
 var output = Smart.Format("{Name} is {Age} years old and he has {Friends.Count:N0} friends.", user);
 ```
 
-* **Conditional Formatting**: Gives you the power to easily use **correct grammar** in your output.  Conditional formatting can be used to select the correct gender or plural form of any word.  This eliminates phrases like "There are 1 items remaining".  ```C#
+* **Conditional Formatting**: Gives you the power to easily use **correct grammar** in your output.  Conditional formatting can be used to select the correct gender or plural form of any word.  This eliminates phrases like "There are 1 items remaining".  
+```C#
 var output = Smart.Format("{Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user);
 ```
 This would result in `"Scott is 28 years old and he has 2 friends."` or `"Jennie is 1 year old and she has 1 friend."`.
 
-* **Array Formatting**: Outputs collections of items using a template and joins them naturally: ```C#
+* **Array Formatting**: Outputs collections of items using a template and joins them naturally: 
+```C#
 Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)
 ``` would output `Scott's friends: Michael, Jim, Pam, and Dwight`
 
