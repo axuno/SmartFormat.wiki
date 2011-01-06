@@ -16,26 +16,16 @@ It boasts numerous features, including **named placeholders** and **conditional 
 
 ## What features does it have?
 
-* **Compatibility**: `Smart.Format` is [[fully backwards-compatible|Compatibility]] with `String.Format`, and can completely replace it: 
-```C#
-  var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);
-```
+* **Compatibility**: `Smart.Format` is [[fully backwards-compatible|Compatibility]] with `String.Format`, and can completely replace it: <pre>  var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);</pre>
 
-* **Named Placeholders** (Reflection): Property names can be used as placeholders.  This enhances the readability and manageability of the template. 
-```C#
-  var output = Smart.Format("{Name} is {Age} years old and he has {Friends.Count:N0} friends.", user);
-```
 
-* **Conditional Formatting**: Gives you the power to easily use **correct grammar** in your output.  Conditional formatting can be used to select the correct gender or plural form of any word.  This eliminates phrases like "There are 1 items remaining".  
-```C#
-  var output = Smart.Format("{Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user);
-```
+* **Named Placeholders** (Reflection): Property names can be used as placeholders.  This enhances the readability and manageability of the template. <pre>  var output = Smart.Format("{Name} is {Age} years old and he has {Friends.Count:N0} friends.", user);</pre>
+
+* **Conditional Formatting**: Gives you the power to easily use **correct grammar** in your output.  Conditional formatting can be used to select the correct gender or plural form of any word.  This eliminates phrases like "There are 1 items remaining".  <pre>  var output = Smart.Format("{Name} is {Age} {Age:year|years} old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user);</pre>
+
 This would result in `"Scott is 28 years old and he has 2 friends."` or `"Jennie is 1 year old and she has 1 friend."`.
 
-* **Array Formatting**: Outputs collections of items using a template and joins them naturally: 
-```C#
-  Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)
-``` would output `Scott's friends: Michael, Jim, Pam, and Dwight`
+* **Array Formatting**: Outputs collections of items using a template and joins them naturally: <pre>  Smart.Format("{Name}'s friends: {Friends:{Name}|, |, and}", user)</pre> would output `Scott's friends: Michael, Jim, Pam, and Dwight`
 
 * **Extensibility**: **SmartFormat** uses plenty of abstraction and a **plugin model** that allows it to be easily extended to support additional features.  Reflection, Conditional Formatting, and Array Formatting are actually just built-in plugins!  Plugins are simple to create and can add a lot of functionality to your templates.  For more information, please read [[Creating Plugins|Plugins]].
 
@@ -44,15 +34,9 @@ This would result in `"Scott is 28 years old and he has 2 friends."` or `"Jennie
 
 ## How do I use SmartFormat in my code?
 
-The simple answer is: Import the `SmartFormat` namespace and call the static function `Smart.Format`, the same as you would do with `String.Format`.
-```C#
-  var result = Smart.Format("{Name} {Age}", user);
-```
+The simple answer is: Import the `SmartFormat` namespace and call the static function `Smart.Format`, the same as you would do with `String.Format`. <pre>  var result = Smart.Format("{Name} {Age}", user);</pre>
 
-There are also extension methods that allow an alternative syntax:
-```C#
-  var result = "{Name} {Age}".FormatSmart(user); 
-```
+There are also extension methods that allow an alternative syntax:<pre>  var result = "{Name} {Age}".FormatSmart(user); </pre>
 
 For more detailed usage instructions, please read [[How Do I Use SmartFormat?|Using SmartFormat]].
 
