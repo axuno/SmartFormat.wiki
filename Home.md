@@ -9,10 +9,10 @@
 
 **SmartFormat** has an emphasis on the usage of **proper grammar** throughout an application.  For example, phrases like "There *are* 1 item*s* remaining" are common in applications, due to the tedious nature of conditional formatting.  However, with **SmartFormat**, proper grammar can be achieved very easily:
 
-```c#
+aaa```c#
   var result = Smart.Format("There {0:is|are} {0} {0:item|items} remaining", items.Count);
   // Result: "There is 1 item remaining" or "There are 2 items remaining"
-```
+aaa```
 
 It boasts numerous features, including **named placeholders** and **conditional formatting**.  It has great **extensibility**, so additional features can be [[added very easily|Plugins]].  It is lightweight, efficient, and has [[amazing performance|Performance]]!
 
