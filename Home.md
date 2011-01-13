@@ -2,10 +2,10 @@
 
 **SmartFormat** is a **string composition** library written in [[C# (.NET 3.5)|Project Information]] that allows you to easily compose **natural-language text** from data:
 
-    ```c#
+```c#
     var result = Smart.Format("{Name} is {Age} years old and {Sex:he|she} has {Friends.Count} {Friends.Count:friend|friends}.", user);
     // Result: "Scott is 28 years old and he has 2 friends."
-    ```
+```
 
 **SmartFormat** has an emphasis on the usage of **proper grammar** throughout an application.  For example, phrases like "There *are* 1 item*s* remaining" are common in applications, due to the tedious nature of conditional formatting.  However, with **SmartFormat**, proper grammar can be achieved very easily:
 
