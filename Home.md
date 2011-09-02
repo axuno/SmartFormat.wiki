@@ -1,13 +1,16 @@
 # What is SmartFormat?
 
 **SmartFormat** is a **string composition** library written in [[C# (.NET 3.5)|Project Information]] that allows you to easily compose **natural-language text** from data:
+
     var result = Smart.Format("{Name} is {Age} {Age:year|years} old and {Gender:he|she} knows {Friends.Count} {Friends.Count:person|people}.", user);
     // Result: "Scott is 28 years old and he knows 2 people." or "Jennie is 1 year old and she knows 1 person."
 
 **SmartFormat** makes it very easy to achieve internationalization (I18N) in your application, while easily maintaining **proper grammar** for all kinds of phrases.  Phrases that contain "grammatical numbers" are normally very difficult to localize due to the wide range of language rules.  Therefore, it is quite common to see ugly phrases such as "There *are* 1 item*(s)* remaining".  
 However, with **SmartFormat**, proper grammar can be achieved very easily:
+
     var result = Smart.Format("There {0:is|are} {0} {0:item|items} remaining", items.Count);
     // Result: "There is 1 item remaining" or "There are 2 items remaining"
+
 **SmartFormat** includes dozens of "plural rules" for many common languages, and new rules can also be easily defined.  But it has much more to offer!
 
 It boasts numerous features, including **named placeholders** and **conditional formatting**.  It has great **extensibility**, so additional features can be [[added very easily|Plugins]].  It is lightweight, efficient, and has [[amazing performance|Performance]]!
