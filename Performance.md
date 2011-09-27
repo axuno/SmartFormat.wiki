@@ -4,9 +4,9 @@ Even with all its features, **SmartFormat** is efficient and has amazing perform
 
 * **Fast Parser**: The parsing engine is written from scratch to maximize speed and efficiency.
 
-* **Plugin System**: You can easily select the set of "plugins" that are used in formatting, and unused plugins can be removed.  Multiple formatters can be created, each with a specific set of plugins.  For example, if you only use the conditional formatting plugin, you can remove the reflection plugin to increase performance.
+* **Extension System**: You can easily select the set of "extensions" that are used in formatting, and unused extensions can be removed.  Multiple formatters can be created, each with a specific set of extensions.  For example, if you only use the plural formatting extension, you can remove the reflection extension to increase performance.
 
-* **FormatWithCache**: **SmartFormat** even has a `FormatWithCache` method that caches parsing results, resulting in the fastest performance possible!  Plugins can also take advantage of the cache if they need to.
+* **FormatWithCache**: **SmartFormat** even has a `FormatWithCache` method that caches parsing results, resulting in the fastest performance possible!  Extensions can also take advantage of the cache if they need to.
 
 * **IOutput**: **SmartFormat** uses a custom interface for output, meaning that the results could be directly output to any stream without having to build intermediate strings.
 
@@ -14,7 +14,7 @@ Even with all its features, **SmartFormat** is efficient and has amazing perform
 
 ## Compared to `String.Format`
 
-Due to its caching ability, in some scenarios `Smart.Format` can actually outperform `String.Format`!  
+Due to its ability to cache and output directly to streams, in some scenarios `Smart.Format` can actually outperform `String.Format`!  
 
 For example, a lengthy email template would benefit greatly from the `FormatWithCache` method and could easily outperform `String.Format` by about 25%.
 
