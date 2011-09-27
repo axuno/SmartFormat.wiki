@@ -20,4 +20,13 @@ Alternatively, the original version of this project was created in VB.NET with t
 # Project History
 The **SmartFormat** project originally started as *CustomFormat* and was written in VB.NET with the .NET 2.0 framework.  It is still available on CodeProject: [[CustomFormat|http://www.codeproject.com/KB/string/Custom_Formatting.aspx]].
 
-The majority of the *CustomFormat* project was ported to C# by Quentin Starin.  However, the need to reorganize and refactor the project became painfully apparent.  The core was rewritten, restructured, simplified, and finally renamed to **SmartFormat**.
+# Contributors
+
+[Scott Rippey](https://github.com/scottrippey)  
+Created the original *CustomFormat* project, and redesigned it as **SmartFormat** in C#.
+
+[Quentin Starin](https://github.com/qstarin)  
+Ported *CustomFormat* from VB.NET to C#, and designed the initial C# project structure.
+
+[Jesse Plamondon-Willard](https://github.com/pathoschild)  
+Contributed many useful ideas to help guide the path of new features.  Also helped with library documentation and Wiki documentation.
