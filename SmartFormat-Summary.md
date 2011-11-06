@@ -14,7 +14,7 @@ SmartFormat uses extensions, so it's very easy to [[add and remove features|Exte
 var output = Smart.Format("{0} is {1} years old and he has {2:N0} friends.", user.Name, user.Age, user.Friends.Count);
 ```
 
-## Extensions
+## Features
 ### Named arguments
 The `ReflectionSource` extension lets you use property names as placeholders. This enhances the readability and manageability of the template:
 
