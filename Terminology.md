@@ -1,5 +1,3 @@
-# Format String Terminology
-
 A **Format String** is the template that defines how the data should be formatted.
 
 Let's analyze the following Format String: <pre>"The user {Name} was born in {Birthday:MMMM}, is {Age:000} {Age:year|years} old, and lives in {Address.City}."</pre>
