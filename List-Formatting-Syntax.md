@@ -15,6 +15,6 @@ The final separator is an optional parameter.
 
     var character = new Character{Name = "Count von Count", Items = new[] {"one", "two", "three"}}
     
-    Smart.Format("{Items:| hahaha, }", character) 							//one hahaha, two hahaha, three hahaha
-    Smart.Format("{Name} says: {Items:| hahaha, }", character) 				//Count von Count says: one hahaha, two hahaha, three hahaha
-    Smart.Format("{Name} says: {Items:| hahaha, | and finaly}", character) 	//Count von Count says: one hahaha, two hahaha and finaly three hahaha
+    Smart.Format("{Items:| ah ah ah, }", character) 							//one ah ah ah, two ah ah ah, three ah ah ah
+    Smart.Format("{Name} says: {Items:| ah ah ah, }", character) 				//Count von Count says: one ah ah ah, two ah ah ah, three ah ah ah
+    Smart.Format("{Name} says: {Items:| ah ah ah, | and finaly}", character) 	//Count von Count says: one ah ah ah, two ah ah ah and finaly three ah ah ah
