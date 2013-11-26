@@ -1,12 +1,14 @@
 The `ListFormatter` easily outputs the contents of an array (or any object that implements IEnumerable).
 
 #### Syntax
-`{[propertyName]:|[separatorString]|[finalSeparatorString]}`  
+`{[propertyName]:[format]|[separatorString]|[finalSeparatorString]}`  
 The Pipe `|`character is used to separate the parameters.  
 Note the colon `:`after the property name that triggers the list formatting extension.  
 #### Syntax parts
 `[propertyName]` is the placeholder for the property that should be used.  
 This follows the usual property logic as documented in [named arguments](Home#named-arguments).  
+`format` is the format to be applied to every item of the collection.
+This parameter is option
 `[separatorString]` is the separator that is used between all but the last items.  
 `[finalSeparatorString]` is the separator that is used only to separate the last item from the rest of the collection.  
 The final separator is an optional parameter.
