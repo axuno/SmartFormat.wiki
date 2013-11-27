@@ -25,6 +25,6 @@ The final separator is an optional parameter.
 Composite Formatting is allowed in the format by using nested braces.
 If a nested item is detected, Composite formatting will be used.
 
-Example:
-CustomFormat("{Sizes:{Width}x{Height}|, }", {new Size(4,3), new Size(16,9)}) = "4x3, 16x9"
-In this example, format = "{Width}x{Height}".  Notice the nested braces.
+Example:  
+    CustomFormat("{Sizes:{Width}x{Height}|, }", {new Size(4,3), new Size(16,9)}) = "4x3, 16x9"
+    In this example, format = "{Width}x{Height}".  Notice the nested braces.
