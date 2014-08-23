@@ -4,5 +4,5 @@ SmartFormat also extends StringBuilder to allow for enhanced formatting options.
 var builder = new StringBuilder();
 
 builder.AppendSmart("Name: {FirstName} {LastName} \n", 
-                    new { FirstName = "bob", LastName = "builder" }
+                    new { FirstName = "bob", LastName = "builder" });
 ```
