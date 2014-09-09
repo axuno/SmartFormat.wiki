@@ -1,7 +1,9 @@
 The `ListitemFormatter` easily outputs the contents of an array (or any object that implements IEnumerable).
 
 #### Syntax
-`{[selector]:[itemFormat]|[spacer]|[finalSpacer]}`
+```c#
+{[selector]:[itemFormat]|[spacer]|[finalSpacer]}
+```
 The Pipe `|`character is used to separate the parameters.
 Note the colon `:`after the property name that triggers the list itemFormatting extension.
 #### Syntax parts
@@ -15,6 +17,7 @@ The final separator is an optional parameter.
 
 #### Examples
 
+```c#
     var character = new Character{ Name = "Count von Count", 
                                    Items = new[] {"one", "two", "three"} }
 
@@ -32,6 +35,7 @@ The final separator is an optional parameter.
 
     Smart.Format("{Name} says: {Items:| ah ah ah, | and finally}", character)
     //Count von Count says: one ah ah ah, two ah ah ah and finally three ah ah ah
+```
 
 #### Advanced
 Composite Formatting is allowed in the format by using nested braces.
@@ -39,7 +43,9 @@ If a nested item is detected, Composite formatting will be used.
 
 Example:
 
+```c#
     CustomFormat("{Sizes:{Width}x{Height}|, }", {new Size(4,3), new Size(16,9)})
     //4x3, 16x9
+```
 
 In this example, format = "{Width}x{Height}".  Notice the nested braces.
