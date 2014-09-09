@@ -15,7 +15,8 @@ The final separator is an optional parameter.
 
 #### Examples
 
-    var character = new Character{Name = "Count von Count", Items = new[] {"one", "two", "three"}}
+    var character = new Character{ Name = "Count von Count", 
+                                   Items = new[] {"one", "two", "three"} }
 
     Smart.Format("{Items:|}", character)
     //one two three
