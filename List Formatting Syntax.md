@@ -18,23 +18,23 @@ The final separator is an optional parameter.
 #### Examples
 
 ```c#
-    var character = new Character{ Name = "Count von Count", 
+var character = new Character{ Name = "Count von Count", 
                                    Items = new[] {"one", "two", "three"} }
 
-    Smart.Format("{Items:|}", character)
-    //one two three
+Smart.Format("{Items:|}", character)
+//one two three
 
-    Smart.Format("{Items:|,}", character)
-    //one, two, three
+Smart.Format("{Items:|,}", character)
+//one, two, three
 
-    Smart.Format("{Items:| ah ah ah, }", character)
-    //one ah ah ah, two ah ah ah, three ah ah ah
+Smart.Format("{Items:| ah ah ah, }", character)
+//one ah ah ah, two ah ah ah, three ah ah ah
 
-    Smart.Format("{Name} says: {Items:| ah ah ah, }", character)
-    //Count von Count says: one ah ah ah, two ah ah ah, three ah ah ah
+Smart.Format("{Name} says: {Items:| ah ah ah, }", character)
+//Count von Count says: one ah ah ah, two ah ah ah, three ah ah ah
 
-    Smart.Format("{Name} says: {Items:| ah ah ah, | and finally}", character)
-    //Count von Count says: one ah ah ah, two ah ah ah and finally three ah ah ah
+Smart.Format("{Name} says: {Items:| ah ah ah, | and finally}", character)
+//Count von Count says: one ah ah ah, two ah ah ah and finally three ah ah ah
 ```
 
 #### Advanced
@@ -44,8 +44,8 @@ If a nested item is detected, Composite formatting will be used.
 Example:
 
 ```c#
-    CustomFormat("{Sizes:{Width}x{Height}|, }", {new Size(4,3), new Size(16,9)})
-    //4x3, 16x9
+CustomFormat("{Sizes:{Width}x{Height}|, }", {new Size(4,3), new Size(16,9)})
+//4x3, 16x9
 ```
 
 In this example, format = "{Width}x{Height}".  Notice the nested braces.
