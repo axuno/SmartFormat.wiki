@@ -32,7 +32,7 @@ However, SmartFormat makes proper grammar very easy:
     // Result: "There is 1 item remaining" or "There are 2 items remaining"
 ```
 
-SmartFormat automatically recognizes the grammatical rules for 147 languages, and it's very easy to add a new language at runtime.
+SmartFormat automatically recognizes the grammatical rules for 147 languages, and it's very easy to add a new language at runtime. You can check plural rule for your language on this page [Localization and Plurals](https://developer.mozilla.org/en-US/docs/Mozilla/Localization/Localization_and_Plurals#Plural_rule_.239_.283_forms.29)
 
 ### List formatting
 The `ListFormatter` extension outputs a collection of items and joins them naturally:
