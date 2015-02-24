@@ -1,9 +1,9 @@
-# How Do I Write An Extension?
+## How Do I Write An Extension?
 
 First of all, there are 2 types of extensions: *Source extensions* and *Formatter extensions*.
 Source extensions are applied to the selector strings of a placeholder, and Formatter extensions are applied to the format strings of a placeholder.  If you are unfamiliar with this terminology, see [[Format String Terminology|Terminology]].
 
-# Creating a Formatter Extension
+## Creating a Formatter Extension
 
 Let's create a Formatter extension.  This extension will override the formatting of boolean values, so that instead of outputting `"True"` or `"False"`, they will output `"Yes"` or `"No"`.
 
