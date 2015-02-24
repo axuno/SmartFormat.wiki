@@ -1,1 +1,29 @@
-**SmartFormat.NET** is a tiny **templating library** that has an emphasis on using proper grammar.  
+**SmartFormat.NET** is a simple **templating library** with an emphasis on enabling proper grammar.  
+
+## An emphasis on Grammar
+
+* Pluralization  
+  `Smart.Format("You have {0} new {0:message|messages}", emails.Count)`  
+* Gender Conjugation  
+  `Smart.Format("{Name} commented on {Gender:his|her|their} photo", user)`  
+* Lists  
+  `Smart.Format("{Users:{Name}|, |, and } liked your comment", users)`  
+  `// Outputs: "Jim, Pam, Dwight, and Michael liked your comment"  
+* Conditionals  
+  `Smart.Format("You have {Messages.Count:choose(0,1):no new messages|a new message|{} new messages}", messages)`  
+* Named placeholders  
+  `Smart.Format("{Name} from {Address.City}, {Address.State}", user)`  
+
+## An emphasis on (???)
+
+* Fully compatible with, and fully replaces, `String.Format`  
+  `Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime()) == `  
+  `String.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime())`  
+* Extensible plugin architecture
+  **Pluralization**, **Conditionals**, **Lists**, and **Named Placeholders** are all bundled plugins.  Creating your own is easy, too.
+* No dependencies  
+  Pure C# library, no dependencies.  Compatible with .NET 3.5, .NET 4.0+.  
+* Fast, small, lightweight  
+  In most cases, `Smart.Format` performs nearly as well as `String.Format` -- creating output in *micro*seconds.  
+* Available via NuGet:  
+  `Install-Package SmartFormat.NET`
