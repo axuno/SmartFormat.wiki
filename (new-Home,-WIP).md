@@ -29,12 +29,8 @@ Smart.Format("{Name} from {Address.City}, {Address.State}", user)
 * Fully compatible with, and fully replaces, `String.Format`  
   `String.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime())`  outputs the same results as  
   `Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime())`  
-* Extensible plugin architecture
-  **Pluralization**, **Conditionals**, **Lists**, and **Named Placeholders** are all bundled plugins.  Creating your own is easy, too.
-* No dependencies  
-  Pure C# library, no dependencies.  Compatible with .NET 3.5, .NET 4.0+.  
-* Fast, small, lightweight  
-  Even with all these features, `Smart.Format` performs nearly as well as `String.Format` -- creating output in *micro*seconds.  
-  It can even out-perform `String.Format`: parsing results can be cached, and plugins can be disabled.  It's **FAST**.
-* Available via NuGet:  
-  `Install-Package SmartFormat.NET`
+* Extensible plugin architecture.  **Pluralization**, **Conditionals**, **Lists**, and **Named Placeholders** are all bundled plugins.  Creating your own is easy, too.
+* Pure C# library, no dependencies.  Compatible with .NET 3.5, .NET 4.0+.  
+* Fast, small, lightweight.  Even with all these features, `Smart.Format` performs nearly as well as `String.Format` -- creating output in *micro*seconds.  
+  It can even out-perform `String.Format`: parsing results can be cached, plugins can be disabled, output can be streamed.  It's **FAST**.
+* Available via Nuget: `Install-Package SmartFormat.NET`
