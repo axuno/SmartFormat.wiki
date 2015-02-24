@@ -1,20 +1,20 @@
-## SmartFormat.NET: a lightweight templating library, with ...
+## SmartFormat.NET
+A lightweight templating library, with an emphasis on grammar.  
+**SmartFormat.NET** makes it easy for a data-driven template to have proper pluralization, gender conjugation, lists, and conditional language logic.  
 
-### ... an emphasis on Grammar
-
-* Pluralization  
+### Pluralization  
   `Smart.Format("You have {0} new {0:message|messages}", emails.Count)`  
-* Gender Conjugation  
+### Gender Conjugation  
   `Smart.Format("{Name} commented on {Gender:his|her|their} photo", user)`  
-* Lists  
+### Lists  
   `Smart.Format("{Users:{Name}|, |, and } liked your comment", users)`  
   `// Outputs: "Jim, Pam, Dwight, and Michael liked your comment"  
-* Conditionals  
+### Conditionals  
   `Smart.Format("You have {Messages.Count:choose(0,1):no new messages|a new message|{} new messages}", messages)`  
-* Named placeholders  
+### Named placeholders  
   `Smart.Format("{Name} from {Address.City}, {Address.State}", user)`  
 
-### ... an emphasis on (???)
+
 
 * Fully compatible with, and fully replaces, `String.Format`  
   `Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime()) == `  
