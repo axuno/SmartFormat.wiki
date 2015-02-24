@@ -1,6 +1,6 @@
-**SmartFormat.NET** is a simple **templating library** with an emphasis on enabling proper grammar.  
+## SmartFormat.NET: a lightweight templating library, with ...
 
-## An emphasis on Grammar
+### ... an emphasis on Grammar
 
 * Pluralization  
   `Smart.Format("You have {0} new {0:message|messages}", emails.Count)`  
@@ -14,7 +14,7 @@
 * Named placeholders  
   `Smart.Format("{Name} from {Address.City}, {Address.State}", user)`  
 
-## An emphasis on (???)
+### ... an emphasis on (???)
 
 * Fully compatible with, and fully replaces, `String.Format`  
   `Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime()) == `  
