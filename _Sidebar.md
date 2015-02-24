@@ -1,16 +1,15 @@
-#### [Home](Home)
+* [Home](Home)
+* [Overview](Overview)
 
-#### [Overview](Overview)
+* Main Features
+** Pluralization
+** Gender Conjugation
+** Lists
+** Conditionals
+** Named placeholders
 
-#### Main Features
-* Pluralization
-* Gender Conjugation
-* Lists
-* Conditionals
-* Named placeholders
-
-#### Extra Features
-* Create your own extension
-* Performance
-* Replaces `String.Format`
-* Pure C#, no dependencies, Nuget
+* Extra Features
+** Create your own extension
+** Performance
+** Replaces `String.Format`
+** Pure C#, no dependencies, Nuget
