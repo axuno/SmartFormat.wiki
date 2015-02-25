@@ -1,3 +1,6 @@
+**Obsolete**: Please use the [Choose](Choose) formatter instead.
+
+
 # Conditional Formatting Syntax
 
 The `ConditionalFormatter` provides an easy way to output text based on an argument's value. 
