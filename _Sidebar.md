@@ -6,8 +6,7 @@
  * [[Lists]]
  * [[Named placeholders]]
 * Extra Features
- * [[Console.WriteLineSmart]]
- * [[StringBuilder.AppendLineSmart]]
+ * [Console.WriteLineSmart](Console.WriteLineSmart, StringBuilder.AppendLineSmart)
  * [[Create your own extension]]
  * [[Performance]]
  * [Replaces `String.Format`](Compatibility with String.Format)
