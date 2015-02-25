@@ -11,3 +11,4 @@
  * Performance
  * Replaces `String.Format`
  * Pure C#, no dependencies, Nuget
+* [[License]]
