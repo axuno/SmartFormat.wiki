@@ -9,5 +9,5 @@
  * [[Create your own extension]]
  * [[Performance]]
  * [Replaces `String.Format`](Compatibility with String.Format)
- * [Pure C#, no dependencies, Nuget](Details)
+ * [Pure C#, no dependencies](Details)
 * [[License]]
