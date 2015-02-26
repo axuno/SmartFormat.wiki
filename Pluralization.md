@@ -20,4 +20,4 @@ Smart.Format("There {0:plural:is 1 item|are {} items}.", number);
 * The default language rule is *english*.  To use a specific rule, there are 3 ways:  
  * Change the default: `Smart.Default.GetFormatterExtension<PluralLocalizationFormatter>().DefaultTwoLetterISOLanguageName = "ru";`
  * Supply a culture info: `Smart.Format(GetCultureInfo("ru"), "{0:банан|банана|бананов}", args...)`
- * Specify the *lang* like this: `{0:plural(ru):банан|банана|бананов}`
+ * Specify the *(lang)* like this: `{0:plural(ru):банан|банана|бананов}`
