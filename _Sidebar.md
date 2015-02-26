@@ -10,5 +10,5 @@
  * [[Create your own extension]]
  * [[Performance]]
  * [Replaces `String.Format`](Compatibility with String.Format)
- * [Pure C#, no dependencies](Details)
+ * Pure C#, no dependencies
 * [[License]]
