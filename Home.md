@@ -19,7 +19,7 @@ Smart.Format("{Users:{Name}|, |, and } liked your comment", users)
 ```c#
 Smart.Format("You have {Messages.Count:choose(0,1):no new messages|a new message|{} new messages}", messages)
 ```
-#### [[Named placeholders]]
+#### [Named placeholders](Expressions and Nesting)
 ```c#
 Smart.Format("{Name} from {Address.City}, {Address.State}", user)
 ```
