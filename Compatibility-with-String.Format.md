@@ -31,7 +31,7 @@ Smart.Format("{{0}} {{{0}}} {{}}", "Zero");
 // Outputs: "{0} {Zero} {}"
 ```
 
-* Localization
+### Localization
 `Smart.Format` uses the current culture info for formatting, or you can supply your own `IFormatProvider`:  
 ```c#
 Smart.Format(CultureInfo.GetCultureInfo("en-US"), "{0:C}", 1234) // Outputs: "$1,234.00"
