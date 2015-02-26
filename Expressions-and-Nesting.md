@@ -9,7 +9,7 @@ In fact, *Smart.Format* supports several kinds of expressions:
 
 ## Types of Expressions
 
-| Data type  | What does it evaluate?                       | Examples |
+| Data type  | What does it look for?                       | Examples |
 | ---------- | -------------------------------------------- | -------- |
 | Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop.ToString}", new{ Prop = 999 })` |
 | Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
