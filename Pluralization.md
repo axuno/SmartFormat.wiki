@@ -1,4 +1,4 @@
-The `PluralFormatter` uses language-specific pluralization rules to choose different text for **singular** and **plural** forms.  Some languages can have as many as 6 different forms.
+The `PluralFormatter` uses language-specific pluralization rules to choose different text for **singular** and **plural** forms.  Some languages can have as many as 5 different forms.
 
 #### Example
 
