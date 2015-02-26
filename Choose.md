@@ -3,7 +3,7 @@ The `ChooseFormatter` lets you add simple logic to your templates.
 ### Examples
 ```c#
 Smart.Format("{0:choose(1,2,3):one|two|three|other}", number)
-Smart.Format("{0:choose(true|false):yes|no}", boolean)
+Smart.Format("{0:choose(true,false):yes|no}", boolean)
 Smart.Format("{0:choose(Male,Female):his|her|their}", genderEnum)
 Smart.Format("{0:choose(null): N/A | {} }", valueOrNull)
 ```
