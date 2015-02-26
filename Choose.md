@@ -1,3 +1,5 @@
+*Added in v1.5*
+
 The `ChooseFormatter` lets you add simple logic to your templates.  
 
 ### Examples
