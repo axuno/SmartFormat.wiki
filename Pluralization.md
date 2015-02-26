@@ -10,9 +10,9 @@ Smart.Format("There {0:plural:is 1 item|are {} items}.", number);
 #### Syntax details
 > { **Number** *: plural(lang)* : **singular** | **plural** *| more...* }
 
-| Number | *:plural* | *lang* | singular | plural | *more...* |
+| Number | *:plural* | *(lang)* | singular | plural | *more...* |
 |--------|-----------|--------|----------|--------|-----------|
-| Any Number, like `int` or `double` | *"plural" or "p" or implicit* | *2-letter language code* | the singular text | the plural text | *more plural forms* |
+| Any Number, like `int` or `double` | "plural" or "p" or *implicit* | *2-letter language code* | the singular text | the plural text | *more plural forms* |
 
 * English has two plural forms: 1 is singular, everything else is plural.  
   However, some languages have complex rules, with as many as 6 plural forms!  Special cases for 0, 2-4, or singular used for 21, 31, etc.  
