@@ -4,14 +4,14 @@
 
 *Smart.Format* takes this a step further, and lets you use named placeholders instead:  
 `Smart.Format("{FirstName} {LastName}", person)`  
-In fact, *Smart.Format* supports certain kinds of expressions:  
+In fact, *Smart.Format* supports several kinds of expressions:  
 `Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)`  
 
 ## Types of Expressions
 
 | Data type  | What does it evaluate?                       | Examples |
 | ---------- | -------------------------------------------- | -------- |
-| Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop}", new{ Prop = 999 })` |
+| Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop.ToString}", new{ Prop = 999 })` |
 | Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
 | Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
 | XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
@@ -19,3 +19,24 @@ In fact, *Smart.Format* supports certain kinds of expressions:
 
 
 ## Nesting
+In **SmartFormat**, you can use nesting to avoid repetition, such as:  
+`Smart.Format("{User.Address:{Street}, {City}, {State} {Zip}}", data)`  
+
+However, nesting is more often used with conditionals, plurals, and lists.  
+
+#### Nested Scope
+The root scope for a template is **arg0**, meaning that `{User.Address}` is equivalent to `data.User.Address`.  
+Within the nested area, however, the "scope" has changed to `User.Address`, so nested expressions like `{Street}` are evaluated against `User.Address`.  
+To illustrate this, the following are all equivalent:  
+`{User.Name} {User.Address.City} {User.Address.State}`
+`{User.Name} {User.Address:{City} {State}}`
+`{User:{Name} {Address:{City} {State}}}`
+
+Within any nested scope, you still have access to the outer scopes.  For example:  
+`{User.Address:{User.Name} {City} {State}}`  
+Here, `{User.Name}`, which is in the root scope, is still accessible from within the nested `User.Address` scope.  
+
+
+
+
+
