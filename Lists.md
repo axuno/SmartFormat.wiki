@@ -1,5 +1,13 @@
 The `ListFormatter` repeats the contents of an array (or any `IEnumerable`).
 
+#### Example
+
+```c#
+var items = new[] {"one", "two", "three"};
+Smart.Format("{0:list:{}|, |, and}", items);
+// "one, two, and three"
+```
+
 #### Syntax
 > { **IEnumerable** : *alias* : **template** | **spacer** | *finalSpacer* }
 
@@ -12,14 +20,3 @@ The `ListFormatter` repeats the contents of an array (or any `IEnumerable`).
 * *finalSpacer* if supplied, will replace the very final **spacer**
 
 
-#### Examples
-
-```c#
-var character = new { Name = "The Count", Items = new[] {"one", "two", "three"} }
-
-Smart.Format("{Name} says: {Items:{} ah ah ah|, }", character)
-// "The Count says: one ah ah ah, two ah ah ah, three ah ah ah"
-
-Smart.Format("{Name} says: {Items:{} ah ah ah|, |, and, finally, }", character)
-// "The Count says: one ah ah ah, two ah ah ah, and, finally, three ah ah ah"
-```
