@@ -9,11 +9,11 @@ Smart.Format("{0:list:{}|, |, and}", items);
 ```
 
 #### Syntax details
-> { **IEnumerable** : *alias* : **template** | **spacer** | *finalSpacer* }
+> { **IEnumerable** *: alias* : **template** | **spacer** *| finalSpacer* }
 
 | IEnumerable | *alias* | template | spacer | *finalSpacer* |
 |-------|-------|------------|----------|---------------|
-| Any `IEnumerable` | optional: "list" or "l" | required | required | *optional* |
+| Any `IEnumerable` | "list" or "l" or implicit | required | required | *optional* |
 
 * **template** will be repeated for each item
 * **spacer** will be added after each item except the last
