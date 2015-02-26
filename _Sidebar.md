@@ -2,7 +2,7 @@
 * [[Overview]]
 * Main Features
  * [[Pluralization]]
- * [[Conditionals]]
+ * [[Choose]]
  * [[Lists]]
  * [[Expressions and Nesting]]
 * Extra Features
