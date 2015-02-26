@@ -4,7 +4,7 @@
  * [[Pluralization]]
  * [[Conditionals]]
  * [[Lists]]
- * [[Expressions]]
+ * [[Expressions and Nesting]]
 * Extra Features
  * [Console.WriteLineSmart](Console.WriteLineSmart, StringBuilder.AppendLineSmart)
  * [[Create your own extension]]
