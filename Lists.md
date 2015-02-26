@@ -8,7 +8,7 @@ Smart.Format("{0:list:{}|, |, and}", items);
 // "one, two, and three"
 ```
 
-#### Syntax
+#### Syntax details
 > { **IEnumerable** : *alias* : **template** | **spacer** | *finalSpacer* }
 
 | IEnumerable | *alias* | template | spacer | *finalSpacer* |
