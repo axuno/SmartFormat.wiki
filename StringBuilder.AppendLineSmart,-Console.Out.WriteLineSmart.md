@@ -2,9 +2,9 @@ SmartFormat has a few extension methods for `StringBuilder` and `TextWriter` (wh
 
 Signatures:
 ```c#
-StringBuilder.AppendSmart("format", args...);
-StringBuilder.AppendLineSmart("format", args...);
+StringBuilder.AppendSmart("template", args...);
+StringBuilder.AppendLineSmart("template", args...);
 
-Console.Out.WriteSmart("format", args...);
-Console.Out.WriteLineSmart("format", args...);
+Console.Out.WriteSmart("template", args...);
+Console.Out.WriteLineSmart("template", args...);
 ```
