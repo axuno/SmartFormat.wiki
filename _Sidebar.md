@@ -6,7 +6,7 @@
  * [[Lists]]
  * [[Expressions and Nesting]]
 * Extra Features
- * [Console.WriteLineSmart](Console.WriteLineSmart, StringBuilder.AppendLineSmart)
+ * [Console and StringBuilder](StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart)
  * [[Create your own extension]]
  * [[Performance]]
  * [Replaces `String.Format`](Compatibility with String.Format)
