@@ -11,9 +11,9 @@ Smart.Format("{0:choose(null): N/A | {} }", valueOrNull)
 ```
 
 ### Syntax Details
-> { **Any Value** **: choose(*1|2|3*) :** choice 1 | 2 | 3 *| default* }
+> { **Any Value** **: choose(*1|2|3*) :** output 1 | output 2 | output 3 *| default* }
 
-| Any Value | choose | (1|2|3) | choice 1 .. 2 .. 3 | *default* |
+| Any Value | choose | (choices) | outputs | *default* |
 | --------- | ------ | ----- | -------- | -------- | --------- |
 | Any value | "choose" or "c" | pipe-separated list of choices | pipe-separated list of outputs | (optional) output if nothing matched |
 
