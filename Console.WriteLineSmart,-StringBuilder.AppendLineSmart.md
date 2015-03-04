@@ -5,6 +5,6 @@ Signatures:
 StringBuilder.AppendSmart("format", args...);
 StringBuilder.AppendLineSmart("format", args...);
 
-Console.WriteSmart("format", args...);
-Console.WriteLineSmart("format", args...);
+Console.Out.WriteSmart("format", args...);
+Console.Out.WriteLineSmart("format", args...);
 ```
