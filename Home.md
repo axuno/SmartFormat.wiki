@@ -17,7 +17,7 @@ Smart.Format("{Users:{Name}|, |, and } liked your comment", users)
 ```
 #### [[Choose]] (conditional logic)
 ```c#
-Smart.Format("You have {Messages.Count:choose(0,1):no new messages|a new message|{} new messages}", messages)
+Smart.Format("You have {Messages.Count:choose(0|1):no new messages|a new message|{} new messages}", messages)
 ```
 #### [Named placeholders](Expressions and Nesting)
 ```c#
