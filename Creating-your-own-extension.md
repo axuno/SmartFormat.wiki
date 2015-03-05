@@ -1,3 +1,40 @@
+## Hello World
+
+```c#
+public class HelloFormatter : IFormatter
+{
+	private string[] names = new[] {"hello", "hi"};
+	public string[] Names { get { return names; } set { this.names = value; } }
+
+	public bool TryEvaluateFormat(IFormattingInfo formattingInfo)
+	{
+		var iCanHandleThisInput = formattingInfo.CurrentValue is bool;
+		if (!iCanHandleThisInput)
+			return false;
+
+		formattingInfo.Write("HELLO ");
+		if ((bool) formattingInfo.CurrentValue)
+			formattingInfo.Write(formattingInfo.FormatterOptions);
+		else
+			formattingInfo.Write(formattingInfo.Format.GetLiteralText());
+
+		return true;
+	}
+}
+```
+
+### Example usage:
+```c#
+Smart.Default.AddExtensions(new HelloFormatter());
+
+Smart.Format("{value:hello(world):earth}", new { value = true });
+// Outputs: "HELLO world"
+Smart.Format("{value:hi(world):earth}", new { value = false });
+// Outputs: "HELLO earth"
+```
+
+## Terminology
+
 A **Format String** is the template that defines how the data should be formatted.
 
 Let's analyze the following Format String: <pre>"The user {Name} was born in {Birthday:MMMM}, is {Age:000} {Age:year|years} old, and lives in {Address.City}."</pre>
