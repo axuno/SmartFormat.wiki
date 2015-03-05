@@ -24,6 +24,6 @@ Smart.Format("{user:template(NESTED)}", new { user ])
 
 ## Alternative Syntax:
 
-The following are equivalent:
+The following are equivalent:  
 `{user:template:FIRST}`  
 `{user:template(FIRST)}`  
