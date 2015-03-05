@@ -1,5 +1,6 @@
 ## A Hello World Example
 
+### Implement `IFormatter`
 ```c#
 public class HelloFormatter : IFormatter
 {
