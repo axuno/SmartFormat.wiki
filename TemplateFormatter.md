@@ -21,3 +21,9 @@ Smart.Format("{user:template(NESTED)}", new { user ])
 // Uses the "{:template(FIRST)} {:template(last)}" template,
 // which will then render "{First.ToUpper} {Last.ToLower}"
 ```
+
+## Alternative Syntax:
+
+The following are equivalent:
+`{user:template:FIRST}`
+`{user:template(FIRST)}`
