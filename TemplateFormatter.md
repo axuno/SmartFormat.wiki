@@ -1,0 +1,22 @@
+Template Formatter allows you to register reusable templates, and use them by name.
+## Registering Templates:
+
+```c#
+var templates = new TemplateFormatter(smart);
+smart.AddExtensions(templates);
+
+templates.Register("firstLast", "{First} {Last}");
+templates.Register("lastFirst", "{Last}, {First}");
+templates.Register("FIRST", "{First.ToUpper}");
+templates.Register("last", "{Last.ToLower}");
+templates.Register("NESTED", "{:template(FIRST)} {:template(last)}");
+
+```
+## Using Registered Templates:
+
+```c#
+Smart.Format("{user:template(firstLast)}", new { user })
+// Uses the "{First} {Last}" template
+Smart.Format("{user:template(NESTED)}", new { user ])
+// Uses the "{:template(FIRST)} {:template(last)}" template
+```
