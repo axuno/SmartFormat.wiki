@@ -1,4 +1,4 @@
-## Hello World
+## A Hello World Example
 
 ```c#
 public class HelloFormatter : IFormatter
