@@ -12,8 +12,8 @@ Smart.Format("{Name} commented on {Gender:his|her|their} photo", user)
 ```
 #### [[Lists]]
 ```c#
-Smart.Format("{Users:{Name}|, |, and } liked your comment", users)
-// Outputs: "Jim, Pam, Dwight, and Michael liked your comment"
+Smart.Format("{Users:{Name}|, | and } liked your comment", users)
+// Outputs: "Jim, Pam, Dwight and Michael liked your comment"
 ```
 #### [[Choose]] (conditional logic)
 ```c#
