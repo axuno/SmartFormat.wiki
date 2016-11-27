@@ -1,6 +1,8 @@
 ## SmartFormat.NET
 A lightweight templating library, with an emphasis on grammar.  
-**SmartFormat.NET** makes it easy for a data-driven template to have proper pluralization, gender conjugation, lists, and conditional language logic.  
+**SmartFormat.NET** makes it easy for a data-driven template to have proper pluralization, gender conjugation, lists, and conditional language logic.
+
+**Note:** Most of the examples in this Wiki are using "Smart.Format(...)". This for a good reason: Smart.Format() automatically initializes the SmartFormatter with default extensions. If you're using SmartFormatter.Format() directly, then it's your job to initialize. So normally just leave SmartFormatter.Format() alone.
 
 #### [[Pluralization]]
 ```c#
