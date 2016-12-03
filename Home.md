@@ -24,6 +24,7 @@ Smart.Format("{Users:{Name}|, | and } liked your comment", new object[] { new {U
 ```
 #### [[Choose]] (conditional logic)
 ```c#
+var emails = new List<string>() {"email1", "email2", "email3"};
 Smart.Format("You have {Messages.Count:choose(0|1):no new messages|a new message|{} new messages}", new object[] {new {Messages = emails}});
 // Outputs: "You have 3 new messages"
 ```
