@@ -23,8 +23,8 @@ These events fire no matter how ```ErrorAction``` of the formatter or parser are
 ### Escaping Curly Braces
 Out of the box SmartFormat is a drop-in replacement for ```string.Format```. The consequence is, that curly braces are escaped the ```string.Format``` way. So if the desired output shall be ```{literal}```, it means doubling the open and closing curly braces:
 ```c#
-string.Format("{{literal}}"
-Smart.Format("{{literal}}"
+string.Format("{{literal}}")
+Smart.Format("{{literal}}")
 ```
 This ```string.Format``` compatibility, however, causes problems when using SmartFormat's extended formatting capabilities, like
 ```c#
@@ -37,5 +37,9 @@ The reason is the double curly braces at the end of the format string, which the
 Smart.Default.Parser.UseAlternativeEscapeChar('\\');
 Smart.Format("{0:{Persons:{Name}|, }}", model);
 ```
+With this setting the output ```{literal}``` can be achieved by ```Smart.Format("\{literal\}")```.
 
+### Security Exception
+When running on .NET Framework 4.x SmartFormat is using ```System.Runtime.Remoting.Messaging.CallContext.LogicalGet|SetData```.
+With this in place, we know that [dotnetfiddle.net](https://www.dotnetfiddle.net/) will throw a security exception. When compiling SmartFormat for .Net Core, ```LogicalGet|SetData``` is replaced by ```AsyncLocal<T>```, which does not bring this issue. Unfortunately ```AsyncLocal<T>``` is supported only on .NET Framework version 4.6 or later.
 
