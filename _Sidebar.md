@@ -2,7 +2,7 @@
 * [[Common Pitfalls]]
 * [[Overview]]
 * Main Features
- * [Error Handling and Tracking](Common Pitfalls)
+ * [Error Handling](Common Pitfalls)
  * [[Pluralization]]
  * [[Choose]]
  * [[Lists]]
