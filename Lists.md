@@ -1,4 +1,4 @@
-The `ListFormatter` repeats the contents of an array (or any `IEnumerable`).
+The `ListFormatter` repeats the contents of any ```IEnumerable```, e.g. an Array.
 
 #### Example
 
