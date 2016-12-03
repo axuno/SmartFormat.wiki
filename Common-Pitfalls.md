@@ -10,7 +10,7 @@ Smart.Default.Parser.ErrorAction = ErrorAction.ThrowError;
 ```
 
 ### Error Tracking
-Besides throwing exceptions it is possible, to trace any formatting or parsing errors by subscribing to the corresponding events. When using ```Smart.Format(...)``` these events are:
+Besides throwing and ```catch```ing exceptions it is possible, to trace any formatting or parsing errors by subscribing to the corresponding events. When using ```Smart.Format(...)``` these events are:
 ```C#
 var badPlaceholders = new HashSet<string>();
 Smart.Default.OnFormattingFailure += (sender, args) => { badPlaceholders.Add(args.Placeholder); };
