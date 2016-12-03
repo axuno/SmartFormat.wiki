@@ -39,6 +39,10 @@ Smart.Format("{0:{Persons:{Name}|, }}", model);
 ```
 With this setting the output ```{literal}``` can be achieved by ```Smart.Format("\{literal\}")```.
 
+### Formatting Numbers, Date, Time, Currency etc. Culture-aware
+Same as with ```string.Format``` it may be necessary to supply the ```CultureInfo``` in order to generate properly formatted output strings. Example:
+```Smart.Format(new CultureInfo("en-US"), "{0:C}", 1234) // Outputs: "$1,234.00"```
+
 ### Security Exception
 When running on .NET Framework 4.x SmartFormat is using ```System.Runtime.Remoting.Messaging.CallContext.LogicalGet|SetData```.
 With this in place, we know that [dotnetfiddle.net](https://www.dotnetfiddle.net/) will throw a security exception. When compiling SmartFormat for .Net Core, ```LogicalGet|SetData``` is replaced by ```AsyncLocal<T>```, which does not bring this issue. Unfortunately ```AsyncLocal<T>``` is supported only on .NET Framework version 4.6 or later.
