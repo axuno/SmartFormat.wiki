@@ -7,15 +7,23 @@ It makes it easy for a data-driven template to have proper pluralization, gender
 #### [[Pluralization]]
 ```c#
 var emails = new List<string>() {"email1", "email2", "email3"};
-Smart.Format("You have {0} new {0:message|messages}", emails.Count)
+Smart.Format("You have {0} new {0:message|messages}", emails.Count);
 // Outputs: "You have 3 messages"
 ```
 #### [Gender Conjugation](Choose)
+Exmample with named placeholders and indexed parameter:
 ```c#
 var user = new[]  { new { Name = "John", Gender = 0 }, new { Name = "Mary", Gender = 1 } };
-Smart.Format("{Name} commented on {Gender:his|her|their} photo", user[1])
+Smart.Format("{Name} commented on {Gender:his|her|their} photo", user[1]);
 // Outputs: "Mary commented on her photo"
 ```
+The following code with indexed placeholders leads to the same result as above:
+```c#
+var user = new[] { new { Name = "John", Gender = 0 }, new { Name = "Mary", Gender = 1 } };
+Smart.Default.Parser.UseAlternativeEscapeChar('\\');
+Smart.Format("{1:{Name}} commented on {1:{Gender:his|her|their}} photo", user);
+```
+
 #### [[Lists]]
 ```c#
 var Users = new[] { new { Name = "Jim" }, new { Name = "Pam" }, new { Name = "Dwight" }, new { Name = "Michael" } };
