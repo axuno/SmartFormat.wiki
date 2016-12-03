@@ -1,5 +1,6 @@
 ### Smart.Format vs. SmartFormatter.Format
 Most of the examples in this Wiki are using "Smart.Format(...)". This is for a good reason: Smart.Format() automatically initializes the SmartFormatter with default extensions. If you're using SmartFormatter.Format() directly, then it's your job to initialize. So for the beginning just leave SmartFormatter.Format() alone.
+Note: ```Smart.Format(...)``` is just the short version for ```Smart.Default.Format(...)```.
 
 ### Error Handling
 By default, SmartFormat sets ```ErrorAction``` for formatter and parser to ```ErrorAction.Ignore```. This can lead to confusing results. It's highly recommended, to turn exceptions on while developing and debugging the code:
