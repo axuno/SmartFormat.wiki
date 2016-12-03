@@ -9,7 +9,7 @@ Smart.Default.Parser.ErrorAction = ErrorAction.ThrowError;
 ```
 
 ### Error Tracking
-Besides throwing exceptions it is possible, to trace any formatting or parsing errors by subscribing to the corresponding events:
+Besides throwing exceptions it is possible, to trace any formatting or parsing errors by subscribing to the corresponding events. When using ```Smart.Format(...)``` these events are:
 ```C#
 var badPlaceholders = new HashSet<string>();
 Smart.Default.OnFormattingFailure += (sender, args) => { badPlaceholders.Add(args.Placeholder); };
@@ -18,4 +18,23 @@ var parsingErrorText = new HashSet<string>();
 Smart.Default.Parser.OnParsingFailure += (sender, args) => { parsingErrorText.Add(args.RawText); };
 ```
 These events fire no matter how ```ErrorAction``` of the formatter or parser are set. Opposed to exceptions, **all errors** will be reported, not only the first failure. Going this way you can decide in your code more fine grained, how to deal with errors.
+
+### Escaping Curly Braces
+Out of the box SmartFormat is a drop-in replacement for ```string.Format```. The consequence is, that curly braces are escaped the ```string.Format``` way. So if the desired output shall be ```{literal}```, it means doubling the open and closing curly braces:
+```c#
+string.Format("{{literal}}"
+Smart.Format("{{literal}}"
+```
+This ```string.Format``` compatibility, however, causes problems when using SmartFormat's extended formatting capabilities, like
+```c#
+// This won't work with default settings!
+Smart.Format("{0:{Persons:{Name}|, }}", model);
+```
+The reason is the double curly braces at the end of the format string, which the parser will escape, leading to a missing closing brace exception. Luckily, this easy to solve:
+```c#
+// This will work
+Smart.Default.Parser.UseAlternativeEscapeChar('\\');
+Smart.Format("{0:{Persons:{Name}|, }}", model);
+```
+
 
