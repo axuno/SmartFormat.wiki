@@ -6,6 +6,7 @@
  * [[Choose]]
  * [[Lists]]
  * [[Expressions and Nesting]]
+ * [[Several Data Sources]]
 * Extra Features
  * [Console and StringBuilder](StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart)
  * [TemplateFormatter](TemplateFormatter)
