@@ -3,6 +3,7 @@
 * [[Overview]]
 * Main Features
  * [Error Handling](Common Pitfalls)
+ * [[Conditional]]
  * [[Pluralization]]
  * [[Choose]]
  * [[Lists]]
