@@ -4,6 +4,13 @@ It makes it easy for a data-driven template to have proper pluralization, gender
 
 > **Note:** Before getting started, carefully read the chapter about [[Common Pitfalls]]. It's a real time saver :)
 
+#### [[Conditional]]
+```c#
+Smart.Format("Enabled? {0:Yes|No}", false);
+// Outputs: No
+Smart.Format("My birthday {0:was on|will be on} {0:MMMM d}", new DateTime(2016, 10, 04));
+// Outputs - if the date in the parameter is the past from DateTime.Now: My birthday was on October 4
+```
 #### [[Pluralization]]
 ```c#
 var emails = new List<string>() {"email1", "email2", "email3"};
