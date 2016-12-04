@@ -22,9 +22,11 @@ In fact, *Smart.Format* supports several kinds of expressions:
 In **SmartFormat**, you can use nesting to avoid repetition, such as:  
 `Smart.Format("{User.Address:{Street}, {City}, {State} {Zip}}", data)`  
 
-However, nesting is more often used with conditionals, plurals, and lists.  
+Nesting is often used with conditionals, plurals, and lists.
 
 #### Nested Scope
+When using nested placeholders, it is necessary to understand the scope that Reflection will use. A nested placeholder always starts off with the scope of the item that contains it.
+
 The root scope for a template is **arg0**, meaning that `{User.Address}` is equivalent to `data.User.Address`.  
 Within the nested area, however, the "scope" has changed to `User.Address`, so nested expressions like `{Street}` are evaluated against `User.Address`.  
 To illustrate this, the following are all equivalent:  
