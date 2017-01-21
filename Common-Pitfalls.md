@@ -31,7 +31,7 @@ This ```string.Format``` compatibility, however, causes problems when using Smar
 // This won't work with default settings!
 Smart.Format("{0:{Persons:{Name}|, }}", model);
 ```
-The reason is the double curly braces at the end of the format string, which the parser will escape, leading to a missing closing brace exception. Luckily, this easy to solve:
+The reason is the double curly braces at the end of the format string, which the parser will escape, leading to a missing closing brace exception. Luckily, this is easy to solve:
 ```c#
 // This will work
 Smart.Default.Parser.UseAlternativeEscapeChar('\\');
