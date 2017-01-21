@@ -27,7 +27,7 @@ Smart.Format("{Name} commented on {Gender:his|her|their} photo", user[1]);
 The following code with indexed placeholders leads to the same result as above:
 ```c#
 var user = new[] { new { Name = "John", Gender = 0 }, new { Name = "Mary", Gender = 1 } };
-Smart.Default.Parser.UseAlternativeEscapeChar('\\');
+Smart.Default.Parser.UseAlternativeEscapeChar('\\'); // inmportant
 Smart.Format("{1:{Name}} commented on {1:{Gender:his|her|their}} photo", user);
 ```
 
