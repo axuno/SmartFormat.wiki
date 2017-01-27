@@ -39,6 +39,8 @@ Smart.Format("{0:{Persons:{Name}|, }}", model);
 ```
 With this setting the output ```{literal}``` can be achieved by ```Smart.Format("\{literal\}")```.
 
+So in short: Set ```Smart.Default.Parser.UseBraceEscaping()``` as soon as you're using complex formatters, use the default behavior in order to achieve ```string.Format``` compatibility.
+
 ### Formatting Numbers, Date, Time, Currency etc. Culture-aware
 Same as with ```string.Format``` it may be necessary to supply the ```CultureInfo``` in order to generate properly formatted output strings. Example:
 ```Smart.Format(new CultureInfo("en-US"), "{0:C}", 1234) // Outputs: "$1,234.00"```
