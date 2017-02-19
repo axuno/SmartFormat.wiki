@@ -1,6 +1,6 @@
 SmartFormat.NET lets you use dot notation inside ```{place.holders}```. This is the same concept as accessing class members in C#.
 
-## The string.Format way
+## string.Format
 In C# you would use the following code for a static format expression:
 ```csharp
 var addr = new Address();
@@ -10,7 +10,7 @@ From a performance perspective this is the fastest way to get a formatted result
 
 **Performance Index: 1**
 
-## Using Reflection
+## Smart.Format Using Reflection
 The most obvious usage of dot notation is with a class instance as an argument to ```Smart.Format```. Let's assume an ```Address``` class having a ```City``` class as one of its properties. Then the code is:
 ```csharp
 var result = Smart.Format("Address: {City.ZipCode} {City.Name}, {City.AreaCode}", new Address());
@@ -19,7 +19,7 @@ This time the format string can be assigned and changed at runtime. Accessing cl
 
 **Performance Index: 56**
 
-## Using a Dictionary
+## Smart.Format Using a Dictionary
 Another option to make use of dot notation is with a ```Dictionary``` as an argument to ```Smart.Format```.
 You simple write some code to create a hierarchical projection of all required class members to ```Dictionary```. For our ```Address``` class with a property of class ```City``` the code could be:
 ```csharp
