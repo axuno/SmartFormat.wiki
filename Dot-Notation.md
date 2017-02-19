@@ -6,7 +6,7 @@ In C# you would use the following code for a static format expression:
 var addr = new Address();
 var result = $"Address: {addr.City.ZipCode} {addr.City.Name}, {addr.City.AreaCode}\n"
 ```
-From a performance perspective this is the fastest way to get a formatted result. However, the format string is defined during compile time. In case the format string should be variable, ```string.Format``` is limited to indexed placeholders like ```{0} {1}```. Not very handy for big number of placeholders.
+From a performance perspective this is the fastest way to get a formatted result. However, the format string is defined during compile time. In case the format string should be variable, ```string.Format``` is limited to indexed placeholders like ```"{0}, {1}"```. Not very handy for a big number of placeholders.
 
 **Performance Index: 1**
 
