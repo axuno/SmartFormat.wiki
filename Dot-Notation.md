@@ -20,7 +20,7 @@ This time the format string can be assigned and changed at runtime. Accessing cl
 **Performance Index: 56**
 
 ## Smart.Format Using a Dictionary
-Another option to make use of dot notation is with a ```Dictionary``` as an argument to ```Smart.Format```.
+Another option to make use of dot notation is with a ```Dictionary``` hierarchy as an argument to ```Smart.Format```.
 You simple write some code to create a hierarchical projection of all required class members to ```Dictionary```. For our ```Address``` class with a property of class ```City``` the code could be:
 ```csharp
 public Dictionary<string, string> ToDictionary()
