@@ -1,4 +1,3 @@
-# Dot Notation
 SmartFormat.NET lets you use dot notation inside ```{place.holders}```. This is the same concept as accessing class members in C#.
 
 ## The string.Format way
