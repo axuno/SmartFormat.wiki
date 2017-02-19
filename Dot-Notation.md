@@ -17,7 +17,7 @@ var result = Smart.Format("Address: {City.ZipCode} {City.Name}, {City.AreaCode}"
 ```
 This time the format string can be assigned and changed at runtime. Accessing class members with reflection brings a performance penalty:
 
-**Performance Index: 56**
+**Performance Index: 70**
 
 ## Smart.Format Using a Dictionary
 Another option to make use of dot notation is with a ```Dictionary``` hierarchy as an argument to ```Smart.Format```.
@@ -37,7 +37,7 @@ This dictionary is the value of a parent Dictionary key-value-pair with a key of
 ```csharp
 var result = Smart.Format("Address: {City.ZipCode} {City.Name}, {City.AreaCode}", new Address().ToDictionary());
 ```
-This is about 4 times faster than reflection, coming with a certain memory (and coding) penalty.
+This is almost 6 times faster than reflection, coming with a certain memory (and coding) penalty.
 
 **Performance Index: 12**
 
