@@ -2,6 +2,7 @@
 * [[Common Pitfalls]]
 * [[Overview]]
 * Main Features
+ * [[Dot Notation]]
  * [Error Handling](Common Pitfalls)
  * [[Conditional]]
  * [[Pluralization]]
