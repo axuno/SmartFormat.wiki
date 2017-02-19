@@ -39,7 +39,7 @@ var result = Smart.Format("Address: {City.ZipCode} {City.Name}, {City.AreaCode}"
 ```
 This is about 4 times faster than reflection, coming with a certain memory (and coding) penalty.
 
-**Performance Index: 14**
+**Performance Index: 12**
 
 ## Conclusion
 
