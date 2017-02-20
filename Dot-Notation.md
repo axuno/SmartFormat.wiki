@@ -37,7 +37,9 @@ This dictionary is the value of a parent Dictionary key-value-pair with a key of
 ```csharp
 var result = Smart.Format("Address: {City.ZipCode} {City.Name}, {City.AreaCode}", new Address().ToDictionary());
 ```
-This is almost 6 times faster than reflection, coming with a certain memory (and coding) penalty.
+This is almost 6 times faster than reflection, coming with a certain memory penalty.
+
+**Note**: Well known ORM Frameworks have built-in support to project entities or query results to Dictionaries (e.g. MS Entity Framework or LLBLGen Pro, just to name two of them). So here it's easy to take advantage of ```Dictionary``` arguments to ```Smart.Format``` with almost no additional coding.
 
 **Performance Index: 12**
 
@@ -53,5 +55,5 @@ The tests for calculating the performance indexes where setup as follows:
 * Each test ran with 100,000 iterations
 * Release build running with NUnit 3 on .Net Framework 4.5 
 
-The performance test is part of the DictionaryFormatter unit tests.
+The performance test is part of the ```DictionaryFormatter``` unit tests.
 
