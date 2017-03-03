@@ -59,4 +59,4 @@ Smart.Format("{Name} from {Address.City}, {Address.State}", addrList);
 * Pure C# library.  
 * Fast, small, lightweight.  Even with all these features, `Smart.Format` performs nearly as well as `string.Format` -- creating output in *micro*seconds.  
   It can even out-perform `string.Format`: parsing results can be cached, plugins can be disabled, output can be streamed.  It's **FAST**.
-* Available via Nuget: `Install-Package SmartFormat.NET
+* Available via Nuget: `Install-Package SmartFormat.NET`
