@@ -18,7 +18,7 @@ Smart.Format("You have {0} new {0:message|messages}", emails.Count);
 // Outputs: "You have 3 messages"
 ```
 #### [Gender Conjugation](Choose)
-Exmample with named placeholders and indexed parameter:
+Example with named placeholders and indexed parameter:
 ```c#
 var user = new[]  { new { Name = "John", Gender = 0 }, new { Name = "Mary", Gender = 1 } };
 Smart.Format("{Name} commented on {Gender:his|her|their} photo", user[1]);
