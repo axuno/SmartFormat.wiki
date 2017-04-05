@@ -20,4 +20,17 @@ var result = Smart.Format("{0:list:{}|, |, and }", new object[] { items });
 * **spacer** will be added after each item except the last
 * *finalSpacer* if supplied, will replace the very final **spacer**
 
+#### Nested IEnumerable Example
 
+    var array1 = new[] { "Pepsi", "Coke", "Mt. Dew", "water" };
+    var array2 = new[] { "pizza", "hamburger" };
+    var array3 = new[] { "fries", "chips", "pretzels" };
+    var array4 = new[] { "carrots", "corn", "green beans" };
+    var arrayOfArrays = new[] { array1, array2, array3, array4 };
+
+    var namedFormatString = "{Results:list:{:list:|, |, and }|; |; }";
+
+    Console.WriteLine(SmartFormat.Smart.Format(namedFormatString, new {Results = arrayOfArrays}));
+
+    //outputs:
+    //Pepsi, Coke, Mt. Dew, and water; pizza, and hamburger; fries, chips, and pretzels; carrots, corn, and green beans
