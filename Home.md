@@ -37,13 +37,13 @@ var Users = new[] { new { Name = "Jim" }, new { Name = "Pam" }, new { Name = "Dw
 Smart.Format("{Users:{Name}|, | and } liked your comment", new object[] { new {Users = Users}});
 // Outputs: "Jim, Pam, Dwight and Michael liked your comment"
 ```
-#### [[Choose]] (conditional logic)
+#### [[Conditional logic|Choose]]
 ```c#
 var emails = new List<string>() {"email1", "email2", "email3"};
 Smart.Format("You have {Messages.Count:choose(0|1):no new messages|a new message|{} new messages}", new object[] {new {Messages = emails}});
 // Outputs: "You have 3 new messages"
 ```
-#### [Named placeholders](Expressions and Nesting)
+#### [[Named placeholders|Expressions and Nesting]]
 ```c#
 var addrList = new[] { 	new { Name = "Jim", Address = new {City = "New York", State = "NY"} } };
 Smart.Format("{Name} from {Address.City}, {Address.State}", addrList);
