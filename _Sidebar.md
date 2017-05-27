@@ -2,20 +2,20 @@
 * [[Common Pitfalls]]
 * [[Overview]]
 * Main Features
- * [[Dot Notation]]
- * [Error Handling](Common Pitfalls)
- * [[Conditional]]
- * [[Pluralization]]
- * [[Choose]]
- * [[Lists]]
- * [[Expressions and Nesting]]
- * [[Several Data Sources]]
+  * [[Dot Notation]]
+  * [[Error Handling|Common Pitfalls]]
+  * [[Conditional]]
+  * [[Pluralization]]
+  * [[Choose]]
+  * [[Lists]]
+  * [[Expressions and Nesting]]
+  * [[Several Data Sources]]
 * Extra Features
- * [Console and StringBuilder](StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart)
- * [TemplateFormatter](TemplateFormatter)
+  * [[Console and StringBuilder|StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart]]
+  * [[TemplateFormatter]]
 * Additional Info
- * [[Creating your own extension]]
- * [[Performance]]
- * [Replaces `String.Format`](Compatibility with String.Format)
- * Pure C#, no dependencies
+  * [[Creating your own extension]]
+  * [[Performance]]
+  * [[Replaces `String.Format`|Compatibility with String.Format]]
+  * Pure C#, no dependencies
 * [[License]]
