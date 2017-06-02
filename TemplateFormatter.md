@@ -2,6 +2,7 @@ Template Formatter allows you to register reusable templates, and use them by na
 
 ## Registering Templates
 ```c#
+var smart = Smart.CreateDefaultSmartFormat();
 var templates = new TemplateFormatter(smart);
 smart.AddExtensions(templates);
 
