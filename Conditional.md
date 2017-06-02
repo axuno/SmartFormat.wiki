@@ -19,9 +19,9 @@ The behavior of Conditional Formatting varies depending on the data type of the 
 |          | "{0:negative\|zero\|positive}" | "My birthday {0:was {0} ago\|is today!\|will be in {0} from now}" |
 | Object   | "{0:default\|nothing}"         | "Property: {0:{0}\|(Nothing)}"
 
-### Complex conditions
+### Complex conditions (for numbers)
 
-Each parameter is separated by "|". The comparison is followed by a "?" and then the text. The last (default) entry does not contain a comparison nor a "?". Valid comparisons: >= > = < <= !=.
+Each parameter is separated by "|". The comparison is followed by a "?" and then the text. The last (default) entry does not contain a comparison nor a "?". Valid comparisons: ">=" ">" "=" "<" "<=" "!=".
 
 Comparisons can be combined using "&" for AND or "/" for OR. 
 
