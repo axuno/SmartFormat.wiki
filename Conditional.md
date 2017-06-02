@@ -21,7 +21,7 @@ The behavior of Conditional Formatting varies depending on the data type of the 
 
 ### Complex conditions (for numbers)
 
-Each parameter is separated by "|". The comparison is followed by a "?" and then the text. The last (default) entry does not contain a comparison nor a "?". Valid comparisons: ">=" ">" "=" "<" "<=" "!=".
+Each parameter is separated by "|". The comparison is followed by a "?" and then the text. The last (default) entry does not contain a comparison nor a "?". Valid comparisons: ">=", ">", "=", "<", "<=", "!=".
 
 Comparisons can be combined using "&" for AND or "/" for OR. 
 
