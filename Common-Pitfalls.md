@@ -45,6 +45,26 @@ So in short: Set ```Smart.Default.Parser.UseBraceEscaping()``` as soon as you're
 Same as with ```string.Format``` it may be necessary to supply the ```CultureInfo``` in order to generate properly formatted output strings. Example:
 ```Smart.Format(new CultureInfo("en-US"), "{0:C}", 1234) // Outputs: "$1,234.00"```
 
+### The Template Formatter
+Keeping the following steps is important.
+1. Have a formatter
+```
+var formatter = Smart.CreateDefaultSmartFormat();
+```
+2. Create a ```TemplateFormatter``` object.
+```
+var templates = new TemplateFormatter(formatter);
+```
+3. Add the ```TemplateFormatter``` to the formatter extensions
+```
+formatter.AddExtensions(templates);
+```
+4. Finally register the templates
+```
+templates.Register("SomeTemplate", "The template content: {variable}");
+```
+Why? When adding a template, the value will be parsed using all extensions. At this stage the ```TemplateFormatter``` should already be part of the extensions. Only then it will be possible to have nested templates.
+
 ### Security Exception
 When running on .NET Framework 4.x SmartFormat is using ```System.Runtime.Remoting.Messaging.CallContext.LogicalGet|SetData``` in its ```ListFormatter```.
 With this in place, we know that [dotnetfiddle.net](https://www.dotnetfiddle.net/) will throw a security exception. When compiling SmartFormat for .Net Core, ```LogicalGet|SetData``` is replaced by ```AsyncLocal<T>```, which does not bring this issue. Unfortunately ```AsyncLocal<T>``` is supported only on .NET Framework version 4.6 or later.
