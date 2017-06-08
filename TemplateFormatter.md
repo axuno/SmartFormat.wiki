@@ -16,7 +16,7 @@ templates.Register("NESTED", "{:template(FIRST)} {:template(last)}");
 ## Using Registered Templates
 
 ```c#
-var user = new{First = "First", Last = "Last"};
+var user = new {First = "First", Last = "Last"};
 Smart.Format("{:template(firstLast)}", user);
 // Uses the "{First} {Last}" template
 Smart.Format("{:template(NESTED)}", user);
