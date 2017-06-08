@@ -16,9 +16,10 @@ templates.Register("NESTED", "{:template(FIRST)} {:template(last)}");
 ## Using Registered Templates
 
 ```c#
-Smart.Format("{user:template(firstLast)}", new { user })
+var user = new{First = "First", Last = "Last"};
+Smart.Format("{:template(firstLast)}", user);
 // Uses the "{First} {Last}" template
-Smart.Format("{user:template(NESTED)}", new { user ])
+Smart.Format("{:template(NESTED)}", user);
 // Uses the "{:template(FIRST)} {:template(last)}" template,
 // which will then render "{First.ToUpper} {Last.ToLower}"
 ```
