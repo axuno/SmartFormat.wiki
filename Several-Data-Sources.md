@@ -1,6 +1,6 @@
 **Note**:
 
-The examples below use Dictionaries for simplicy. In the same manner other types than Dictionaries can be used as data sources.
+The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
 
 ## SmartObjects
 
