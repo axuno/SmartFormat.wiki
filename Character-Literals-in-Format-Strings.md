@@ -19,6 +19,8 @@ There is a property ```ConvertCharacterStringLiterals``` in ```SmartSettings```.
 
 ```string.Format("\t")``` and ```Smart.Format(@"\t")   will return a "TAB" character
 
+Character literals are allowed in all formatters.
+
 **ConvertCharacterStringLiterals = false**
 
 Character string literals are not converted.
