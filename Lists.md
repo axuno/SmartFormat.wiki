@@ -20,6 +20,8 @@ var result = Smart.Format("{0:list:{}|, |, and }", new object[] { items });
 * **spacer** will be added after each item except the last
 * *finalSpacer* if supplied, will replace the very final **spacer**
 
+**Note**: The spacers may also in include character literals. So e.g. instead of a comma you could also use \n for listing each item on a new line.
+
 #### Nested IEnumerable Example
 
     var array1 = new[] { "Pepsi", "Coke", "Mt. Dew", "water" };
