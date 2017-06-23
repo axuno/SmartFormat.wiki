@@ -14,6 +14,7 @@
 * Extra Features
   * [[Console and StringBuilder|StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart]]
   * [[TemplateFormatter]]
+  * [[SmartSettings]] to control Smart.Format behavior
 * Additional Info
   * [[Creating your own extension]]
   * [[Performance]]
