@@ -1,5 +1,4 @@
 * [[Home]]
-* **[[New in release 2.1]]**
 * [[Common Pitfalls]]
 * [[Overview]]
 * Main Features
