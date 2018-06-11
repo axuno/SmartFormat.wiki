@@ -18,6 +18,6 @@
 * Additional Info
   * [[Creating your own extension]]
   * [[Performance]]
-  * [[Compatibility with String.Format]]
+  * [[Compatibility with string.Format]]
   * Pure C#, minimal dependencies
 * [[License]]
