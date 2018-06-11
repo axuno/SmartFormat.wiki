@@ -1,4 +1,4 @@
-## Is Smart.Format compatible with String.Format?
+## Is Smart.Format compatible with string.Format?
 
 Absolutely.  The core of `Smart.Format` supports **all** the features of `String.Format`.  
 You can read about the standard features of `String.Format` [[at Microsoft's Composite Formatting reference page|http://msdn.microsoft.com/en-us/library/txafckwd.aspx]].  The main features are:
