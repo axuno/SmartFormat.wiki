@@ -5,7 +5,7 @@
 | Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop.ToString}", new{ Prop = 999 })` |
 | Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
 | Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
-| JSON       | Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
+| JObject (JSON)| Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
 | XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
 | Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
 
