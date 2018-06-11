@@ -10,11 +10,11 @@
 | Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
 
 
+## SmartObjects
+
 **Note**:
 
 The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
-
-## SmartObjects
 
 With SmartObjects
 * all objects used for Smart.Format can be collected in one place as the *first* argument
