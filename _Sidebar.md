@@ -8,7 +8,7 @@
   * [[Pluralization]]
   * [[Choose]]
   * [[Lists]]
-  * [[Expressions and Nesting]]
+  * [[Placeholders and Nesting]]
   * [[Data Sources]]
   * [[Character Literals in Format Strings]]
 * Extra Features
