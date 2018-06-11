@@ -33,3 +33,9 @@ In case you'll need it, it must be added like so:
 ```CSharp
 Smart.Default.FormatterExtensions.Add(new IsMatchFormatter { RegexOptions = RegexOptions.CultureInvariant });
 ```
+
+### Limitations
+
+In the *options* part of the **IsMatchFormatter** not all *RegEx* characters are valid.
+E.g.: No curly braces or paranthesis.
+This is because the same parser is used as for all other extensions.
