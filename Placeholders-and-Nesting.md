@@ -7,17 +7,6 @@
 In fact, *Smart.Format* supports several kinds of expressions:  
 `Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)`  
 
-## Types of Expressions
-
-| Data type  | What does it look for?                       | Examples |
-| ---------- | -------------------------------------------- | -------- |
-| Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop.ToString}", new{ Prop = 999 })` |
-| Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
-| Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
-| XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
-| Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
-
-
 ## Nesting
 In **SmartFormat**, you can use nesting to avoid repetition, such as:  
 `Smart.Format("{User.Address:{Street}, {City}, {State} {Zip}}", data)`  
