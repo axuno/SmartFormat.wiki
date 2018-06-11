@@ -8,6 +8,7 @@
   * [[Pluralization]]
   * [[Choose]]
   * [[Lists]]
+  * [[IsMatch]]
   * [[Placeholders and Nesting]]
   * [[Data Sources]]
   * [[Character Literals in Format Strings]]
