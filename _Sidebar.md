@@ -9,7 +9,7 @@
   * [[Choose]]
   * [[Lists]]
   * [[Expressions and Nesting]]
-  * [[Several Data Sources]]
+  * [[Data Sources]]
   * [[Character Literals in Format Strings]]
 * Extra Features
   * [[Console and StringBuilder|StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart]]
