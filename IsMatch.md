@@ -5,10 +5,10 @@ The `IsMatchFormatter` lets you evaluate regular expressions to control the outp
 var data = new Dictionary<string,object>() { {"theKey", "Some123Content"}};
 
 Smart.Format("{theKey:ismatch(^.+123.+$):Okay - {}|No match content}", data);
-// Output: Okay - Some123Content
+// result: Okay - Some123Content
 
 Smart.Format("{theKey:ismatch(^.+123.+$):Fixed content if match|No match content}", data);
-// Output: Fixed content if match
+// result: Fixed content if match
 ```
 
 Working with lists:
@@ -16,10 +16,10 @@ Working with lists:
 var myList = new List<int> {100, 200, 300};
 
 Smart.Format(CultureInfo.InvariantCulture, "{0:list:{:ismatch(^100|200|999$):{:0.00}|'no match'}|, | and }", myList));
-// Output: 100.00, 200.00 and 'no match'
+// result: 100.00, 200.00 and 'no match'
 
 Smart.Format(CultureInfo.InvariantCulture, "{0:list:{:ismatch(^100|200|999$):'match'|'no match'}|, | and }", myList));
-// Output: 'match', 'match' and 'no match'
+// result: 'match', 'match' and 'no match'
 ```
 
 ### Syntax Details
