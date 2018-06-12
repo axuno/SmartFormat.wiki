@@ -10,12 +10,12 @@
 | Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
 
 ### JSON
-JSON also comes in handy when processing data in a web api application, or even when querying from SQL Server:
+JSON also comes in handy when processing data in a web api application where the argument submitted from the browser to the controller is a ```JObject```. Another scenario is working with queries from SQL Server:
 ```SQL
 SELECT 'John' AS [FirstName], 'Doe' AS [LastName], 32 AS [Age]
 FOR JSON PATH, ROOT('Father')
 ```
-So you can parse the query result into a ```JObject``` and give it to SmartFormat as an argument. ```JObject``` may be an array for the **ListFormatter**.
+You can parse the query result into a ```JObject``` and give it to SmartFormat as an argument. ```JObject``` may be an array for the **ListFormatter**.
 
 ## SmartObjects
 
