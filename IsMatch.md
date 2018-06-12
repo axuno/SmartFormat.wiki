@@ -37,5 +37,5 @@ Smart.Default.FormatterExtensions.Add(new IsMatchFormatter { RegexOptions = Rege
 ### Limitations
 
 In the *options* part of the **IsMatchFormatter** not all *RegEx* characters are valid.
-E.g.: No curly braces or paranthesis.
+E.g.: No curly braces or parenthesis.
 This is because the same parser is used as for all other extensions.
