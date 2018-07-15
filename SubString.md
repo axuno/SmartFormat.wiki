@@ -14,9 +14,4 @@ Smart.Format("{City:substr(0,3)}", people.First());
 
 > Note:
 
-The **SubStringFormatter** is not included in the default SmartFormatter instance. 
-In case you'll need it, it must be added like so:
-
-```CSharp
-Smart.Default.FormatterExtensions.Add(new SubStringFormatter());
-```
+The **SubStringFormatter** is included in the default SmartFormatter instance.
