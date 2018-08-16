@@ -5,8 +5,8 @@ Note: ```Smart.Format(...)``` is just the short version for ```Smart.Default.For
 ### Error Handling
 By default, SmartFormat sets ```ErrorAction``` for formatter and parser to ```ErrorAction.Ignore```. This can lead to confusing results. It's highly recommended, to turn exceptions on while developing and debugging the code:
 ```C#
-Smart.Default.ErrorAction = ErrorAction.ThrowError;
-Smart.Default.Parser.ErrorAction = ErrorAction.ThrowError;
+Smart.Default.Settings.FormatErrorAction = ErrorAction.ThrowError;
+Smart.Default.Settings.ParseErrorAction = ErrorAction.ThrowError;
 ```
 
 ### Error Tracking
