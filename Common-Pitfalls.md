@@ -3,7 +3,7 @@ Most of the examples in this Wiki are using "Smart.Format(...)". This is for a g
 Note: ```Smart.Format(...)``` is just the short version for ```Smart.Default.Format(...)```.
 
 ### Error Handling
-By default, SmartFormat sets ```ErrorAction``` for formatter and parser to ```ErrorAction.Ignore```. This can lead to confusing results. It's highly recommended, to turn exceptions on while developing and debugging the code:
+By default, SmartFormat sets ```ErrorAction``` for formatter and parser to ```ErrorAction.ThrowError```. If you change it to ```ErrorAction.Ignore```, this can lead to confusing results. It's highly recommended, to turn exceptions on at least while developing and debugging the code:
 ```C#
 Smart.Default.Settings.FormatErrorAction = ErrorAction.ThrowError;
 Smart.Default.Settings.ParseErrorAction = ErrorAction.ThrowError;
