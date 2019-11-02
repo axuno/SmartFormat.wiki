@@ -6,6 +6,7 @@
 | Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
 | Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
 | JObject (JSON)| Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
+| ValueTuple | Find elements of objects in ValueTuple by their member name | `Smart.Format("{Name1} {Name1}", (obj1, obj2));` |
 | XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
 | Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
 
@@ -17,11 +18,37 @@ FOR JSON PATH, ROOT('Father')
 ```
 You can parse the query result into a ```JObject``` and give it to SmartFormat as an argument. ```JObject``` may be an array for the **ListFormatter**.
 
+## ValueTuples
+
+**Note**:
+
+* The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
+* Use ```ValueTuple```s (introduced in v2.5) instead of ```SmartObjects``` because they are less expensive.
+
+With ValueTuples
+* all objects used for Smart.Format can be collected in one place as the *first* argument
+* the format string can be written like each object would be the first argument of Smart.Format
+* there is no need to bother from which argument a value should come from
+* child ValueTuples will be flattened
+
+Example:
+
+```csharp
+var dict1 = new Dictionary<string, string> { {"dict1key", "dict1 Value"} };
+var dict2 = new Dictionary<string, string> { { "dict2key", "dict2 Value" } };
+
+Smart.Format("[{dict1key}] [{dict2key}] and more...", (dict1, dict2));
+
+// result:
+// "[dict1 Value] [dict2 Value] and more"
+```
+
 ## SmartObjects
 
 **Note**:
 
-The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
+* The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
+* Use ```ValueTuple```s instead of ```SmartObjects``` because they are less expensive.
 
 With SmartObjects
 * all objects used for Smart.Format can be collected in one place as the *first* argument
