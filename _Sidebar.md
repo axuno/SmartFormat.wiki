@@ -22,5 +22,4 @@
   * [[Creating your own extension]]
   * [[Performance]]
   * [[Compatibility with string.Format]]
-  * Pure C#, minimal dependencies
 * [[License]]
