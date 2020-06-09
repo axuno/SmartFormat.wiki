@@ -5,18 +5,19 @@
 | Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop.ToString}", new{ Prop = 999 })` |
 | Dictionary | Keys                                         | `Smart.Format("{SomeKey}", new Dictionary<string, object>(){ { "SomeKey", 999 } } )` |
 | Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
-| JObject (JSON)| Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
+| JObject<br/>(Newtonsoft JSON)| Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
+| JElement<br/>(System.Text.Json)| Finds child elements by name                 | `Smart.Format("{Name}", JsonDocument.Parse("{ \"Name\":\"John\"}").RootElement)` |
 | ValueTuple | Find elements of objects in ValueTuple by their member name | `Smart.Format("{Name1} {Name1}", (obj1, obj2));` |
 | XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
 | Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
 
 ### JSON
-JSON also comes in handy when processing data in a web api application where the argument submitted from the browser to the controller is a ```JObject```. Another scenario is working with queries from SQL Server:
+JSON also comes in handy when processing data in a web API application where the argument submitted from the browser to the controller is JSON. Another scenario is working with queries from SQL Server:
 ```SQL
 SELECT 'John' AS [FirstName], 'Doe' AS [LastName], 32 AS [Age]
 FOR JSON PATH, ROOT('Father')
 ```
-You can parse the query result into a ```JObject``` and give it to SmartFormat as an argument. ```JObject``` may be an array for the **ListFormatter**.
+You can parse the query result into a ```JObject``` (Newtonsoft.Json) or ```JElement``` (System.Text.Json) and give it to SmartFormat as an argument. ```JObject``` and ```JElement``` may contain arrays for the **ListFormatter**.
 
 ## ValueTuples
 
