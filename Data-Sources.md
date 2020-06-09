@@ -17,7 +17,7 @@ JSON also comes in handy when processing data in a web API application where the
 SELECT 'John' AS [FirstName], 'Doe' AS [LastName], 32 AS [Age]
 FOR JSON PATH, ROOT('Father')
 ```
-You can parse the query result into a ```JObject``` (Newtonsoft.Json) or ```JElement``` (System.Text.Json) and give it to SmartFormat as an argument. ```JObject``` and ```JElement``` may contain arrays for the **ListFormatter**.
+You can parse the query result into a ```JObject``` (Newtonsoft.Json) or ```JsonElement``` (System.Text.Json) and give it to SmartFormat as an argument. ```JObject``` and ```JElement``` may contain arrays for the **ListFormatter**.
 
 ## ValueTuples
 
