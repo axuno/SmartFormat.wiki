@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Common Pitfalls]]
-* [[HTML with CSS / JavaScript]]
+* [[HTML with CSS or JavaScript]]
 * [[Overview]]
 * Main Features
   * [[Dot Notation]]
