@@ -1,17 +1,38 @@
 ## Named placeholders
-*String.Format* references all args by index:  
-`String.Format("{0} {1}", person.FirstName, person.LastName)`  
+```Csharp 
+var person = new {FirstName = "John", LastName = "Long"}, Address = new {City = "London"}
+```
+
+*string.Format* references all args by index:  
+`string.Format("{0} {1}", person.FirstName, person.LastName)`  
 
 *Smart.Format* takes this a step further, and lets you use named placeholders instead:  
 `Smart.Format("{FirstName} {LastName}", person)`  
-In fact, *Smart.Format* supports several kinds of expressions:  
+
+In fact, *Smart.Format* supports several kinds of expressions (parameterless methods): 
+
 `Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)`  
 
 ## Nesting
-In **SmartFormat**, you can use nesting to avoid repetition, such as:  
-`Smart.Format("{User.Address:{Street}, {City}, {State} {Zip}}", data)`  
+```Csharp 
+var data = new {Person = new {FirstName = "John", LastName = "Long"}, Address = new {City = "London"}};
+```
+In **SmartFormat**, you can use nesting to avoid repetition, such as:
+```Csharp
+// This is necessary here to avoid undesired trailing blanks:
+// }}} are now considered as 3 different closing braces
+Smart.Default.Parser.UseAlternativeEscapeChar();
 
-Nesting is often used with conditionals, plurals, and lists.
+Smart.Format("{Person:{Address:City: {City}, Name: {FirstName}}}", data)
+// result: "City: London, Name: John"
+```
+
+Nesting is often used with conditionals, plurals, and lists:
+```CSharp
+var data = new {People = new List<object> {new {Name = "Name 1", Age = 20}}};
+Smart.Format("There {People.Count:is a person.|are {} people.}", data);
+// result: "There is a person"
+```
 
 #### Nested Scope
 When using nested placeholders, it is necessary to understand the scope that Reflection will use. A nested placeholder always starts off with the scope of the item that contains it.
