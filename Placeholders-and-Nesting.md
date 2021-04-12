@@ -19,13 +19,12 @@ var data = new {Person = new {FirstName = "John", LastName = "Long"}, Address = 
 ```
 In **SmartFormat**, you can use nesting to avoid repetition, such as:
 ```Csharp
-// This is necessary here to avoid undesired trailing blanks:
-// }}} are now considered as 3 different closing braces
 Smart.Default.Parser.UseAlternativeEscapeChar();
 
 Smart.Format("{Person:{Address:City: {City}, Name: {FirstName}}}", data)
 // result: "City: London, Name: John"
 ```
+**Note**: See [Escaping curly braces]([[Common-Pitfalls#escaping-curly-braces]]) why `Smart.Default.Parser.UseAlternativeEscapeChar()` is used here.
 
 Nesting is often used with conditionals, plurals, and lists:
 ```CSharp
