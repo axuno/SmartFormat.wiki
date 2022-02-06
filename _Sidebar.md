@@ -9,8 +9,8 @@
 * Main Features
   * [Dot Notation](v2-Dot-Notation)
   * [[Error Handling|v2-Common-Pitfalls]]
-  * [[Placeholders and Nesting]]
-  * [[Data Sources]]
+  * [Placeholders and Nesting](v2-Placeholders-and-Nesting)
+  * [Data Sources](v2 Data Sources)
   * [[Character Literals in Format Strings]]
 * Formatters
   * [[Conditional]]
