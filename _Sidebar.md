@@ -1,5 +1,6 @@
 # Version 3.x
-[[Home]]
+* [[Home]]
+* [[License]]
 
 # Version 2.x
 * [Home](v2-Home)
@@ -10,21 +11,21 @@
   * [Dot Notation](v2-Dot-Notation)
   * [[Error Handling|v2-Common-Pitfalls]]
   * [Placeholders and Nesting](v2-Placeholders-and-Nesting)
-  * [Data Sources](v2 Data Sources)
-  * [[Character Literals in Format Strings]]
+  * [Data Sources](v2-Data-Sources)
+  * [Character Literals in Format Strings](v2-Character-Literals-in-Format-Strings)
 * Formatters
-  * [[Conditional]]
-  * [[Pluralization]]
-  * [[Choose]]
-  * [[Lists]]
-  * [[IsMatch]]
-  * [[SubString]]
+  * [Conditional](v2-Conditional)
+  * [Pluralization](v2-Pluralization)
+  * [Choose](v2-Choose)
+  * [Lists](v2-Lists)
+  * [IsMatch](v2-IsMatch)
+  * [SubString](v2-SubString)
 * Extra Features
   * [[Console and StringBuilder|StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart]]
-  * [[TemplateFormatter]]
-  * [[SmartSettings]] to control Smart.Format behavior
+  * [TemplateFormatter](v2-TemplateFormatter)
+  * [SmartSettings](v2-SmartSettings) to control Smart.Format behavior
 * Additional Info
-  * [[Creating your own extension]]
-  * [[Performance]]
-  * [[Compatibility with string.Format]]
+  * [Creating your own extension](v2-Creating-your-own-extension)
+  * [Performance](v2-Performance)
+  * [Compatibility with string.Format](v2-Compatibility-with-string.Format)
 * [[License]]
