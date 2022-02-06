@@ -1,7 +1,5 @@
 ![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png) 
 
-# About SmartFormat
-
 SmartFormat is a lightweight text templating library written in C#.
 
 It can format various data sources into a string with a minimal, intuitive syntax similar to string.Format.
