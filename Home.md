@@ -6,7 +6,7 @@ SmartFormat uses extensions to provide named placeholders, localization, plurali
 
 Custom source or formatter extensions can be added easily using simple interfaces.
 
-Example:
+A very simplistic example:
 ```Csharp
 var data = new { Library = "SmartFormat"};
 _ = Smart.Format("Composed with {Library}.", data);
