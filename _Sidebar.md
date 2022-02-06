@@ -8,7 +8,7 @@
 * [Overview](v2-Overview)
 * Main Features
   * [Dot Notation](v2-Dot-Notation)
-  * [[Error Handling|Common Pitfalls]]
+  * [[Error Handling|v2-Common-Pitfalls]]
   * [[Placeholders and Nesting]]
   * [[Data Sources]]
   * [[Character Literals in Format Strings]]
