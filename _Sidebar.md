@@ -1,4 +1,4 @@
-* [Home](/v2_Home)
+* [[v2 Home]]
 * [[Common Pitfalls]]
 * [[HTML with CSS or JavaScript]]
 * [[Overview]]
