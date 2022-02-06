@@ -1,4 +1,4 @@
-* [[Home]]
+* [[Home](v2_Home)]
 * [[Common Pitfalls]]
 * [[HTML with CSS or JavaScript]]
 * [[Overview]]
@@ -24,4 +24,3 @@
   * [[Performance]]
   * [[Compatibility with string.Format]]
 * [[License]]
-* [[v2 Home]]
