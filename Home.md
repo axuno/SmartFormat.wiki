@@ -4,7 +4,7 @@ It can format various data sources into a string with a minimal, intuitive synta
 
 SmartFormat uses extensions to provide named placeholders, localization, pluralization, gender conjugation, and list and time formatting.
 
-Custom sources or formatters extensions can be added easily using simple interfaces.
+Custom source or formatter extensions can be added easily using simple interfaces.
 
 Example:
 ```Csharp
