@@ -24,4 +24,4 @@
   * [[Performance]]
   * [[Compatibility with string.Format]]
 * [[License]]
-* [[vs/Home]]
+* [[v2/Home]]
