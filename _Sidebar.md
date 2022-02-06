@@ -3,11 +3,11 @@
 
 # Version 2.x
 * [Home](v2-Home)
-* [[Common Pitfalls]]
-* [[HTML with CSS or JavaScript]]
-* [[Overview]]
+* [Common Pitfalls](v2-Common-Pitfalls)
+* [HTML with CSS or JavaScript](v2-HTML-with-CSS-or-JavaScript)
+* [Overview](v2-Overview)
 * Main Features
-  * [[Dot Notation]]
+  * [Dot Notation](v2-Dot-Notation)
   * [[Error Handling|Common Pitfalls]]
   * [[Placeholders and Nesting]]
   * [[Data Sources]]
