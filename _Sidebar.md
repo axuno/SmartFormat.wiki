@@ -21,7 +21,7 @@
   * [IsMatch](v2-IsMatch)
   * [SubString](v2-SubString)
 * Extra Features
-  * [[Console and StringBuilder|StringBuilder.AppendLineSmart, Console.Out.WriteLineSmart]]
+  * [[Console and StringBuilder|v2-StringBuilder.AppendLineSmart,-Console.Out.WriteLineSmart]]
   * [TemplateFormatter](v2-TemplateFormatter)
   * [SmartSettings](v2-SmartSettings) to control Smart.Format behavior
 * Additional Info
