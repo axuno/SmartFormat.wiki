@@ -1,3 +1,7 @@
+# Version 3.x
+[[Home]]
+
+# Version 2.x
 * [Home](v2-Home)
 * [[Common Pitfalls]]
 * [[HTML with CSS or JavaScript]]
