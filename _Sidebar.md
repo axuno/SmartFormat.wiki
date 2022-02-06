@@ -1,4 +1,4 @@
-* [Home](home.md)
+* [[Home]]
 * [[Common Pitfalls]]
 * [[HTML with CSS or JavaScript]]
 * [[Overview]]
