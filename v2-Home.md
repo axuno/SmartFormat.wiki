@@ -17,7 +17,7 @@ var emails = new List<string>() {"email1", "email2", "email3"};
 Smart.Format("You have {0} new {0:message|messages}", emails.Count);
 // Outputs: "You have 3 messages"
 ```
-#### [Gender Conjugation](v2-Gender-Conjugation)
+#### [[Gender Conjugation|v2-Choose]]
 Example with named placeholders and indexed parameter:
 ```c#
 var user = new[]  { new { Name = "John", Gender = 0 }, new { Name = "Mary", Gender = 1 } };
