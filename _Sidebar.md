@@ -1,7 +1,8 @@
 ![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png)
+## [[Home]]
 
 # Version 3.x
-* [[Home]]
+* [[Getting started]]
 * [[License]]
 
 # Version 2.x
