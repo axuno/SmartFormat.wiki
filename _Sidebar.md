@@ -2,7 +2,9 @@
 ## [[Home]]
 
 # Version 3.x
-* [[Getting started]]
+## Getting started
+* [[Migration from v2.x]]
+* [[Installation]]
 * [[License]]
 
 # Version 2.x
