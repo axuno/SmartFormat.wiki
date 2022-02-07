@@ -5,7 +5,7 @@
 ## Getting started
 * [[Migration from v2.x]]
 * [[Installation]]
-* [[Common pitfalls]]
+* [[Common Pitfalls]]
 * [[License]]
 
 # Version 2.x
