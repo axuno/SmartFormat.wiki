@@ -84,7 +84,7 @@ _ = Smart.Format("{0:list:*{:N2}*|  \\:  }", data);
 // Result: "*1,00*  :  *2,00*  :  *3,00*"
 ```
 ### Summary
-> Take `SmartSettings.StringFormatCompatibility = false` to use all features of SmartFormat, or `true` if your heading for compatibility with `string.Format`.
+> Take `SmartSettings.StringFormatCompatibility = false` to use all features of SmartFormat, or `true` if you're heading for compatibility with `string.Format`.
 
 
 ## Formatting Numbers, Date, Time, Currency etc. Culture-aware
