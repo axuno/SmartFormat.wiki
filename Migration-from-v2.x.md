@@ -49,19 +49,29 @@ Smart.Default.GetFormatterExtension<ChooseFormatter>().Name = "conditional";
 ### 1. Formatting
 
 a) Obsolete `SmartObjects` have now been removed. Use `ValueTupleSource` instead.
+
 b) Class `FormatCache` has been removed. Caching is built into class `Format`.
+
 c) `TimeFormatter` has no constructor with an `defaultTwoLetterLanguageName`
+
 d) `PluralLocalizationFormatter` has no constructor with an `defaultTwoLetterLanguageName`
+
 e) All `IFormatters` all have only parameterless constructors. (For any initialization they're implementing the `IIntializer` interface.)
+
 f) All custom `IFormatter`s must implement the changed interface with properties `Name` and `CanAutoDetect`
+
 g) `SystemTime` is now in the `SmartFormat.Utilities` namespace
+
 h) `JsonSource` has been split into / replaced by `NewtonsoftJsonSource` and `SystemTextJsonSource`.
+
 i) Interface for `IOutput` has changed
 
 ### 2. Parsing
 
 a) `Parser.ParseFormat()` only has 1 argument for the input string
+
 b) `Parser.UseAlternativeEscapeChar()`: Use `Settings.StringFormatCompatibility` `true | false` 
+
 c) `Parser.UseBraceEscaping()`: Use `Settings.StringFormatCompatibility` `true | false` 
 
 ### 3. SmartSettings
