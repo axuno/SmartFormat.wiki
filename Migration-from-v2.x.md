@@ -135,7 +135,7 @@ var formatter = new SmartFormatter()
     .InsertExtension(0, new MyCustomFormatter());
 ```
 
-### 4. SmartSettings
+## 4. SmartSettings
 
 For migration pay attention to the following aspects:
 
