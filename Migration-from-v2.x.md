@@ -4,7 +4,9 @@
 
 For the migration form v2.x to v3 it's most convenient to include the SmartFormat.NET package.
 
-b) SmartFormat v3 comes with the following packages:
+### b) Available Packages
+
+SmartFormat v3 comes with the following packages:
 
   * **SmartFormat.NET** - includes all SmartFormat extensions listed below. This is equivalent to the sole v2.x package.
   * **SmartFormat - The "Core" package**
