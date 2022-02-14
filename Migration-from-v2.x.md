@@ -154,3 +154,20 @@ var sf = new SmartFormatter(new SmartSettings { CaseSensitivity = CaseSensitivit
 var sf = new SmartFormatter();
 sf.Settings.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
 ```
+
+## 5. Separate modes for "*Smart.Format* features" and "`string.Format` compatibility"
+
+The mode can be set with `SmartSettings.StringFormatCompatibility`. By default, `SmartSettings.StringFormatCompatibility` is `false`. 
+
+**a) *Smart.Format* features mode**
+   * Brings the full set of features implemented in *Smart.Format*
+   * Curly braces are escaped the *Smart.Format* way with `\{` and `\}`.
+   * As long as special characters `(){}:\` are escaped with `\`, any character is allowed anywhere. Note: This applies also for the colon.
+
+**b) `string.Format` compatibility mode**
+   * SmartFormat acts as a drop-in replacement
+   * On top, it allows for named placeholders besides indexed placeholders.
+   * The `Parser` will not include the formatter name or formatting options. Like with `string.Format`, everything after the `Selector` separator (colon) is considered as format specifier.
+   * Curly braces are escaped the `string.Format` way with `{{` and `}}`. This is the reason for all limitations in `string.Format` compatibility mode
+   * `DefaultFormatter` is the only formatter which will be invoked. `null` will be output as `string.Empty`.
+
