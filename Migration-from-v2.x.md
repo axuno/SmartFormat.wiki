@@ -87,7 +87,7 @@ Smart.Default.GetFormatterExtension<ChooseFormatter>().Name = "conditional";
 
 ## 3. Changes to commonly used APIs
 
-### 1. Formatting
+### a) Formatting
 
 a) Obsolete `SmartObjects` have now been removed. Use `ValueTupleSource` instead.
 
@@ -107,7 +107,7 @@ h) `JsonSource` has been split into / replaced by `NewtonsoftJsonSource` and `Sy
 
 i) Interface for `IOutput` has changed
 
-### 2. Parsing
+### b) Parsing
 
 a) `Parser.ParseFormat()` only has 1 argument for the input string
 
@@ -116,7 +116,7 @@ b) `Parser.UseAlternativeEscapeChar()`: Use `Settings.StringFormatCompatibility`
 c) `Parser.UseBraceEscaping()`: Use `Settings.StringFormatCompatibility` `true | false` 
 
 
-### 3. Add Extensions
+### c) Add Extensions
 
 > **Breaking change:**
 >
