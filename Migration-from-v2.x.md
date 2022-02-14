@@ -20,7 +20,7 @@ b) Formatter Name
 In v2.x more than one name could be used. In v3 the formatters have one name.
 
 |Formatter   | v2.x Names   | v3 Name   | CanAutoDetect  | * |
-|---|---|---|---|
+|---|---|---|---|---|
 | ChooseFormatter   | choose, c  | choose   | Yes  |   |
 | ConditionalFormatter  | conditional, cond  | cond  | Yes  |   |
 | DefaultFormatter  | default, d  | d  | Yes |   |
