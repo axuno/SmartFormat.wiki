@@ -26,13 +26,13 @@ In v2.x more than one name could be used. In v3 the formatters have one name.
 | DefaultFormatter  | default, d  | d  | Yes |   |
 | IsMatchFormatter  | ismatch  | ismatch  | No |   |
 | IsNullFormatter | n/a | isnull | No |   |
-| ListFormatter | list, l | list | No |   |
+| ListFormatter | list, l | list | Yes |   |
 | LocalizationFormatter | n/a | L | No |   |
-| LocalizationFormatter | plural, p | plural | No |   |
+| PluralLocalizationFormatter | plural, p | plural | Yes |   |
 | SubStringFormatter | substr | substr | No |   |
 | TemplateFormatter | template, t | template | No |   |
-| TimeFormatter | timespan, time | time | No | * |
-| XElementFormatter | xelement, xml, x | xml | No | * |
+| TimeFormatter | timespan, time | time | Yes | * |
+| XElementFormatter | xelement, xml, x | xml | Yes | * |
 
 Formatters marked with `*` are part of separate NuGet packages.
 
