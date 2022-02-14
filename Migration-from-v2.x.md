@@ -1,6 +1,8 @@
 ﻿## 1. NuGet Packages
 
-a) For the migration form v2.x to v3 it's most convenient to include the SmartFormat.NET package.
+### a) Use SmartFormat.NET
+
+For the migration form v2.x to v3 it's most convenient to include the SmartFormat.NET package.
 
 b) SmartFormat v3 comes with the following packages:
 
@@ -11,47 +13,48 @@ b) SmartFormat v3 comes with the following packages:
   * SmartFormat.Extensions.Time - The formatter for `DateTime`, `DateTimeOffset` and `TimeSpan` variables
   * SmartFormat.Extensions.Xml - Brings the `ISource` extension for `XElement` variables, and a formatter for `XElement`s
 
-c) SmartFormat
+### c) SmartFormat
 
-    SmartFormat is the core package. It comes with the most frequently used extensions built-in:
+SmartFormat is the core package. It comes with the most frequently used extensions built-in:
 
-      a) Source extensions:
+i. Source extensions:
 
-      * `GlobalVariablesSource`
-      * `PersistentVariablesSource`
-      * `StringSource` ✔️
-      * `ListFormatter` (implementing `ISource`) ✔️
-      * `DictionarySource` ✔️
-      * `ValueTupleSource` ✔️
-      * `ReflectionSource` ✔️
-      * `DefaultSource` ✔️
-      * `KeyValuePairSource` ✔️
+* `GlobalVariablesSource`
+* `PersistentVariablesSource`
+* `StringSource` ✔️
+* `ListFormatter` (implementing `ISource`) ✔️
+* `DictionarySource` ✔️
+* `ValueTupleSource` ✔️
+* `ReflectionSource` ✔️
+* `DefaultSource` ✔️
+* `KeyValuePairSource` ✔️
 
-      b) Formatter extensions:
+ii. Formatter extensions:
 
-      * `ListFormatter` (implementing `IFormatter`) ✔️
-      * `PluralLocalizationFormatter` ✔️
-      * `ConditionalFormatter` ✔️
-      * `IsMatchFormatter` ✔️
-      * `NullFormatter` ✔️
-      * `LocalizationFormatter`
-      * `TemplateFormatter`
-      * `ChooseFormatter` ✔️
-      * `SubStringFormatter` ✔️
-      * `DefaultFormatter` ✔️
+* `ListFormatter` (implementing `IFormatter`) ✔️
+* `PluralLocalizationFormatter` ✔️
+* `ConditionalFormatter` ✔️
+* `IsMatchFormatter` ✔️
+* `NullFormatter` ✔️
+* `LocalizationFormatter`
+* `TemplateFormatter`
+* `ChooseFormatter` ✔️
+* `SubStringFormatter` ✔️
+* `DefaultFormatter` ✔️
 
-    > **Breaking change:**
-    > 
-    > Note that only extensions marked (✔️) are included when calling `Smart.CreateDefaultFormatter(...)`. These default extensions differ from previously included extensions.
+> **Breaking change:**
+> 
+> Note that only extensions marked (✔️) are included when calling `Smart.CreateDefaultFormatter(...)`. These default extensions differ from previously included extensions.
 
-    Some extensions (like `PersistentVariablesSource` and `TemplateFormatter`) require configuration to be useful.
+Some extensions (like `PersistentVariablesSource` and `TemplateFormatter`) require configuration to be useful.
 
 
 ## 2. Format String
 
-a) Only curly braces `{}` can be used for`Placeholder`s in an input string.
+### a) Curly Braces
+Only curly braces `{}` can be used for`Placeholder`s in an input string.
 
-b) Formatter Name
+### b) Formatter Name
 
 In v2.x more than one name could be used. In v3 the formatters have one name.
 
@@ -129,7 +132,6 @@ var formatter = new SmartFormatter()
     .AddExtensions(new PluralLocalizationFormatter(), new DefaultFormatter())
     .InsertExtension(0, new MyCustomFormatter());
 ```
-
 
 ### 4. SmartSettings
 
