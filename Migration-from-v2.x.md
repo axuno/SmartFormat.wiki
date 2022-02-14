@@ -163,6 +163,8 @@ sf.Settings.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
 
 The mode can be set with `SmartSettings.StringFormatCompatibility`. By default, `SmartSettings.StringFormatCompatibility` is `false`. 
 
+Reasoning: The distinction was necessary because of syntax conflicts between SmartFormat extensions and `string.Format`. It brings a more concise and clear set of formatting rules and full `string.Format` compatibility even in "edge cases".
+
 **a) *Smart.Format* features mode**
    * Brings the full set of features implemented in *Smart.Format*
    * Curly braces are escaped the *Smart.Format* way with `\{` and `\}`.
