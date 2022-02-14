@@ -2,7 +2,7 @@
 
 ### a) Use SmartFormat.NET
 
-For the migration form v2.x to v3 it's most convenient to include the SmartFormat.NET package.
+For the migration from v2.x to v3 it's most convenient to include the SmartFormat.NET package.
 
 ### b) Available Packages
 
@@ -46,7 +46,7 @@ ii. Formatter extensions:
 
 > **Breaking change:**
 > 
-> Note that only extensions marked (✔️) are included when calling `Smart.CreateDefaultFormatter(...)`. These default extensions differ from previously included extensions.
+> Note that only extensions marked (✔️) are included when calling `Smart.CreateDefaultFormatter(...)` and also when using `Smart.Format(...)`. These default extensions differ from previously included extensions.
 
 Some extensions (like `PersistentVariablesSource` and `TemplateFormatter`) require configuration to be useful.
 
