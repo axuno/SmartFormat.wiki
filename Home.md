@@ -67,8 +67,3 @@ Elements: 007, 008, 009
 
 ### ... and there's much more *SmartFormat* can do.
 Keep on reading.
-
-
-|           |            | 
-| --------- | :--------- |
-| Data type | Any object |
