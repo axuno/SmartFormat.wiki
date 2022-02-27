@@ -8,6 +8,7 @@
 ## Syntax
 * [[Syntax, Terminology]]
 * [[string.Format Compatibility]]
+* [[Character Literals in Format Strings]]
 
 ## Getting started
 * [[Migration from v2.x]]
