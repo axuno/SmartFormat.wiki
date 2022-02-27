@@ -16,6 +16,9 @@
 * [[Common Pitfalls]]
 * [[License]]
 
+## Extensions
+* [[Data Source Extensions]]
+
 ---
 ### Version 2.x
 * [Home](v2-Home)
