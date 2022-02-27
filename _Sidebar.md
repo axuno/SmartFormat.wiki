@@ -3,7 +3,7 @@
 
 # Version 3.x
 
-## [[Features]] - to-do
+## [[Features]]
 
 ## Syntax
 * [[Syntax, Terminology]]
