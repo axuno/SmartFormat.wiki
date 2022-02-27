@@ -16,7 +16,8 @@
 * [[Common Pitfalls]]
 * [[License]]
 
-# Version 2.x
+---
+### Version 2.x
 * [Home](v2-Home)
 * [Common Pitfalls](v2-Common-Pitfalls)
 * [HTML with CSS or JavaScript](v2-HTML-with-CSS-or-JavaScript)
