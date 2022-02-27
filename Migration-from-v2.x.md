@@ -51,7 +51,7 @@ ii. Formatter extensions:
 Some extensions (like `PersistentVariablesSource` and `TemplateFormatter`) require configuration to be useful.
 
 
-## 2. Format String
+## 2. Formatter differences from v2 to v3
 
 ### a) Curly Braces
 Only curly braces `{}` can be used for`Placeholder`s in an input string.
