@@ -69,6 +69,6 @@ Elements: 007, 008, 009
 Keep on reading.
 
 
-| <td colspan=2> ReflectionSource |
+|           |            | 
 | --------- | :--------- |
 | Data type | Any object |
