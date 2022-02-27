@@ -2,7 +2,7 @@
 
 ### a) Use SmartFormat.NET
 
-For the migration from v2.x to v3 it's most convenient to include the SmartFormat.NET package.
+For the migration from v2.x to v3 it's most convenient to reference the SmartFormat.NET package.
 
 ### b) Available Packages
 
@@ -95,13 +95,23 @@ All obsolete element usage creates a compile time error including hints to resol
 
 a) Obsolete `SmartObjects` have now been removed. Use `ValueTupleSource` instead.
 
-b) Class `FormatCache` has been removed. Caching is built into class `Format`.
+b) Class `FormatCache` has been removed. Caching is built into class `Format`, which is `IDisposable`. Usage:
+
+    ```CSharp
+    // Auto-dispose or dispose manually
+    using format = new Parser().ParseFormat("The format string");
+    ```
 
 c) `TimeFormatter` has no constructor with an `defaultTwoLetterLanguageName`
 
 d) `PluralLocalizationFormatter` has no constructor with an `defaultTwoLetterLanguageName`
 
-e) All `IFormatters` all have only parameterless constructors. (For any initialization they're implementing the `IIntializer` interface.)
+e) `TimeFormatter`, `PluralLocalizationFormatter`, `LocalizationFormatter`: Culture is determined in this sequence:<br/>
+   * Get the culture from the `FormattingInfo.FormatterOptions`, e.g. `Smart.Format("{0:time(en):noless})`, where "(en)" is the culture option.<br/>
+   * Get the culture from the `IFormatProvider` argument (which may be a `CultureInfo`) to `SmartFormatter.Format(IFormatProvider, string, object?[])`<br/>
+   * The `CultureInfo.CurrentUICulture`
+
+e) `IFormatters` all have only parameterless constructors. (For any initialization they're implementing the `IIntializer` interface.)
 
 f) All custom `IFormatter`s must implement the changed interface with properties `Name` and `CanAutoDetect`
 
@@ -159,21 +169,22 @@ var sf = new SmartFormatter();
 sf.Settings.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
 ```
 
-## 5. Separate modes for "*Smart.Format* features" and "`string.Format` compatibility"
+## 5. Separate modes for "*SmartFormat* features" and "`string.Format` compatibility"
 
 The mode can be set with `SmartSettings.StringFormatCompatibility`. By default, `SmartSettings.StringFormatCompatibility` is `false`. 
 
 Reasoning: The distinction was necessary because of syntax conflicts between SmartFormat extensions and `string.Format`. It brings a more concise and clear set of formatting rules and full `string.Format` compatibility even in "edge cases".
 
-**a) *Smart.Format* features mode**
-   * Brings the full set of features implemented in *Smart.Format*
+**a) *SmartFormat* features mode**
+   * Brings the full set of features implemented in *SmartFormat*
    * Curly braces are escaped the *Smart.Format* way with `\{` and `\}`.
-   * As long as special characters `(){}:\` are escaped with `\`, any character is allowed anywhere. Note: This applies also for the colon.
+   * As long as special characters `(){}:\` are escaped with `\`, any character is allowed anywhere.
 
 **b) `string.Format` compatibility mode**
    * SmartFormat acts as a drop-in replacement
    * On top, it allows for named placeholders besides indexed placeholders.
    * The `Parser` will not include the formatter name or formatting options. Like with `string.Format`, everything after the `Selector` separator (colon) is considered as format specifier.
    * Curly braces are escaped the `string.Format` way with `{{` and `}}`. This is the reason for all limitations in `string.Format` compatibility mode
-   * `DefaultFormatter` is the only formatter which will be invoked. `null` will be output as `string.Empty`.
+   * `DefaultFormatter` is the only formatter which will be invoked. 
+   * `null` will be output as `string.Empty`.
 

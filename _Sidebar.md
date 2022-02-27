@@ -2,6 +2,13 @@
 ## [[Home]]
 
 # Version 3.x
+
+## [[Features]] - to-do
+
+## Syntax
+* [[Syntax, Terminology]]
+* [[string.Format Compatibility]]
+
 ## Getting started
 * [[Migration from v2.x]]
 * [[Installation]]

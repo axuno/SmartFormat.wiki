@@ -1,4 +1,9 @@
+## string.Format Compatibility
+
+The section [[string.Format Compatibility]] is a "must read".
+
 ## Smart.Format vs. SmartFormatter.Format
+
 Most of the examples in this Wiki are using "Smart.Format(...)". This is for a good reason: Smart.Format(..) automatically initializes the `SmartFormatter` with default extensions. If you're using `SmartFormatter.Format(...)` directly, then it's your job to initialize the `SmartFormatter` before. So for the beginning just leave `SmartFormatter.Format(...)` alone.
 
 > Note: `Smart.Format(...)` is just the short version for `Smart.Default.Format(...)`.
@@ -29,65 +34,8 @@ Smart.Default.Parser.OnParsingFailure += (sender, args) => { parsingErrorText.Ad
 ```
 These `event`s fire no matter how `FormatErrorAction` and `ParseErrorAction` are assigned in `SmartSettings`: Opposed to exceptions, **all errors** will be reported, not only the first failure. Going this way you can decide in your code very finely grained, how to react on errors.
 
-## `string.Format` Compatibility: Curly Braces and Colons
 
-### `SmartSettings.StringFormatCompatibility = true`
-
-> **TLDR;** Custom formatter extensions cannot be parsed and used with this setting.
-
-#### Curly braces
-
-SmartFormat acts as a drop-in replacement for `string.Format`. Thus curly braces are escaped the `string.Format` way:
-
-If the desired output shall be "`{literal}`", it means doubling the open and closing curly braces:
-
-```Csharp
-// This works
-string.Format("{{literal}}")
-Smart.Format("{{literal}}")
-```
-This ```string.Format``` compatibility, however, causes problems when using SmartFormat's extended formatting capabilities, like
-
-```Csharp
-// This won't work with StringFormatCompatibility = true
-Smart.Format("{0:{Emloyee:{Name}|, }}", args);
-```
-The reason is the double curly braces at the end of the format string, which the parser will escape, leading to a missing closing brace exception. 
-
-#### Colons in literals
-
-```Csharp
-// Works only with StringFormatCompatibility = true
-Smart.Format("{0:yyyy-MM-dd HH:mm:ss}", new DateTime())`
-// same as with
-string.Format("{0:yyyy-MM-dd HH:mm:ss}", new DateTime())`
-```
-With `StringFormatCompatibility = false` the `Parser` would use the literal substring "yyyy-MM-dd HH" as a formatter name.
-```Csharp
-// Works with StringFormatCompatibility = true | false
-Smart.Format("{0:yyyy-MM-dd HH\:mm\:ss}", new DateTime())`
-// same as
-string.Format("{0:yyyy-MM-dd HH\:mm\:ss}", new DateTime())
-```
-
-### `SmartSettings.StringFormatCompatibility = false`
-
-> **TLDR;** All features of SmartFormat can be used
-
-* Curly braces are escaped with a backslash instead doubling them
-* Colons must be escaped when used in the option or format part of a placeholder.
-
-```Csharp
-// This will work
-var data = new [] {1, 2, 3};
-_ = Smart.Format("{0:list:*{:N2}*|  \\:  }", data);
-// Result: "*1,00*  :  *2,00*  :  *3,00*"
-```
-### Summary
-> Take `SmartSettings.StringFormatCompatibility = false` to use all features of SmartFormat, or `true` if you're heading for compatibility with `string.Format`.
-
-
-## Formatting Numbers, Date, Time, Currency etc. Culture-aware
+## Formatting Numbers, DateTime, TimeSpan, Currency etc. Culture-aware
 Same as with ```string.Format``` it may be necessary to supply the ```CultureInfo``` in order to generate properly formatted output strings. Example:
 
 ```Csharp
@@ -120,4 +68,4 @@ templates.Register("SomeTemplate", "The template content: {variable}");
 Why? When adding a template, it will be parsed using all registered extensions. At this stage the ```TemplateFormatter``` should already be part of the extensions. Only then it will be possible to have nested templates.
 
 ## Parameterless methods
-Only instance methods of a type kind be used in a placeholder, **extension methods cannot**.
+Only parameterless instance methods of a type can be used in a placeholder, **extension methods cannot**.

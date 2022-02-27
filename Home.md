@@ -1,10 +1,10 @@
-## What is SmartFormat?
+## What is *SmartFormat*?
 
-SmartFormat is a lightweight text templating library written in C#.
+*SmartFormat* is a lightweight text templating library written in C#.
 
-It can format various data sources into a string with a minimal, intuitive syntax similar to string.Format. All formatting takes place at runtime.
+It can format various data sources into a string with a minimal, intuitive syntax similar to *string.Format*. All formatting takes place at runtime.
 
-SmartFormat uses extensions to provide named placeholders, localization, pluralization, gender conjugation, as well as list and time formatting. Formatting extensions can be nested.
+*SmartFormat* uses extensions to provide named placeholders, localization, pluralization, gender conjugation, as well as list and time formatting. Formatting extensions can be nested.
 
 Custom source or formatter extensions can be added easily using simple interfaces.
 
@@ -65,5 +65,5 @@ Elements: 007, 008, 009
 */
 ```
 
-### ... and there's much more SmartFormat can do.
+### ... and there's much more *SmartFormat* can do.
 Keep on reading.
