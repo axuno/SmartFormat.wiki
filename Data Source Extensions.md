@@ -4,6 +4,22 @@ If no matching data can be found for a `Placeholder`, a `FormattingException` wi
 
 After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
 
+## Overview
+
+  * [`DefaultSource`](#defaultsource)
+  * [`ListFormatter`](#listformatter) (implementing `ISource`)
+  * [`ReflectionSource`](#reflectionsource)
+  * [`DictionarySource`](#dictionarysource)
+  * [`KeyValuePairSource`](#keyvaluepairsource)
+  * [`StringSource`](#stringsource)
+  * [`NewtonsoftJsonSource`](#newtonsoftjsonsource)
+  * [`SystemTextJsonSource`](#systemtextjsonsource)
+  * [`XmlSource`](#xmlsource)  
+  * [`ValueTupleSource`](#valuetuplesource)
+  * [`GlobalVariablesSource`](#persistentvariablesource-globalvariablesource)
+  * [`PersistentVariablesSource`](#persistentvariablesource-globalvariablesource)
+
+
 ## DefaultSource
 
 | Criteria  | Details    |
@@ -27,6 +43,16 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 // Outputs: "2nd notation: John from Zurich"
 ```
 
+## ListFormatter
+
+| Criteria  | Details    |
+| --------- | :--------- |
+| Data type | `IList` |
+| Looks for | elements in the `IList`  |
+| Example   | `Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" })`<br/>// Outputs: "one, two, and three" |
+| Remarks   | See more under Formatter Extensions |
+
+
 ## ReflectionSource
 
 | Criteria  | Details    |
@@ -43,6 +69,22 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 | Data type | `Dictionary<string, object>`, `dynamic`      |
 | Looks for | Dictionary key names, dynamic property names |
 | Example   | `Smart.Format("{Key}", new Dictionary<string, object>(){ { "Key", 999 } } )`<br/>`Smart.Format("{Key}", (dynamic)(new { Key = 999 }))` |
+
+Dictionaries may be nested.
+
+
+## KeyValuePairSource
+
+The `KeyValuePairSource` as a simple, cheap and performant way to create named placeholders.
+
+| Criteria  | Details    |
+| ----------| :--------- |
+| Data type | `KeyValuePair<string, object?>` |
+| Looks for | Dictionary key names, dynamic property names |
+| Example   | `Smart.Format("{placeholder}", new KeyValuePair<string, object?>("placeholder", "some value")` |
+
+> Important: The type arguments for `KeyValuePair` *must* be `<string, object?>`.<br/>`KeyValuePair`s may be nested.
+
 
 ## StringSource
 
