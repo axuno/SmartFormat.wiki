@@ -201,6 +201,7 @@ Both provide global variables that are stored in `VariablesGroup` containers to 
 `VariablesGroup`s may contain `Variable<T>`s or other `VariablesGroup`s. The depth of such a tree is unlimited.
 
 a) `GlobalVariableSource` variables are static and are shared with all `SmartFormatter` instances.
+
 b) `PersistentVariableSource` variables are stored per instance.
 
 `PersistentVariableSource` and `GlobalVariableSource` must be configured and registered as `ISource` extensions as shown in the example below.
