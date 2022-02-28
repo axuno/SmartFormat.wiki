@@ -4,7 +4,7 @@ If no matching data can be found for a `Placeholder`, a `FormattingException` wi
 
 After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
 
-### DefaultSource
+## DefaultSource
 
 | Criteria  | Details    |
 | --------- | :--------- |
@@ -27,7 +27,7 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 // Outputs: "2nd notation: John from Zurich"
 ```
 
-### ReflectionSource
+## ReflectionSource
 
 | Criteria  | Details    |
 | --------- | :--------- |
@@ -36,7 +36,7 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 | Example   | `Smart.Format("{Item}", new { Item = 999 })` |
 | Remarks   | Uses caching for accessing object members for best performance. |
 
-### DictionarySource
+## DictionarySource
 
 | Criteria  | Details    |
 | ----------| :--------- |
@@ -44,7 +44,7 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 | Looks for | Dictionary key names, dynamic property names |
 | Example   | `Smart.Format("{Key}", new Dictionary<string, object>(){ { "Key", 999 } } )`<br/>`Smart.Format("{Key}", (dynamic)(new { Key = 999 }))` |
 
-### StringSource
+## StringSource
 
 | Criteria  | Details    |
 | ----------| :--------- |
@@ -70,7 +70,7 @@ Built-in methods:
 | FromBase64         | "eHl6"     | "xyz"  |
 | ToCharArray        | "abc"      | `"abc".ToCharArray()` |
 
-### NewtonsoftJsonSource
+## NewtonsoftJsonSource
 
 | Criteria  | Details    |
 | --------- | :--------- |
@@ -79,7 +79,7 @@ Built-in methods:
 | Example   | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
 
 
-### SystemTextJsonSource
+## SystemTextJsonSource
 
 | Criteria  | Details    |
 | --------- | :--------- |
@@ -87,7 +87,7 @@ Built-in methods:
 | Looks for | child elements by their name  |
 | Example   | `Smart.Format("{Name}", JsonDocument.Parse("{ \"Name\":\"John\"}").RootElement)` |
 
-#### JSON Sources in General
+### JSON Sources in General
 
 JSON also comes in handy when processing data in a web API application where the argument submitted from the browser to the controller is JSON. 
 
@@ -99,7 +99,7 @@ FOR JSON PATH, ROOT('Father')
 You can parse the query result into a ```JObject``` (`Newtonsoft.Json`) or ```JsonElement``` (`System.Text.Json`) and give it to SmartFormat as an argument. ```JObject``` or ```JElement``` may contain arrays.
 
 
-### XmlSource
+## XmlSource
 
 | Criteria  | Details    |
 | --------- | :--------- |
@@ -108,11 +108,11 @@ You can parse the query result into a ```JObject``` (`Newtonsoft.Json`) or ```Js
 | Example   | `Smart.Format("{Name}", XElement.Parse("<root><Name>Joe</Name></root>");)` |
 
 
-### ValueTupleSource
+## ValueTupleSource
 
 The `ValueTupleSource` is a special source, because it acts merely as a container for data sources.
 
-#### Example:
+### Example:
 
 Assume, we have 3 objects we need for formatting a string:
 
@@ -139,7 +139,7 @@ There is no need to care about the index and the sequence of arguments to the fo
 > A `ValueTuple` containing other `ValueTuple`s will be flattened.
 
 
-### PersistentVariableSource and GlobalVariableSource
+## PersistentVariableSource, GlobalVariableSource
 
 Both provide global variables that are stored in `VariablesGroup` containers to the `SmartFormatter`. These variables are not passed in as arguments when formatting a string. Instead, they are taken from these registered `ISource`s.
 
@@ -150,7 +150,7 @@ b) `PersistentVariableSource` variables are stored per instance.
 
 `PersistentVariableSource` and `GlobalVariableSource` must be configured and registered as `ISource` extensions as shown in the example below.
 
-#### Example
+### Example
 
 ```Text
 PersistentVariablesSource 
