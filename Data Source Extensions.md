@@ -19,6 +19,8 @@ After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
   * [`GlobalVariablesSource`](#persistentvariablesource-globalvariablesource)
   * [`PersistentVariablesSource`](#persistentvariablesource-globalvariablesource)
 
+All data source extensions are included in the core NuGet package *SmartFormat* unless otherwise noted.
+
 
 ## DefaultSource
 
@@ -120,6 +122,8 @@ Built-in methods:
 | Looks for | child elements by their name  |
 | Example   | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
 
+> Included in NuGet package *SmartFormat.Extensions.Newtonsoft.Json*
+
 
 ## SystemTextJsonSource
 
@@ -128,6 +132,8 @@ Built-in methods:
 | Data type | `JElement` |
 | Looks for | child elements by their name  |
 | Example   | `Smart.Format("{Name}", JsonDocument.Parse("{ \"Name\":\"John\"}").RootElement)` |
+
+> Included in NuGet package *SmartFormat.Extensions.System.Text.Json*
 
 ### JSON Sources in General
 
@@ -148,6 +154,8 @@ You can parse the query result into a ```JObject``` (`Newtonsoft.Json`) or ```Js
 | Data type | `XElement` |
 | Looks for | child elements by their name  |
 | Example   | `Smart.Format("{Name}", XElement.Parse("<root><Name>Joe</Name></root>");)` |
+
+> Included in NuGet package *SmartFormat.Extensions.Xml*
 
 
 ## ValueTupleSource
