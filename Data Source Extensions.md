@@ -51,7 +51,7 @@ Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
 | --------- | :--------- |
 | Data type | `IList` |
 | Looks for | elements in the `IList`  |
-| Example   | `Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" })` <br/>// Outputs: "one, two, and three" |
+| Example   | `Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" })` // Outputs: "one, two, and three" |
 | Remarks   | See more under Formatter Extensions |
 
 
