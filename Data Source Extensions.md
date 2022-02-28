@@ -1,6 +1,4 @@
-﻿## Data Source Extensions
-
-The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore each selector, the registered `ISource`s are invoked. As soon as an `ISource` can detect a matching variable from the data arguments, it returns the value.
+﻿The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore each selector, the registered `ISource`s are invoked. As soon as an `ISource` can detect a matching variable from the data arguments, it returns the value.
 
 If no matching data can be found for a `Placeholder`, a `FormattingException` will throw.
 
