@@ -104,7 +104,7 @@ The `KeyValuePairSource` as a simple, cheap and performant way to create named p
 Built-in methods:
 
 | Method | Input     | Output     |
-| ------ | ----------| :--------- |
+| :----- | :---------| :--------- |
 | Length | "A name"  | 6          |
 | ToUpper            | "dış" | "DIŞ" Turkish DIŞ or dış (outside)              |
 | ToUpperInvariant   | "dış" | "DıŞ" Turkish dış (outside) becomes DıŞ (tooth) |
