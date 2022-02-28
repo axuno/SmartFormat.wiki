@@ -1,97 +1,209 @@
-## Data Source Extensions
+﻿## Data Source Extensions
 
-| <td colspan=2> ReflectionSource  
+The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore each selector, the registered `ISource`s are invoked. As soon as an `ISource` can detect a matching variable from the data arguments, it returns the value.
+
+If no matching data can be found for a `Placeholder`, a `FormattingException` will throw.
+
+After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
+
+### DefaultSource
+
+| Criteria  | Details    |
 | --------- | :--------- |
-| Data type | Any object |
-| Looks for | Looks for: Property names, field names, names of paramterless methods |
+| Data type | Any object, including anonymous types |
+| Looks for | arguments by index  |
+| Example   | `Smart.Format("{0} {1} {2}", 123, "456", default(object))` |
+
+Like with ```string.Format``` several parameters to the formatter are allowed. Indexed and named selectors can be combined like this:
+
+```CSharp
+var data1 = new KeyValuePair<string, object>("Name", "John");
+var data2 = new KeyValuePair<string, object>("City", "Zurich");
+
+// 1st notation:
+Smart.Format("1st notation: {0:{Name}} from {1:{City}}", data1, data2);
+// Outputs: "1st notation: John from Zurich"
+
+// alternative notation:
+Smart.Format("2nd notation: {0.Name} from {1.City}", data1, data2);
+// Outputs: "2nd notation: John from Zurich"
+```
+
+### ReflectionSource
+
+| Criteria  | Details    |
+| --------- | :--------- |
+| Data type | Any object, including anonymous types |
+| Looks for | Property names, field names, and names of paramterless methods  |
+| Example   | `Smart.Format("{Item}", new { Item = 999 })` |
 | Remarks   | Uses caching for accessing object members for best performance. |
 
+### DictionarySource
+
+| Criteria  | Details    |
+| ----------| :--------- |
+| Data type | `Dictionary<string, object>`, `dynamic`      |
+| Looks for | Dictionary key names, dynamic property names |
+| Example   | `Smart.Format("{Key}", new Dictionary<string, object>(){ { "Key", 999 } } )`<br/>`Smart.Format("{Key}", (dynamic)(new { Key = 999 }))` |
+
+### StringSource
+
+| Criteria  | Details    |
+| ----------| :--------- |
+| Data type | `string`      |
+| Looks for | `string`s, built-in parameterless methods |
+| Example   | `Smart.Format("{0.ToUpper}", "lower")` |
+
+Built-in methods:
+
+| Method | Input     | Output     |
+| ------ | ----------| :--------- |
+| Length | "A name"  | 6          |
+| ToUpper            | "dış" | "DIŞ" Turkish DIŞ or dış (outside)              |
+| ToUpperInvariant   | "dış" | "DıŞ" Turkish dış (outside) becomes DıŞ (tooth) |
+| ToLower            | "DIŞ" | "dış" Turkish DIŞ or dış (outside)              |
+| ToLowerInvariant   | "DIŞ" | "diş" Turkish DIŞ (outside) becomes diş (tooth) |
+| TrimStart          | "  abc" | "abc" |
+| TrimEnd            | "abc  " | "abc" |
+| Trim               | "  abc  "  | "abc"  |
+| Capitalize         | "word"     | "Word" |
+| CapitalizeWords    | "john DOE" | "John Doe" |
+| ToBase64           | "xyz"      | "eHl6" |
+| FromBase64         | "eHl6"     | "xyz"  |
+| ToCharArray        | "abc"      | `"abc".ToCharArray()` |
+
+### NewtonsoftJsonSource
+
+| Criteria  | Details    |
+| --------- | :--------- |
+| Data type | `JObject`, `JValue` |
+| Looks for | child elements by their name  |
+| Example   | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
 
 
-| Data type  | What does it look for?                       | Examples |
-| ---------- | -------------------------------------------- | -------- |
-| Any object | Properties, Fields, or parameterless methods | `Smart.Format("{Prop}", new { Prop = 999 })`
-| Dictionary | Keys                                         | `Smart.Format("{Key}", new Dictionary<string, object>(){ { "Key", 999 } } )` |
-| Dynamics   | Works just like Dictionary                   | `Smart.Format("{Prop}", (dynamic)(new { Prop = 999 }))` |
-| String     | Strings and built-in parameterless methods   | `Smart.Format("{0.ToUpper}", "lower")` |
-| ValueTuple | Find elements of objects in ValueTuple by their member name | `Smart.Format("{Name1} {Name1}", (obj1, obj2));` |
-| JObject<br/>(Newtonsoft JSON)| Finds child elements by name                 | `Smart.Format("{Name}", JObject.Parse("{ 'Name':'John'}"))` |
-| JsonElement<br/>(System.Text.Json)| Finds child elements by name                 | `Smart.Format("{Name}", JsonDocument.Parse("{ \"Name\":\"John\"}").RootElement)` |
-| XML        | Finds child elements by name                 | `Smart.Format("{NodeName}", someXElement)` |
-| Default    | Looks up arguments by index                  | `Smart.Format("{0}", 999)` |
+### SystemTextJsonSource
 
-### JSON
-JSON also comes in handy when processing data in a web API application where the argument submitted from the browser to the controller is JSON. Another scenario is working with queries from SQL Server:
+| Criteria  | Details    |
+| --------- | :--------- |
+| Data type | `JElement` |
+| Looks for | child elements by their name  |
+| Example   | `Smart.Format("{Name}", JsonDocument.Parse("{ \"Name\":\"John\"}").RootElement)` |
+
+#### JSON Sources in General
+
+JSON also comes in handy when processing data in a web API application where the argument submitted from the browser to the controller is JSON. 
+
+Another scenario is working with queries from SQL Server:
 ```SQL
 SELECT 'John' AS [FirstName], 'Doe' AS [LastName], 32 AS [Age]
 FOR JSON PATH, ROOT('Father')
 ```
-You can parse the query result into a ```JObject``` (Newtonsoft.Json) or ```JsonElement``` (System.Text.Json) and give it to SmartFormat as an argument. ```JObject``` and ```JElement``` may contain arrays for the **ListFormatter**.
+You can parse the query result into a ```JObject``` (`Newtonsoft.Json`) or ```JsonElement``` (`System.Text.Json`) and give it to SmartFormat as an argument. ```JObject``` or ```JElement``` may contain arrays.
 
-## ValueTuples
 
-**Note**:
+### XmlSource
 
-* The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
-* Use ```ValueTuple```s (introduced in v2.5) instead of ```SmartObjects``` because they are less expensive.
+| Criteria  | Details    |
+| --------- | :--------- |
+| Data type | `XElement` |
+| Looks for | child elements by their name  |
+| Example   | `Smart.Format("{Name}", XElement.Parse("<root><Name>Joe</Name></root>");)` |
 
-With ValueTuples
-* all objects used for Smart.Format can be collected in one place as the *first* argument
-* the format string can be written like each object would be the first argument of Smart.Format
-* there is no need to bother from which argument a value should come from
-* child ValueTuples will be flattened
 
-Example:
+### ValueTupleSource
 
-```csharp
-var dict1 = new Dictionary<string, string> { {"dict1key", "dict1 Value"} };
-var dict2 = new Dictionary<string, string> { { "dict2key", "dict2 Value" } };
+The `ValueTupleSource` is a special source, because it acts merely as a container for data sources.
 
-Smart.Format("[{dict1key}] [{dict2key}] and more...", (dict1, dict2));
+#### Example:
 
-// result:
-// "[dict1 Value] [dict2 Value] and more"
+Assume, we have 3 objects we need for formatting a string:
+
+```CSharp
+var data1 = new { ItemInt = 123 };
+var data2 = new { ItemBool = true };
+var data3 = new { ItemString = "an item" };
+```
+An obvious option to format is:
+```CSharp
+Smart.Format("{0.ItemInt} * {1.ItemBool} * {2.ItemString}", data1, data2, data3 );
+// Outputs: "123 * True * an item"
 ```
 
-## SmartObjects
+If all data objects are stored in a `ValueTuple` argument to the formatter, you can omit the indexed arguments:
 
-**Note**:
-
-* The examples below use Dictionaries for simplicity. In the same manner other types than Dictionaries can be used as data sources.
-* Use ```ValueTuple```s instead of ```SmartObjects``` because they are less expensive.
-
-With SmartObjects
-* all objects used for Smart.Format can be collected in one place as the *first* argument
-* the format string can be written like each object would be the first argument of Smart.Format
-* there is no need to bother from which argument a value should come from
-
-Example:
-
-```csharp
-var d1 = new Dictionary<string,string> { {"myKey", "myValue"} };
-var nl = new Dictionary<string,string> { {"2ndKey", "my2ndValue" } };
-
-var smartObj = new SmartObjects();
-smartObj.AddRange(new object[] {d1, nl});
-
-Smart.Format("{myKey} {2ndKey} and more...", smartObj);
-
-// result:
-// "myValue my2ndValue and more"
+```CSharp
+Smart.Format("{ItemInt} * {ItemBool} * {ItemString}", (data1, data2, data3));
+Smart.Format("{ItemInt} * {ItemBool} * {ItemString}", (data3, data1, data2));
+// Both output: "123 * True * an item"
 ```
+There is no need to care about the index and the sequence of arguments to the formatter.
 
-## More arguments to the format string
+> A `ValueTuple` containing other `ValueTuple`s will be flattened.
 
-Like with ```string.Format``` it is possible to use several data sources as parameters to SmartFormat. The conecept however is a bit different:
-```C#
-var dict1 = new Dictionary<string, string>() { {"Name", "John"} };
-var dict2 = new Dictionary<string, string>() { { "City", "Washington" } };
 
-var result = Smart.Format("First dictionary: {0:{Name}}, second dictionary: {1:{City}}", dict1, dict2);
+### PersistentVariableSource and GlobalVariableSource
 
-// alternative notation:
-var result = Smart.Format("First dictionary: {0.Name}, second dictionary: {1.City}", dict1, dict2);
+Both provide global variables that are stored in `VariablesGroup` containers to the `SmartFormatter`. These variables are not passed in as arguments when formatting a string. Instead, they are taken from these registered `ISource`s.
 
-// result: 
-// "First dictionary: John, second dictionary: Washington"
+`VariablesGroup`s may contain `Variable<T>`s or other `VariablesGroup`s. The depth of such a tree is unlimited.
+
+a) `GlobalVariableSource` variables are static and are shared with all `SmartFormatter` instances.
+b) `PersistentVariableSource` variables are stored per instance.
+
+`PersistentVariableSource` and `GlobalVariableSource` must be configured and registered as `ISource` extensions as shown in the example below.
+
+#### Example
+
+```Text
+PersistentVariablesSource 
+or GlobalVariablesSource (Containers for Variable / VariablesGroup children)
+|
++---- VariablesGroup "group"
+|     |
+|     +---- StringVariable "groupString", Value: "groupStringValue"
+|     |
+|     +---- Variable<DateTime> "groupDateTime", Value: 2024-12-31
+|	  
++---- StringVariable "topInteger", Value: 12345
+|
++---- StringVariable "topString", Value: "topStringValue"
+```
+Here, we use the `PersistentVariablesSource`:
+```CSharp
+// The top container
+// It gets its name later, when being added to the PersistentVariablesSource
+var varGroup = new VariablesGroup();
+
+// Add a (nested) VariablesGroup named 'group' to the top container
+varGroup.Add("group", new VariablesGroup
+{
+    // Add variables to the group
+    { "groupString", new StringVariable("groupStringValue") },
+    { "groupDateTime", new Variable<DateTime>(new DateTime(2024, 12, 31)) }
+});
+// Add more variables to the container
+varGroup.Add("topInteger", new IntVariable(12345));
+varGroup.Add("topString", new StringVariable("topStringValue"));
+
+// The formatter for persistent variables requires only 2 extensions
+var smart = new SmartFormatter();
+smart.FormatterExtensions.Add(new DefaultFormatter());
+var pvs = new PersistentVariablesSource
+{
+    // Here, the top container gets its name
+    { "global", varGroup }
+};
+// Best to put it to the top of source extensions
+smart.AddExtensions(0, pvs);
+
+// Note: We don't need args to the formatter for PersistentVariablesSource variables
+_ = smart.Format(CultureInfo.InvariantCulture,
+    "{global.group.groupString} {global.group.groupDateTime:'groupDateTime='yyyy-MM-dd}");
+// result: "groupStringValue groupDateTime=2024-12-31"
+
+_ = smart.Format("{global.topInteger}");
+// result: "12345"
+
+_ = smart.Format("{global.topString}");
+// result: "topStringValue"
 ```
