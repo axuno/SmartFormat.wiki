@@ -97,10 +97,10 @@ a) Obsolete `SmartObjects` have now been removed. Use `ValueTupleSource` instead
 
 b) Class `FormatCache` has been removed. Caching is built into class `Format`, which is `IDisposable`. Usage:
 
-    ```CSharp
-    // Auto-dispose or dispose manually
-    using format = new Parser().ParseFormat("The format string");
-    ```
+  ```CSharp
+  // Auto-dispose or dispose manually
+  using format = new Parser().ParseFormat("The format string");
+  ```
 
 c) `TimeFormatter` has no constructor with an `defaultTwoLetterLanguageName`
 
