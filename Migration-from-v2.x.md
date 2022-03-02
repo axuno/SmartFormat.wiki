@@ -155,7 +155,7 @@ For migration pay attention to the following aspects:
 
 a) `SmartSettings` have been extended.
 
-b) Don't change settings after first usage
+b) Don't change settings after the class instance was passed as an argument.<br/>
 
 > After a "smart class" is instanciated with `SmartSettings`, consider the settings as immutable. Later changes to the settings may or may not take effect.
 

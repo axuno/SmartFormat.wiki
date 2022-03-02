@@ -13,7 +13,7 @@ The main configuration container is the class **`SmartSettings`**.
 
 ## Important
 
-> Don't change settings after first usage.<br/>
+> Don't change settings after the class instance was passed as an argument.<br/>
 > After a "smart class" is instanciated with `SmartSettings`, consider the settings as **immutable**. Later changes to the settings may or may not take effect.
 
 Reasoning: As long as we're supporting older .Net Frameworks, we can't implement C# 9 Init-Only properties.
