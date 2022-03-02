@@ -6,9 +6,12 @@
 ## [[Features]]
 
 ## Getting started
-* [[Migration from v2.x]]
 * [[Installation]]
 * [[Common Pitfalls]]
+
+### Migration
+* [[Why Migrate to v3]]
+* [[Migration from v2.x]]
 
 ## Syntax
 * [[Syntax, Terminology]]
