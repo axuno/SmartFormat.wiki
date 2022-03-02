@@ -7,6 +7,7 @@
 
 ## Getting started
 * [[Installation]]
+* [[Configuration]]
 * [[Common Pitfalls]]
 
 ### Migration
