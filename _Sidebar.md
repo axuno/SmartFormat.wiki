@@ -5,19 +5,21 @@
 
 ## [[Features]]
 
-## Syntax
-* [[Syntax, Terminology]]
-* [[string.Format Compatibility]]
-* [[Character Literals in Format Strings]]
-
 ## Getting started
 * [[Migration from v2.x]]
 * [[Installation]]
 * [[Common Pitfalls]]
-* [[License]]
+
+## Syntax
+* [[Syntax, Terminology]]
+* [[Placeholders and Nesting]]
+* [[string.Format Compatibility]]
+* [[Character Literals in Format Strings]]
 
 ## Extensions
 * [[Data Source Extensions]]
+
+[[License]]
 
 ---
 ### Version 2.x
