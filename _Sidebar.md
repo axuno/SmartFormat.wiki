@@ -8,6 +8,7 @@
 ## Getting started
 * [[Installation]]
 * [[Configuration]]
+* [[Error Handling and Tracking]]
 * [[Common Pitfalls]]
 
 ### Migration
