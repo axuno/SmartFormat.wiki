@@ -23,7 +23,7 @@
 
 ## Extensions
 * [[Data Source Extensions]]
-* [[Formatters in General]]
+* [[How Formatters Work]]
 
 [[License]]
 

@@ -24,7 +24,7 @@ var smart = new SmartFormatter()
 smart = Smart.CreateDefaultFormatter();
 ```
 
-From a performance perspective, only register formatter extension that are actually needed.
+From a performance perspective, only register formatter extensions that are actually needed.
 
 
 ## How Formatters Can Be Selected
