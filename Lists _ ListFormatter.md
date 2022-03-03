@@ -44,6 +44,10 @@ var array4 = new[] { "carrots", "corn", "green beans" };
 var arrayOfArrays = new[] { array1, array2, array3, array4 };
 
 var namedFormatString = "{Food:list:{:list:|, |, and }|;\n|;\n}";
+//                       |          |                |        |
+//                       |          |__ inner list __|        |
+//                       |______________ outer list __________|
+
 Smart.Format(namedFormatString, new {Food = arrayOfArrays});
 
 /* outputs:
