@@ -21,6 +21,11 @@ SmartFormat v3.0.0
 
 * The *SmartFormat* notation is `"{SomeNullable?.Property}"`. If `SomeNullable` is null, the expression is evaluated as `string.Empty`. `"{SomeNullable.Property}"` would throw a `FormattingException`.
 
+### Thread-Safe Caching
+
+Object Pools, Reflection and other caches can operate in thread-safe mode.
+(`SmartFormatter`s and `Parser`s still require one instance per thread.)
+
 ### No Limits for Allowed Characters
 
 * This was a big limitation in v2. In v3, the `Parser` can parse any character as part of formatter options. This means e.g. no limitations for `RegEx` expressions used in `IsMatchFormatter`. Note: Special characters like `(){}:\` must be escaped with `\`.
