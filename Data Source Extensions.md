@@ -1,6 +1,37 @@
-﻿The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore each selector, the registered `ISource`s are invoked. As soon as an `ISource` can detect a matching variable from the data arguments, it returns the value.
+﻿## About Source Extensions
 
-If no matching data can be found for a `Placeholder`, a `FormattingException` will throw.
+Source extensions translate complex types into objects, which can be represented as a `string`. Each source extensions handles one object or interface type (e.g. an `IList`).
+
+## Register Data Sources
+
+Required `ISource` extensions must be registered with the `SmartFormatter`. 
+
+Data sources are added by calling 
+* `SmartFormatter.AddExtensions(...)`
+* `SmartFormatter.InsertExtension(...)`
+
+With `AddExtensions(...)` all `WellKnownExtensionTypes.Sources` and `WellKnownExtensionTypes.Formatters` are *automatically* inserted to the extension list at the place *where they usually should be*.
+
+`InsertExtension(...)` lets you insert an extension to the desired position in the list.
+
+From a performance perspective, only register source extensions that are actually needed:
+
+```CSharp
+// Add needed source extensions
+var smart = new SmartFormatter()
+    .AddExtensions(new ReflectionSource(), new DefaultSource());
+
+// Add all default source extensions (and formatters)
+smart = Smart.CreateDefaultFormatter();
+```
+
+## How do Data Sources Work
+
+The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore each selector, the registered `ISource`s are invoked. As soon as an `ISource` can detect a matching variable from the data arguments, it returns the value.  
+
+That's why the order in the list of registered data sources is important.
+
+If no matching data can be found  for a `Placeholder` accross all `ISource`s, a `FormattingException` will throw.
 
 After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
 
