@@ -8,6 +8,7 @@ The `ChooseFormatter` searches a value in a list of options, and outputs the cor
 |-------|-------|------------|----------|---------------|
 | Any value  | "choose" | list of choices | list of outputs | (optional) output if nothing matched |
 
+* There is no limitation for the number of choices and corresponding outputs
 * The value can be anything.  It will be converted to string (using `ToString`), and then matched against the choices.  This works great for numbers, booleans, strings, enums, and most simple types.
 * *outputs* may included nested *placeholder*s
 * Comparing `bool` and `null` objects is **not** case-sensitive
