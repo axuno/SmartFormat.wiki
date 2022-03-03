@@ -11,9 +11,9 @@
 * [[Error Handling and Tracking]]
 * [[Common Pitfalls]]
 
-### Migration
-* [[Why Migrate to v3]]
-* [[Migration from v2.x]]
+### Migration from v2
+* [[Why Migrate]]
+* [[Migration]]
 
 ## Syntax
 * [[Syntax, Terminology]]
