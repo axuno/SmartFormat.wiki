@@ -8,6 +8,7 @@
 ## Getting started
 * [[Installation]]
 * [[Configuration]]
+* [[Thread Safety]]
 * [[Error Handling and Tracking]]
 * [[Common Pitfalls]]
 

@@ -31,7 +31,7 @@ The `SmartFormatter` evaluates the selectors in a `Placeholder` one by one. Fore
 
 That's why the order in the list of registered data sources is important.
 
-If no matching data can be found  for a `Placeholder` accross all `ISource`s, a `FormattingException` will throw.
+If no matching data can be found  for a `Placeholder` across all `ISource`s, a `FormattingException` will throw.
 
 After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
 
