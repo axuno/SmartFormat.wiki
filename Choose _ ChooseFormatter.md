@@ -23,21 +23,21 @@ The `ChooseFormatter` searches a value in a list of options, and outputs the cor
 #### Numeric Input
 
 ```CSharp
-Smart.Format("{0:choose(1|2|3):one|two|three|other}", 1)
+Smart.Format("{0:choose(1|2|3):one|two|three|other}", 1);
 // outputs: "one"
 
-Smart.Format("{0:choose(1|2|3):one|two|three|other}", 9)
+Smart.Format("{0:choose(1|2|3):one|two|three|other}", 9);
 // outputs: "other"
 
-Smart.Format("{0:choose(4.0|4.1|4.2):dot zero|dot one|dot two|other}", 4.1M)
+Smart.Format("{0:choose(4.0|4.1|4.2):dot zero|dot one|dot two|other}", 4.1M);
 // outputs: "dot one"
 ```
 
 #### Boolean Input
 
 ```CSharp
-Smart.Format("{0:choose(True|False):yes|no}", true)
-Smart.Format("{0:choose(true|false):yes|no}", true)
+Smart.Format("{0:choose(True|False):yes|no}", true);
+Smart.Format("{0:choose(true|false):yes|no}", true);
 // both output: "yes"
 ```
 
@@ -46,25 +46,25 @@ Smart.Format("{0:choose(true|false):yes|no}", true)
 ```CSharp
 enum Gender { Female, Male, Unknown };
 
-Smart.Format("{0:choose(Male|Female):his|her|their}", Gender.Female)
+Smart.Format("{0:choose(Male|Female):his|her|their}", Gender.Female);
 // outputs: "her"
 
-Smart.Format("{0:choose(Male|Female):his|her|their}", Gender.None)
+Smart.Format("{0:choose(Male|Female):his|her|their}", Gender.None);
 // outputs: "their"
 ```
 
 #### null Input
 
 ```CSharp
-Smart.Format("{0:choose(null): N/A|{}}", default(object))
-Smart.Format("{0:choose(NULL): N/A|{}}", default(object))
+Smart.Format("{0:choose(null): N/A|{}}", default(object));
+Smart.Format("{0:choose(NULL): N/A|{}}", default(object));
 // both outputs: "N/A"
 ```
 
 #### Nested placeholder in output
 
 ```CSharp
-Smart.Format("{0:choose(null): N/A|{}}", 1234)
+Smart.Format("{0:choose(null): N/A|{}}", 1234);
 // outputs: "1234"
 ```
 
@@ -75,6 +75,6 @@ so we can use `'|'` for the output
 
 ```CSharp
 Smart.Default.GetFormatterExtension<ChooseFormatter>()!.SplitChar = '\t';
-Smart.Format("{0:choose(1\t2\t3):|one|\t|two|\t|three|\t|other|}", 2)
+Smart.Format("{0:choose(1\t2\t3):|one|\t|two|\t|three|\t|other|}", 2);
 // outputs: "|two|"
 ```
