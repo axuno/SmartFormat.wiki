@@ -68,13 +68,15 @@ Smart.Format("{0:choose(null): N/A|{}}", 1234);
 // outputs: "1234"
 ```
 
-#### Change the Split Character
+#### Change Configuration
 
-Change the split char from `'|'`  to `'\t'` (TAB),
-so we can use `'|'` for the output
+Change the split char from `'|'`  to `'\t'` (TAB), so we can use `'|'` for the output.
+
+String comparisons are case-insensitive.
 
 ```CSharp
 Smart.Default.GetFormatterExtension<ChooseFormatter>()!.SplitChar = '\t';
-Smart.Format("{0:choose(1\t2\t3):|one|\t|two|\t|three|\t|other|}", 2);
-// outputs: "|two|"
+Smart.Default.GetFormatterExtension<ChooseFormatter>()!.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
+Smart.Format("{0:choose(one\ttwo\tthree):|1|\t|2|\t|3|\t|??|}", "TWO");
+// outputs: "|2|"
 ```
