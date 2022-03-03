@@ -19,8 +19,8 @@ _ = Smart.Format("Composed with {Library}.", (object) data);
 
 ### 2. Example in `string.Format` style:
 ```Csharp
-var stringFormat = string.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime(1900, 12, 31)) 
-var smartFormat = Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime(1900, 12, 31))
+var stringFormat = string.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime(1900, 12, 31));
+var smartFormat = Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime(1900, 12, 31));
 // Result: (stringFormat == smartFormat) == true
 ```
 
