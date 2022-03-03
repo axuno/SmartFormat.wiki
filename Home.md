@@ -13,7 +13,7 @@ Custom source or formatter extensions can be added easily using simple interface
 ### 1. A very simplistic example:
 ```Csharp
 var data = new { Library = "SmartFormat"};
-_ = Smart.Format("Composed with {Library}.", (object) data);
+_ = Smart.Format("Composed with {Library}.", data);
 // Result: "Composed with SmartFormat."
 ```
 
