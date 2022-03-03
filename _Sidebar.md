@@ -25,6 +25,7 @@
 * [[Data Source Extensions]]
 * [[How Formatters Work]]
 * [[Lists _ ListFormatter]]
+* [[Choose _ ChooseFormatter]]
 
 [[License]]
 

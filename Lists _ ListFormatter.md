@@ -83,7 +83,7 @@ Smart.Format("Second word: {Words[1]}", data);
 
 #### Change the Option Split Character
 
-Change the split char from `'|'`  to `'\t'`,
+Change the split char from `'|'`  to `'\t'` (TAB),
 so we can use `'|'` for the output
 
 ```CSharp
