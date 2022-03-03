@@ -24,6 +24,7 @@
 ## Extensions
 * [[Data Source Extensions]]
 * [[How Formatters Work]]
+* [[Lists - ListFormatter]]
 
 [[License]]
 
