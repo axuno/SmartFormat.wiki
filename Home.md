@@ -13,7 +13,7 @@ Custom source or formatter extensions can be added easily using simple interface
 ### 1. A very simplistic example:
 ```Csharp
 var data = new { Library = "SmartFormat"};
-_ = Smart.Format("Composed with {Library}.", data);
+_ = Smart.Format("Composed with {Library}.", (object) data);
 // Result: "Composed with SmartFormat."
 ```
 
@@ -27,7 +27,7 @@ var smartFormat = Smart.Format("{0} {0:N2} {1:yyyy-MM-dd}", 5, new DateTime(1900
 ### 3. Example how to format an `IList`:
 ```Csharp
 var data = new [] {1, 2, 3, 4, 5};
-_ = Smart.Format("{0:list:N2|, |, and }.", data);
+_ = Smart.Format("{0:list:N2|, |, and }.", (object) data);
 // Result: "1.00, 2.00, 3.00, 4.00, and 5.00."
 ```
 
