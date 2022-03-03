@@ -2,7 +2,7 @@ The `ListFormatter` enumerates the content of an `IEnumerable`, e.g. an `Array`.
 
 The `ListFormatter` implements `ISource` **and** `IFormatter`.
 
-### Syntax details
+### Syntax Details
 
 > { **IEnumerable** *: formatter-name* : **template** | **spacer** *| finalSpacer* }
 
