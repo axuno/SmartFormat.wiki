@@ -75,8 +75,9 @@ Change the split char from `'|'`  to `'\t'` (TAB), so we can use `'|'` for the o
 String comparisons are case-insensitive.
 
 ```CSharp
-Smart.Default.GetFormatterExtension<ChooseFormatter>()!.SplitChar = '\t';
-Smart.Default.GetFormatterExtension<ChooseFormatter>()!.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
+var chooseFmt = Smart.Default.GetFormatterExtension<ChooseFormatter>()!;
+chooseFmt.SplitChar = '\t';
+chooseFmt.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
 Smart.Format("{0:choose(one\ttwo\tthree):|1|\t|2|\t|3|\t|??|}", "TWO");
 // outputs: "|2|"
 ```
