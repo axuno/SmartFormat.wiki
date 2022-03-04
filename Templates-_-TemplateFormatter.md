@@ -50,7 +50,7 @@ templates.Register("SomeTemplate", "The template content: {variable}");
 ### Registering Templates
 ```CSharp
 var smart = Smart.CreateDefaultSmartFormat();
-var templates = new TemplateFormatter(smart);
+var templates = new TemplateFormatter();
 smart.AddExtensions(templates);
 
 templates.Register("firstLast", "{First} {Last}");
