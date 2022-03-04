@@ -27,29 +27,9 @@ Smart.Format(new CultureInfo("en-US"), "{0:C}", 1234)
 // Result: "$1,234.00"
 ```
 
-## The Template Formatter
-Keeping the following steps is important.
-1. Have a formatter
+## Not sure how to use the TemplateFormatter?
 
-```Csharp
-var formatter = Smart.CreateDefaultSmartFormat();
-```
-2. Create a ```TemplateFormatter``` object.
-
-```Csharp
-var templates = new TemplateFormatter(formatter);
-```
-3. Add the ```TemplateFormatter``` to the formatter extensions
-
-```Csharp
-formatter.AddExtensions(templates);
-```
-4. Finally register the templates
-
-```Csharp
-templates.Register("SomeTemplate", "The template content: {variable}");
-```
-Why? When adding a template, it will be parsed using all registered extensions. At this stage the ```TemplateFormatter``` should already be part of the extensions. Only then it will be possible to have nested templates.
+Please read docs for templates.
 
 ## Parameterless methods
 Only parameterless instance methods of a type can be used in a placeholder, **extension methods cannot**.
