@@ -21,6 +21,7 @@
 * [[Placeholders and Nesting]]
 * [[string.Format Compatibility]]
 * [[Character Literals in Format Strings]]
+* [[HTML With CSS or JavaScript]]
 
 ## Extensions
 * [[Data Source Extensions]]
