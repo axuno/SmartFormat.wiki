@@ -35,7 +35,9 @@ Note: The example assumes, that CSS/JavaScript is located outside the `<body>`ta
 
 ```Csharp
 using AngleSharp;
-
+```
+Here is the HTML part:
+```Csharp
 var html = @"
 <html>
     <head>
@@ -66,7 +68,9 @@ var html = @"
     </body>
 </html>
 ";
-
+```
+Here's the code for parsing HTML with *AngleSharp* and formatting with *SmartFormat*:
+```CSharp
 var variables = new { Name = "John Long", City = "New York" };
 
 // Create a new parser front-end (can be re-used)
