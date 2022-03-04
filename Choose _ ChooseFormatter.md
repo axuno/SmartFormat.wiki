@@ -70,7 +70,7 @@ Smart.Format("{0:choose(null): N/A|{}}", 1234);
 
 #### Change Configuration
 
-Change the split char from `'|'`  to `'\t'` (TAB), so we can use `'|'` for the output.
+Change the split char from `'|'`  to `','` (comma), so we can use `'|'` for the output.
 
 String comparisons are case-insensitive.
 
