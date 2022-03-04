@@ -72,11 +72,13 @@ var person = new
     LastName = "Doe" 
   };
 
-// Informal salutation
+// Use the "master" template with different args
+
+// Informal
 Smart.Format("{0:template(salutation)}:", person, false);
 // Outputs "Hi Joe:"
 
-// Formal salutation
+// Formal
 Smart.Format("{0:template(salutation)}:", person, true);
 // Outputs "Dear Mr Doe:"
 ```
