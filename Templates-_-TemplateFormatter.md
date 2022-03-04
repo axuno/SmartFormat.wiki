@@ -49,25 +49,34 @@ templates.Register("SomeTemplate", "The template content: {variable}");
 
 ### Registering Templates
 ```CSharp
-var smart = Smart.CreateDefaultSmartFormat();
 var templates = new TemplateFormatter();
-smart.AddExtensions(templates);
+// Use static default formatter
+Smart.Default.AddExtensions(templates);
 
-templates.Register("firstLast", "{First} {Last}");
-templates.Register("lastFirst", "{Last}, {First}");
-templates.Register("FIRST", "{First.ToUpper}");
-templates.Register("last", "{Last.ToLower}");
-templates.Register("NESTED", "{:template(FIRST)} {:template(last)}");
+// ConditionalFormatter with arg1 
+// controls the kind of salutation
+templates.Register("salutation", "{1:cond:{:template:sal_formal}|{:template:sal_informal}}");
+// Register the formal nested template
+templates.Register("sal_formal", "Dear Mr {LastName}");
+// Register the informal nested template
+templates.Register("sal_informal", "Hi {Nickname}");
 ```
 
 ### Using Registered Templates
 
 ```CSharp
-var user = new {First = "First", Last = "Last"};
-smart.Format("{:template(firstLast)}", user);
-// Uses the "{First} {Last}" template
-smart.Format("{:template(NESTED)}", user);
-// Uses the "{:template(FIRST)} {:template(last)}" template,
-// which will then render "{First.ToUpper} {Last.ToLower}"
-```
+var person = new 
+  { 
+    FirstName = "Joseph", 
+    Nickname = "Joe", 
+    LastName = "Doe" 
+  };
 
+// Informal salutation
+Smart.Format("{0:template(salutation)}:", person, false);
+// Outputs "Hi Joe:"
+
+// Formal salutation
+Smart.Format("{0:template(salutation)}:", person, true);
+// Outputs "Dear Mr Doe:"
+```
