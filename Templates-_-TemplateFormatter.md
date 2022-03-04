@@ -34,7 +34,7 @@ var formatter = Smart.CreateDefaultSmartFormat();
 ##### 2. Create a `TemplateFormatter` object.
 
 ```Csharp
-var templates = new TemplateFormatter(formatter);
+var templates = new TemplateFormatter();
 ```
 ##### 3. Add the `TemplateFormatter` to the formatter extensions
 
