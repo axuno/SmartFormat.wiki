@@ -76,8 +76,8 @@ String comparisons are case-insensitive.
 
 ```CSharp
 var chooseFmt = Smart.Default.GetFormatterExtension<ChooseFormatter>()!;
-chooseFmt.SplitChar = '\t';
+chooseFmt.SplitChar = ',';
 chooseFmt.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
-Smart.Format("{0:choose(one\ttwo\tthree):|1|\t|2|\t|3|\t|??|}", "TWO");
+Smart.Format("{0:choose(one,two,three):|1|,|2|,|3|,|??|}", "TWO");
 // outputs: "|2|"
 ```

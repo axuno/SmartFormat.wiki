@@ -87,12 +87,12 @@ Smart.Format("Second word: {Words[1]}", data);
 
 #### Change the Option Split Character
 
-Change the split char from `'|'`  to `'\t'` (TAB),
+Change the split char from `'|'`  to `','` (TAB),
 so we can use `'|'` for the output
 
 ```CSharp
-Smart.Default.GetFormatterExtension<ListFormatter>()!.SplitChar = '\t';
+Smart.Default.GetFormatterExtension<ListFormatter>()!.SplitChar = ',';
 var items = new[] { "one", "two", "three" };
-Smart.Format("{0:list:{}\t|\t|}", (IList) items);
+Smart.Format("{0:list:{},|,|}", (IList) items);
 // outputs: "one|two|three"
 ```

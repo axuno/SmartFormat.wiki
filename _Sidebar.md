@@ -27,6 +27,7 @@
 * [[How Formatters Work]]
 * [[Lists _ ListFormatter]]
 * [[Choose _ ChooseFormatter]]
+* [[Condition _ ConditionalFormatter]]
 
 [[License]]
 
