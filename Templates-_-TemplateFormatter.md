@@ -9,7 +9,7 @@ or
 > **{ Any Value : template : *option* }**
 
 | Value | *formatter name* | option |
-|-------|-------|------------|----------|---------------|
+|-------|------------------|--------|
 | Any value  | "template" | name of the template to use | 
 
 ### Configuration:
