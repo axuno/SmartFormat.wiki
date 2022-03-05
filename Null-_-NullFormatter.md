@@ -5,7 +5,7 @@ The `NullFormatter` outputs a custom string literal, if a variable is `null`, el
 > { **Any Value** **: isnull :** output-if-null | output-not-null }
 
 | Value | *formatter name* | outputs |
-|-------|-------|------------|----------|
+|-------|-------|----------|
 | Any value  | "isnull" | one of the 2 options |
 
 * *output-not-null*: A text literal or a nested placeholder.
