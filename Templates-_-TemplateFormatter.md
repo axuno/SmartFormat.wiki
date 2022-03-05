@@ -10,7 +10,7 @@ or
 
 | Value | *formatter name* | option |
 |-------|------------------|--------|
-| Any value  | "template" | name of the template to use | 
+| Any value  | "t" | name of the template to use | 
 
 ### Configuration:
 > `void Register(string templateName, string template)`: Register a template with its name
@@ -55,7 +55,7 @@ Smart.Default.AddExtensions(templates);
 
 // ConditionalFormatter with arg1 
 // controls the kind of salutation
-templates.Register("salutation", "{1:cond:{:template:sal_formal}|{:template:sal_informal}}");
+templates.Register("salutation", "{1:cond:{:t:sal_formal}|{:t:sal_informal}}");
 // Register the formal nested template
 templates.Register("sal_formal", "Dear Mr {LastName}");
 // Register the informal nested template
@@ -75,10 +75,10 @@ var person = new
 // Use the "master" template with different args
 
 // Informal
-Smart.Format("{0:template(salutation)}:", person, false);
+Smart.Format("{0:t(salutation)}:", person, false);
 // Outputs "Hi Joe:"
 
 // Formal
-Smart.Format("{0:template(salutation)}:", person, true);
+Smart.Format("{0:t(salutation)}:", person, true);
 // Outputs "Dear Mr Doe:"
 ```

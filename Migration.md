@@ -71,7 +71,7 @@ In v2.x more than one name could be used. In v3 the formatters have one name.
 | LocalizationFormatter | n/a | L | No |   |
 | PluralLocalizationFormatter | plural, p | plural | Yes |   |
 | SubStringFormatter | substr | substr | No |   |
-| TemplateFormatter | template, t | template | No |   |
+| TemplateFormatter | template, t | t | No |   |
 | TimeFormatter | timespan, time | time | Yes | * |
 | XElementFormatter | xelement, xml, x | xml | Yes | * |
 
