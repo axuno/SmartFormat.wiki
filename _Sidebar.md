@@ -29,6 +29,7 @@
 * [[Lists _ ListFormatter]]
 * [[Choose _ ChooseFormatter]]
 * [[Condition _ ConditionalFormatter]]
+* [[Pluralization _ PluralLocalizationFormatter]]
 * [[Templates _ TemplateFormatter]]
 
 [[License]]
