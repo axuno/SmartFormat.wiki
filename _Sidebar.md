@@ -28,6 +28,7 @@
 * [[How Formatters Work]]
 * [[Lists _ ListFormatter]]
 * [[Choose _ ChooseFormatter]]
+* [[Null _ NullFormatter]]
 * [[Condition _ ConditionalFormatter]]
 * [[RegEx _ IsMatchFormatter]]
 * [[Pluralization _ PluralLocalizationFormatter]]
