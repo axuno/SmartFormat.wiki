@@ -30,6 +30,7 @@
 * [[Choose _ ChooseFormatter]]
 * [[Condition _ ConditionalFormatter]]
 * [[Pluralization _ PluralLocalizationFormatter]]
+* [[Localization _ LocalizationFormatter]]
 * [[Templates _ TemplateFormatter]]
 
 [[License]]
