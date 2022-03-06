@@ -30,6 +30,7 @@
 * [[Choose _ ChooseFormatter]]
 * [[Condition _ ConditionalFormatter]]
 * [[Null _ NullFormatter]]
+* [[SubString _ SubStringFormatter]]
 * [[RegEx _ IsMatchFormatter]]
 * [[Pluralization _ PluralLocalizationFormatter]]
 * [[Localization _ LocalizationFormatter]]
