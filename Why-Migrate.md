@@ -80,6 +80,15 @@ Culture is now determined like with `PluralLocalizationFormatter`.
 
 Extended `CommonLanguagesTimeTextInfo`, which now includes French, Spanish, Portuguese, Italian and German as new languages besides English out-of-the-box.
 
+#### `SubStringFormatter`
+
+The formatter now accecpts a format argument with a nested `Placeholder` that lets you format the result of the sub-string operation.
+
+Example: Convert the sub-string to lower-case:
+```CSharp
+Smart.Format("{0:substr(0,2):{ToLower}}", "ABC");
+```
+
 
 ### Added Extensions
 
