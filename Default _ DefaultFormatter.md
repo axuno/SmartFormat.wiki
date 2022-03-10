@@ -2,7 +2,7 @@ The `DefaultFormatter` takes care of the default formatting, pretty much with th
 
 In particular, it is required for
 * output of nested `Placedholder`s (going beyond `string.Format` capabilities)
-* output, when `IFormatProvider` or `ICustomFormatter` is in place as an argument to `SmartFormatter.Format(...)`
+* output, when `IFormatProvider` with `ICustomFormatter` is in place as an argument to `SmartFormatter.Format(...)`
 * output of any arguments implementing `IFormattable`
 * output of `string` variables
 * output of any object (in which case its `.ToString()` method is invoked)
