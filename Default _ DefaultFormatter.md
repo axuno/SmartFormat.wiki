@@ -34,6 +34,22 @@ Smart.Format(CultureInfo.GetCultureInfo("en-US"), "{0:d}", 1234);
 // all output: "1234"
 ```
 
+#### Argument implementing `IFormattable`
+
+```CSharp
+// A simple class
+public class FmtDemo : IFormattable
+{
+   public string ToString(string? s, IFormatProvider? p)
+   {
+      return "FmtDemo implementing IFormattable";
+   }
+}
+
+Smart.Format("{0}", new FmtDemo());
+// Outputs: "FmtDemo implementing IFormattable"
+```
+
 #### With Custom `IFormatProvider` and `ICustomFormatter`
 
 ```CSharp
