@@ -34,6 +34,7 @@
 * [[RegEx _ IsMatchFormatter]]
 * [[Pluralization _ PluralLocalizationFormatter]]
 * [[Localization _ LocalizationFormatter]]
+* [[Default _ DefaultFormatter]]
 * [[Templates _ TemplateFormatter]]
 
 [[License]]
