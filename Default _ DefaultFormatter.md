@@ -40,13 +40,13 @@ Smart.Format(CultureInfo.GetCultureInfo("en-US"), "{0:d}", 1234);
 // A simple class
 public class FmtDemo : IFormattable
 {
-   public string ToString(string? s, IFormatProvider? p)
+   public string ToString(string? format, IFormatProvider? p)
    {
-      return "FmtDemo implementing IFormattable";
+      return $"{format} implmenting IFormattable";
    }
 }
 
-Smart.Format("{0}", new FmtDemo());
+Smart.Format("{0:FmtDemo}", new FmtDemo());
 // Outputs: "FmtDemo implementing IFormattable"
 ```
 
