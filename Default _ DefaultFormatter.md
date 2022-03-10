@@ -29,7 +29,9 @@ In particular, it is required for
 Smart.Format("{0}", 1234);
 // explicit invokation by formatter name
 Smart.Format("{0:d}", 1234);
-// both output: "1234"
+// with CultureInfo
+Smart.Format(CultureInfo.GetCultureInfo("en-US"), "{0:d}", 1234);
+// all output: "1234"
 ```
 
 #### With Custom `IFormatProvider` and `ICustomFormatter`
