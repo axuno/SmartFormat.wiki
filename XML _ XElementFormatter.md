@@ -1,4 +1,4 @@
-The `XElementFormatter` formats and outputs <see cref="XElement"/>s.
+The `XElementFormatter` formats and outputs `XElement`s.
 
 ### Syntax Details
 
