@@ -1,11 +1,30 @@
+## Terminology
+
+A **Format String** is the template that defines how the data should be formatted.
+
+Let's analyze the following Format String: 
+```CSharp
+"The user {Name} was born in {Birthday:MMMM}, is {Age:000} {Age:year|years} old, and lives in {Address.City}."
+```
+**Placeholders** are defined by `{` and `}`, so this example has 5 placeholders: `{Name}`, `{Birthday:MMMM}`, `{Age:000}`, `{Age:year|years}`, and `{Address.City}`.
+
+**Literal text** is the area in-between placeholders: `The user `, ` was born in `, `, is `, ` `, ` old, and lives in `.
+
+Each placeholder starts with a list of **Selectors**, such as `Name` and `Birthday`.   
+Selectors are separated by a period `.` or `?.` for *nullable*, known as an **Operator**, such as `Address`**.**`City`.  
+Selectors determine **what data** will be used in the output.
+
+If the placeholder contains a colon `:`, the remaining text is known as the **Item Format**.  
+For example, `MMMM`, `000`, and `year|years` are Item Formats.  
+Note that there is a distinction between the entire *Format String* and the placeholder's *Item Format*.
+The Item Format determines how that data will be formatted.  For example, `MMMM` tells the DateTime to output the name of the Month, like `January`.  `000` tells an integer to use 3 digits.
+
+
 ## General Template Syntax
 
-> Literal text { *selector(s)* [, *align* ] [: *name*(*options*) ] [: *format* ] }  
+> Literal text { *Selector(s)* [, *Align* ] [: *Formatter-Name*(*Options*) ] [: *Item-Format* ] }  
 
 Parts within square braces `[` and `]` are optional.
-
-Latest Changes
-
 
 ### Usage:  
 
@@ -14,12 +33,12 @@ var data = new { Item = 9 };
 Smart.Format("There are {Item,7:default:000} items", data);
 // Outputs: "There are     009 items"
 ```
-* *placeholder* is everything between `{` and `}` curly braces.
-* *selector(s)* is `Item`, which evaluates `data.Item` and gives us `9`. Selectors can be concatenated with a dot `.` operator between them ("dot notation").
-* *align* is `7`, which causes the output to be padded with 4 extra `FormatterSettings.AlignmentFillCharacter`s, which defaults to blank.
-* *name* is `"default"`, which explicitly uses the `DefaultFormatter`.  If omitted, a matching formatter flagged with `CanAutoDetect=true` will be chosen implicitly.
-* *format* is `"000"`, which causes the number `9` to be padded with zeros.
-* *options* are used as arguments to a format extension.  *options* may be surrounded by paranthesis or by colons. See the example below.
+* *Placeholder* is everything between `{` and `}` curly braces. Each placeholder starts with a list of *Selectors*.
+* *Selector(s)* is `Item`, which evaluates `data.Item` and gives us `9`. Selectors can be concatenated with a dot `.` operator between them ("dot notation"), or `?.` for *nullable*. Selectors determine *what data* will be used in the output.
+* *Align* is `7`, which causes the output to be padded with 4 extra `FormatterSettings.AlignmentFillCharacter`s, which defaults to blank.
+* *Formatter Name* is `"default"`, which explicitly uses the `DefaultFormatter`.  If omitted, a matching formatter flagged with `CanAutoDetect=true` will be chosen implicitly.
+* *Item Format* is `"000"`, which causes the number `9` to be padded with zeros. Note that there is a distinction between the entire *Format String* and the *Placeholder*'s *Item Format*.
+* *Options* are used as arguments to a format extension.  *options* may be surrounded by paranthesis or by colons. See the example below.
 
 ### Examples
 It's as simple as:

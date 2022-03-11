@@ -21,9 +21,12 @@
 * [[Character Literals in Format Strings]]
 * [[HTML With CSS or JavaScript]]
 
+## Extension Basics
+* [[How Formatters Work]]
+* [[Creating-Your-Own-Extension]]
+
 ## Extensions
 * [[Data Source Extensions]]
-* [[How Formatters Work]]
 * [[Default _ DefaultFormatter]]
 * [[Lists _ ListFormatter]]
 * [[Choose _ ChooseFormatter]]
@@ -37,7 +40,7 @@
 * [[TimeSpan _ TimeFormatter]]
 * [[XML _ XElementFormatter]]
 
-[[License]]
+#### [[License]]
 
 ---
 ### Version 2.x
