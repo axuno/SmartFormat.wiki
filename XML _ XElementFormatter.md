@@ -5,7 +5,7 @@ The `XElementFormatter` formats and outputs <see cref="XElement"/>s.
 > { **XElement** **: xml** }
 
 | Value | *formatter name* |
-|-------|-------|----------|
+|-------|------------------|
 | XElement | "xml" |
 
 **Note:** 
