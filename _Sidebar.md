@@ -26,6 +26,7 @@
 ## Extensions
 * [[Data Source Extensions]]
 * [[How Formatters Work]]
+* [[Default _ DefaultFormatter]]
 * [[Lists _ ListFormatter]]
 * [[Choose _ ChooseFormatter]]
 * [[Condition _ ConditionalFormatter]]
@@ -34,8 +35,9 @@
 * [[RegEx _ IsMatchFormatter]]
 * [[Pluralization _ PluralLocalizationFormatter]]
 * [[Localization _ LocalizationFormatter]]
-* [[Default _ DefaultFormatter]]
 * [[Templates _ TemplateFormatter]]
+* [[TimeSpan _ TimeFormatter]]
+* [[XML _ XElementFormatter]]
 
 [[License]]
 
