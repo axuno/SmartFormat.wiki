@@ -23,7 +23,7 @@
 
 ## Extension Basics
 * [[How Formatters Work]]
-* [[Creating-Your-Own-Extension]]
+* [[Creating Your Own Extension]]
 
 ## Extensions
 * [[Data Source Extensions]]
