@@ -3,8 +3,6 @@
 
 ## [[Home]]
 
-## [[Features]]
-
 ## Getting started
 * [[Installation]]
 * [[Configuration]]

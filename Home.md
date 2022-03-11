@@ -8,6 +8,17 @@ It can format various data sources into a string with a minimal, intuitive synta
 
 Custom source or formatter extensions can be added easily using simple interfaces.
 
+## Features
+
+* High performance with low memory footprint
+* Minimal, intuitive syntax
+* Formatting takes place exclusively at runtime
+* Exact control of whitespace text output
+* `string.Format` compatibility mode and `Smart.Format` enhanced mode
+* Most common data sources work out-of-the-box
+* Many built-in formatting extensions
+* Custom formatting and source extensions are easy to integrate
+
 ## Show me some examples
 
 ### 1. A very simplistic example:
