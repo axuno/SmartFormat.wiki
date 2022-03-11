@@ -50,6 +50,17 @@ Smart.Format("{0:FmtDemo}", new FmtDemo());
 // Outputs: "FmtDemo implementing IFormattable"
 ```
 
+#### Using a `FormatDelegate`
+
+```CSharp
+var amount = 123.456M;
+var c = new System.Globalization.CultureInfo("fr-FR");
+// Only works for indexed placeholders
+var formatDelegate = new SmartFormat.Utilities.FormatDelegate((format, culture) => $"{format}: {amount.ToString(c)}");
+Smart.Format("{0:The amount is}", formatDelegate);
+// Outputs: "The amount is: 123,456"
+```
+
 #### With Custom `IFormatProvider` and `ICustomFormatter`
 
 ```CSharp
