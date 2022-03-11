@@ -3,11 +3,11 @@ The `TimeFormatter` is used to format `TimeSpan`, `DateTime` and `DateTimeOffset
 
 ### Syntax Details
 
-> { **Any Value** **: time :** *format*  }
+> { **Value** **: time :** *format*  }
 
 | Value | *formatter name* | format |
 |-------|-------|----------|
-| Any value  | "time" or *implicit* | format to use |
+| TimeSpan  | "time" or *implicit* | format to use |
 
 
 **Depreciated**: <br/>
