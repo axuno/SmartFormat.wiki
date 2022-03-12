@@ -18,6 +18,7 @@ Custom source or formatter extensions can be added easily using simple interface
 * Most common data sources work out-of-the-box
 * Many built-in formatting extensions
 * Custom formatting and source extensions are easy to integrate
+* Comprehensive documentation: current Wiki, complete xmldoc
 
 ## Show me some examples
 
