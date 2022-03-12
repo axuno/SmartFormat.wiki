@@ -1,5 +1,4 @@
-![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png)
-# Version 3.x
+#### ![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png) 3.0
 
 ## [[Home]]
 
@@ -44,7 +43,7 @@
 ### [[License]]
 
 ---
-### Version 2.x
+#### Version 2.x
 * [Home](v2-Home)
 * [Common Pitfalls](v2-Common-Pitfalls)
 * [HTML with CSS or JavaScript](v2-HTML-with-CSS-or-JavaScript)
