@@ -1,3 +1,5 @@
+> You'll find a detailed description for all changed, improved or added features including code samples in the **[Wiki](https://github.com/axuno/SmartFormat/wiki)**.
+
 ### Significant boost in performance
 
 After implementing a **zero allocation `ValueStringBuilder`** and **Object Pools** for all classes which are frequently instantiated:
@@ -32,9 +34,11 @@ Object Pools, Reflection and other caches can operate in thread-safe mode.
 
 * Literals may contain any Unicode characters. Add unicode escape characters like `"\u1234"`.
 
-* Global support for Alignment: In v2, Alignment of output values was limited to the `DefaultFormatter`. It's about the equivalent to e.g. `string.Format("{0,10}")`. Alignment is now supported by all `IFormatter`s.
-
 * Full control about output characters, including whitespace.
+
+### Global support for Alignment
+
+In v2, Alignment of output values was limited to the `DefaultFormatter`. It's about the equivalent to e.g. `string.Format("{0,10}")`. Alignment is now supported by all `IFormatter`s.
 
 ### Improved parsing of HTML input
 
@@ -89,7 +93,6 @@ Example: Convert the sub-string to lower-case:
 Smart.Format("{0:substr(0,2):{ToLower}}", "ABC");
 ```
 
-
 ### Added Extensions
 
 #### `StringSource`
@@ -102,7 +105,7 @@ The `KeyValuePairSource` is a simple, cheap and performant way to create named p
 
 #### JSON support
 
-Separation of `JsonSource` into 2 `ISource` extensions:
+Separation of `JsonSource` into 2 `ISource` extensions, which are published as separate NuGet packages:
 
 * `NewtonSoftJsonSource`
 * `SystemTextJsonSource`
