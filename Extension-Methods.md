@@ -1,5 +1,7 @@
 *SmartFormat* has the following extension methods for `StringBuilder`, `TextWriter` (which works with `Console`, too) and `string`.  
 
+ExtensionMethods are included in `SmartFormat.SmartExtensions`.
+
 Signatures:
 ```CSharp
 StringBuilder.AppendSmart("template", args...);
