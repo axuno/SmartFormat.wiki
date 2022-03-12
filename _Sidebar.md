@@ -39,8 +39,9 @@
 * [[Templates _ TemplateFormatter]]
 * [[TimeSpan _ TimeFormatter]]
 * [[XML _ XElementFormatter]]
+* [[Extension-Methods]]
 
-#### [[License]]
+### [[License]]
 
 ---
 ### Version 2.x
