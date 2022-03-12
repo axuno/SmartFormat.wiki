@@ -39,7 +39,7 @@
 * [[Templates _ TemplateFormatter]]
 * [[TimeSpan _ TimeFormatter]]
 * [[XML _ XElementFormatter]]
-* [[Extension-Methods]]
+* [[Extension Methods]]
 
 ### [[License]]
 
