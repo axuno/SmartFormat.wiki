@@ -222,6 +222,13 @@ Smart.Format("{ItemInt} * {ItemBool} * {ItemString}", (data3, data1, data2));
 ```
 There is no need to care about the index and the sequence of arguments to the formatter.
 
+This is very handy if you need the output of a variable depending on values of other variables. Let's output `ItemString` only if `ItemInt == 123` and `ItemBool == true`. This keeps the business logic out of the format:
+
+```CSharp
+Smart.Format("{Show:cond:{ItemString}|Don't show}", (data3, new { Show = data1.ItemInt == 123 && data2.ItemBool }));
+// Output: "an item"
+```
+
 > A `ValueTuple` containing other `ValueTuple`s will be flattened.
 
 
