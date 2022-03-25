@@ -68,3 +68,53 @@ Smart.Format("{0:plural:{:L(fr):{} item}|{:L(fr):{} items}}", 0);
 Smart.Format("{0:plural:{:L(fr):{} item}|{:L(fr):{} items}}", 200);
 // outputs for French: 200 éléments
 ```
+
+### Use a Custom `ILocalizationProvider`
+
+Create your custom `ILocalizationProvider` implementation:
+```CSharp
+private class DictLocalizationProvider : ILocalizationProvider
+{
+    private readonly Dictionary<string, Dictionary<string, string>> _translations;
+
+    public DictLocalizationProvider()
+    {
+        _translations = new Dictionary<string, Dictionary<string, string>> {
+            { "en", new Dictionary<string, string> { { "COUNTRY", "country" } } },
+            { "fr", new Dictionary<string, string> { { "COUNTRY", "pays" } } },
+            { "es", new Dictionary<string, string> { { "COUNTRY", "país" } } }
+        };
+    }
+
+    public string? GetString(string name)
+    {
+        return GetTranslation(name, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
+    }
+
+    public string? GetString(string name, string cultureName)
+    {
+        return GetTranslation(name, cultureName);
+    }
+
+    public string? GetString(string name, CultureInfo cultureInfo)
+    {
+        return GetTranslation(name, cultureInfo.TwoLetterISOLanguageName);
+    }
+
+    private string? GetTranslation(string name, string cultureName)
+    {
+        if (!_translations.TryGetValue(cultureName, out var entry)) return null;
+        return entry.TryGetValue(name, out var localized) ? localized : null;
+    }
+}
+```
+Use it:
+```CSharp
+// Change settings for your provider
+Smart.Default.Settings.Localization.LocalizationProvider = new DictLocalizationProvider();
+// Add the formatter
+Smart.Default.AddExtensions(new LocalizationFormatter());
+
+Smart.Format("{:L(en):COUNTRY} * {:L(fr):COUNTRY} * {:L(es):COUNTRY}");
+// Output: "country * pays * país"
+```
