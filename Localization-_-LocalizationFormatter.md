@@ -63,17 +63,17 @@ Smart.Format("{0:plural:{:L(en):{} item}|{:L(en):{} items}}", 0);
 // outputs for English: 0 items
 
 Smart.Format("{0:plural:{:L(fr):{} item}|{:L(fr):{} items}}", 0);
-// outputs for French: 0 élément
+// outputs for French: 0 Ã©lÃ©ment
 
 Smart.Format("{0:plural:{:L(fr):{} item}|{:L(fr):{} items}}", 200);
-// outputs for French: 200 éléments
+// outputs for French: 200 Ã©lÃ©ments
 ```
 
 ### Use a Custom `ILocalizationProvider`
 
 Create your custom `ILocalizationProvider` implementation:
 ```CSharp
-private class DictLocalizationProvider : ILocalizationProvider
+public class DictLocalizationProvider : ILocalizationProvider
 {
     private readonly Dictionary<string, Dictionary<string, string>> _translations;
 
@@ -82,7 +82,7 @@ private class DictLocalizationProvider : ILocalizationProvider
         _translations = new Dictionary<string, Dictionary<string, string>> {
             { "en", new Dictionary<string, string> { { "COUNTRY", "country" } } },
             { "fr", new Dictionary<string, string> { { "COUNTRY", "pays" } } },
-            { "es", new Dictionary<string, string> { { "COUNTRY", "país" } } }
+            { "es", new Dictionary<string, string> { { "COUNTRY", "paÃ­s" } } }
         };
     }
 
@@ -116,5 +116,5 @@ Smart.Default.Settings.Localization.LocalizationProvider = new DictLocalizationP
 Smart.Default.AddExtensions(new LocalizationFormatter());
 
 Smart.Format("{:L(en):COUNTRY} * {:L(fr):COUNTRY} * {:L(es):COUNTRY}");
-// Output: "country * pays * país"
+// Output: "country * pays * paÃ­s"
 ```
