@@ -188,3 +188,8 @@ Reasoning: The distinction was necessary because of syntax conflicts between Sma
    * `DefaultFormatter` is the only formatter which will be invoked. 
    * `null` will be output as `string.Empty`.
 
+## 6. Integrate *SmartFormat* into a Custom Installer
+
+In *SmartFormat* v2, the only assembly to include was `SmartFormat.DLL`.
+
+In *SmartFormat* v3, include at least `SmartFormat.DLL` **and** `SmartFormat.Zstring.DLL`, along with assemblies from other required *SmartFormat* NuGet packages.
