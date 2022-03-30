@@ -17,6 +17,9 @@ The `ListFormatter` implements `ISource` **and** `IFormatter`.
 **Note**: The spacers may also in include character literals. So e.g. instead of a comma you could also use \n for listing each item on a new line.
 
 ### Configuration:
+> `string Name`: default is `list`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `'|'`
 
 The character used to split the option text literals

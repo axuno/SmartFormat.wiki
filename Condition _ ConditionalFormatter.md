@@ -15,6 +15,9 @@ The behavior of `ConditionalFormatter` varies depending on the data type of the 
 The number of *outputs* including *default* must always have **at least 2 choices**.
 
 ### Configuration:
+> `string Name`: default is `cond`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `'|'`
 
 

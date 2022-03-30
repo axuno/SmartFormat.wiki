@@ -11,6 +11,9 @@ The `NullFormatter` outputs a custom string literal, if a variable is `null`, el
 * *output-not-null*: A text literal or a nested placeholder.
 
 ### Configuration:
+> `string Name`: default is `isnull`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `'|'`<br/>
 > The split character for the 2 output options
 

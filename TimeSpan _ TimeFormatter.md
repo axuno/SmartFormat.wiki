@@ -22,6 +22,9 @@ With the language as a format option:<br/>
 
 
 ### Configuration:
+> `string Name`: default is `time`<br/>
+> The name to use a *named formatter*
+>
 > **DefaultFormatOptions:** default is `TimeSpanUtility.DefaultFormatOptions`<br/>
 > which is<br/>
 > `TimeSpanFormatOptions.AbbreviateOff

@@ -16,6 +16,9 @@ The `SubStringFormatter` lets you output part of an input string.
 
 
 ### Configuration:
+> `string Name`: default is `substr`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `','`
 >
 > `string NullDisplayString`:<br/>

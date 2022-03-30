@@ -14,6 +14,9 @@ The `ChooseFormatter` searches a value in a list of options, and outputs the cor
 * Comparing `bool` and `null` objects is **not** case-sensitive
 
 ### Configuration:
+> `string Name`: default is `choose`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `'|'`
 > 
 > `CaseSensitivityType CaseSensitivity` for choices: default is `SmartSettings.CaseSensitivity`, unless overwritten

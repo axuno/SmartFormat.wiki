@@ -7,6 +7,9 @@ The `IsMatchFormatter` lets you evaluate a `RegEx` regular expression to control
 *RegExpression: Special characters like `(){}:\` must be escaped with `\` for *SmartFormat*.
 
 ### Configuration:
+> `string Name`: default is `ismatch`<br/>
+> The name to use a *named formatter*
+>
 > `char SplitChar`: default is `'|'`
 > 
 > `RegexOptions RegexOptions`: default is `RegexOption.None`<br/>

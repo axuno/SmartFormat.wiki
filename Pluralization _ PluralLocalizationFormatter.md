@@ -22,6 +22,9 @@ The `PluralFormatter` uses language-specific pluralization rules to choose diffe
       c) The `CultureInfo.CurrentUICulture`<br/>
 
 ### Configuration:
+> `string Name`: default is `plural`<br/>
+> The name to use a *named formatter*
+> 
 > `char SplitChar`: default is `'|'`
 
 

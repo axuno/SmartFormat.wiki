@@ -17,7 +17,9 @@ In particular, it is required for
 
 
 ### Configuration:
-> none
+> `string Name`: default is `d`<br/>
+> The name to use a *named formatter*
+>
 
 
 ### Examples

@@ -14,6 +14,10 @@ The `LocalizationFormatter` localizes *literals* and *placeholders*.
 |--------|-----------|--------|----------|
 | Any value | "L" | *language code* | the nested placeholder |
 
+### Configuration:
+> `string Name`: default is `L`<br/>
+> The name to use a *named formatter*
+
 ### Configuration in `SmartSettings.Localization`
 > `ILocalizationProvider? LocalizationProvider`: default is `null`. <br/>
 > Can be set to the standard `LocalizationProvider`, which handles `resx` resource files.

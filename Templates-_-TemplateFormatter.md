@@ -13,6 +13,9 @@ or
 | Any value  | "t" | name of the template to use | 
 
 ### Configuration:
+> `string Name`: default is `t`<br/>
+> The name to use a *named formatter*
+>
 > `void Register(string templateName, string template)`: Register a template with its name
 > 
 > `public bool Remove(string templateName)`: Remove a template by its name
