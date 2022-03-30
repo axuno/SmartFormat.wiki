@@ -33,6 +33,7 @@ The `PluralFormatter` uses language-specific pluralization rules to choose diffe
 #### Simple Singular/Plural
 
 ```Csharp
+var number = 1; // or: 2
 Smart.Format("There {0:plural:is 1 item|are {} items}.", number);
 // outputs "There is 1 item." or "There are 2 items."
 ```
