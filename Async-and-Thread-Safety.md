@@ -2,7 +2,7 @@
 
 `SmartFormatter`s and `Parser`s require one instance per thread.
 
-## Multi-Threading 
+## Multi-Threading, `async` context
     
 When instantiating `SmartFormatter`s from different threads, `SmartSettings.IsThreadSafeMode=true` **must** be set, so that thread-safe containers are used. This brings an inherent performance penalty.
 
