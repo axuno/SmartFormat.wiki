@@ -48,6 +48,10 @@ ii. Formatter extensions:
 > 
 > Note that only extensions marked (✔️) are included when calling `Smart.CreateDefaultFormatter(...)` and also when using `Smart.Format(...)`. These default extensions differ from previously included extensions.
 
+> **Coming from an old *SmartFormat* version?**
+> 
+> In this case, please have in mind, that *SmartFormat* today has `Smart.Default.Settings.CaseSensitivity = CaseSensitivityType.CaseSensitive`. Also, parsing and formatting errors will throw by default. This can be modified in `Settings`.
+
 Some extensions (like `PersistentVariablesSource` and `TemplateFormatter`) require configuration to be useful.
 
 
