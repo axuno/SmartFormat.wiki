@@ -66,9 +66,30 @@ Smart.Format("{0:choose(NULL): N/A|{}}", default(object));
 
 #### Nested placeholder in output
 
+##### Output value if not null
+
 ```CSharp
 Smart.Format("{0:choose(null): N/A|{}}", 1234);
 // outputs: "1234"
+```
+
+##### Output can use a `ListFormatter`
+
+```CSharp
+var input = null;
+
+var arg = new {
+    Input = input,
+    Examples = new[] { "good", "bad" }
+};
+
+Smart.Format("{Input:choose(null|):Must be a word like {Examples:list:'{}'|, }|'' is not a word|{}}", arg);
+
+// Outputs, depending on input variable:
+null   => "Must be a word like 'good', 'bad'"
+""     => "'' is not a word"
+"good" => "good"
+"bad"  => "bad"
 ```
 
 #### Change Configuration
