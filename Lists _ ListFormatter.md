@@ -14,7 +14,11 @@ The `ListFormatter` implements `ISource` **and** `IFormatter`.
 * **spacer** will be added after each item except the last
 * *finalSpacer* if supplied, will replace the very final **spacer**
 
-**Note**: The spacers may also in include character literals. So e.g. instead of a comma you could also use \n for listing each item on a new line.
+*spacer* and *finalSpacer* may contain `Placeholders`
+
+**Note**: 
+* The spacers may also in include character literals. So e.g. instead of a comma you could also use \n for listing each item on a new line.
+* *spacer* and *finalSpacer* may contain `Placeholders`
 
 ### Configuration:
 > `string Name`: default is `list`<br/>
@@ -98,4 +102,17 @@ Smart.Default.GetFormatterExtension<ListFormatter>()!.SplitChar = ',';
 var items = new[] { "one", "two", "three" };
 Smart.Format("{0:list:{},|,|}", (IList) items);
 // outputs: "one|two|three"
+```
+
+#### Spacers with `Placeholders`
+
+```CSharp
+var args = new {
+    Names = new[] { "John", "Mary", "Amy" },
+    IsAnd = true, // true or false
+    Split = ", "  // comma and space as list separator
+};
+_ = Smart.Format("{Names:list:{}|{Split}| {IsAnd:and|nor} }", args);
+// Output for "IsAnd=true":  "John, Mary and Amy"
+// Output for "IsAnd=false": "John, Mary nor Amy"
 ```
