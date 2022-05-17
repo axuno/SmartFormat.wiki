@@ -32,7 +32,7 @@ sf.Settings.CaseSensitivity = CaseSensitivityType.CaseInsensitive;
 
 **`SmartSettings`** have the following, most important `public` members. Mostly, the names are self-explanatory.
 
-* `bool IsThreadSafeMode`. Default: `false`
+* `bool IsThreadSafeMode`. Default: `true`
 * `bool StringFormatCompatibility`. Default: `false`
 * `CaseSensitivityType CaseSensitivity`. Default: `CaseSensitive`
 * **`ParserSettings Parser`**

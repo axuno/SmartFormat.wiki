@@ -19,7 +19,7 @@ Besides throwing and ```catch```ing exceptions it is possible, to trace any form
 You can subscribe to the `SmartFormatter.OnFormattingFailure` and `Parser.OnParsingFailure` events:
 
 ```CSharp
-// Smart.Default returns a SmartFormatter
+// Smart.Default returns a thread-static SmartFormatter
 var badPlaceholders = new HashSet<string>();
 Smart.Default.OnFormattingFailure += (sender, args) => { badPlaceholders.Add(args.Placeholder); };
 

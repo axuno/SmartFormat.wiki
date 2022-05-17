@@ -4,12 +4,10 @@
 
 ## Multi-Threading, `async` context
     
-When instantiating `SmartFormatter`s from different threads, `SmartSettings.IsThreadSafeMode=true` **must** be set, so that thread-safe containers are used. This brings an inherent performance penalty.
+When instantiating `SmartFormatter`s from different threads, `SmartSettings.IsThreadSafeMode=true` **must** be set (which is the default since *v3.1.0*), so that thread-safe containers are used. This brings an inherent performance penalty.
 
-**Note:** The simplified `Smart.Format(...)` API overloads use a static `SmartFormatter` instance which is **not** thread-safe. Call `Smart.CreateDefaultSmartFormat()` to create a `SmartFormatter` with defaults.
+**Note:** Static `Smart` methods like **Smart.Format(*format*, *args*)** can be called in an `async` / multi-threaded context since *v3.1.0*.
 
 ## Single-Threading 
 
 When instantiating `SmartFormatter`s from a single thread, `SmartSettings.IsThreadSafeMode=false` **should** be set for avoiding the multithreading overhead and thus for best performance. This is the default.
-
-The static `Smart.Format(...)` API overloads are allowed here.
