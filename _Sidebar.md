@@ -1,4 +1,4 @@
-#### ![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png) 3.0
+#### ![SmartFormat](https://raw.githubusercontent.com/scottrippey/SmartFormat.NET/main/SmartFormat_64x64.png) 3.1
 
 ## [[Home]]
 
