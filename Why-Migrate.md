@@ -86,7 +86,7 @@ Extended `CommonLanguagesTimeTextInfo`, which now includes French, Spanish, Port
 
 #### `SubStringFormatter`
 
-The formatter now accecpts a format argument with a nested `Placeholder` that lets you format the result of the sub-string operation.
+The formatter now accepts a format argument with a nested `Placeholder` that lets you format the result of the sub-string operation.
 
 Example: Convert the sub-string to lower-case:
 ```CSharp
@@ -122,4 +122,4 @@ In the context of Nullable Notation, the `NullFormatter` has been added. It outp
 
   * Added `LocalizationFormatter` to localize literals and placeholders
 
-  * Added `ILocalizationProvider` and a standard implemention as `LocalizationProvider`, which handles `resx` resource files. A fallback culture can be set. `LocalizationProvider` can search an unlimited number of defined resoures.
+  * Added `ILocalizationProvider` and a standard implementation as `LocalizationProvider`, which handles `resx` resource files. A fallback culture can be set. `LocalizationProvider` can search an unlimited number of defined resources.
