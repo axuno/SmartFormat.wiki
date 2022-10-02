@@ -64,6 +64,17 @@ Smart.Format("{0:choose(NULL): N/A|{}}", default(object));
 // both outputs: "N/A"
 ```
 
+#### string: null or empty or value
+
+```CSharp
+Smart.Format("{0:choose(null|):null|empty|{}}", default(string?))) 
+// outputs: "null"
+Smart.Format("{0:choose(null|):null|empty|{}}", ""))
+// outputs: "empty"
+Smart.Format("{0:choose(null|):null|empty|{}}", "something else")) 
+// "something else"
+```
+
 #### Nested placeholder in output
 
 ##### Output value if not null

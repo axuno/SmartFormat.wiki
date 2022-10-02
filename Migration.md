@@ -114,6 +114,7 @@ e) `TimeFormatter`, `PluralLocalizationFormatter`, `LocalizationFormatter`: Cult
    * Get the culture from the `FormattingInfo.FormatterOptions`, e.g. `Smart.Format("{0:time(en):noless})`, where "(en)" is the culture option.<br/>
    * Get the culture from the `IFormatProvider` argument (which may be a `CultureInfo`) to `SmartFormatter.Format(IFormatProvider, string, object?[])`<br/>
    * The `CultureInfo.CurrentUICulture`
+   * `PluralLocalizationFormatter`: Note, that depending on the locale, expected arguments may be 2 or 3.
 
 e) `IFormatters` all have only parameterless constructors. (For any initialization they're implementing the `IIntializer` interface.)
 

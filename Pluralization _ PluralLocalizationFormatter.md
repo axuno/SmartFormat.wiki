@@ -40,13 +40,15 @@ Smart.Format("There {0:plural:is 1 item|are {} items}.", number);
 
 #### Zero/One/Many
 
+Note: Depending on the locale, expected arguments may be 2 or 3.
+
 ```Csharp
-// In English
+// In English - 2 arguments are required
 Smart.Format("{0:plural(en):zero|one|many}", number);
 // outputs by number:
 // 0 => "zero", 1 => "one", 5 => "many"
 
-// In Polish
+// In Polish - 3 arguments are expected
 Smart.Format("{0:plural(pl):miesiąc|miesiące|miesięcy}", number);
 // outputs by number:
 // 0 => "miesięcy", 1 => "miesiąc", 5 => "miesięcy"
