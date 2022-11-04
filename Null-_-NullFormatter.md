@@ -23,7 +23,7 @@ The `NullFormatter` outputs a custom string literal, if a variable is `null`, el
 #### Only output if null
 
 ```CSharp
-Smart.Format("{0:isnull|N/A}", default(object));
+Smart.Format("{0:isnull:N/A}", default(object));
 // outputs: "N/A"
 ```
 
@@ -31,7 +31,7 @@ Smart.Format("{0:isnull|N/A}", default(object));
 
 ```CSharp
 int? arg = null;
-Smart.Format("{0:isnull|N/A|Value is {:000}}", arg);
+Smart.Format("{0:isnull:N/A|Value is {:000}}", arg);
 // outputs depending on arg:
 arg == null: "N/A"
 arg == 12:   "Value is 012"
