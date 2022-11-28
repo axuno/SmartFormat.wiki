@@ -38,7 +38,7 @@ Smart.Format("There are {Item,7:default:000} items", data);
 * *Align* is `7`, which causes the output to be padded with 4 extra `FormatterSettings.AlignmentFillCharacter`s, which defaults to blank.
 * *Formatter Name* is `"default"`, which explicitly uses the `DefaultFormatter`.  If omitted, a matching formatter flagged with `CanAutoDetect=true` will be chosen implicitly.
 * *Item Format* is `"000"`, which causes the number `9` to be padded with zeros. Note that there is a distinction between the entire *Format String* and the *Placeholder*'s *Item Format*.
-* *Options* are used as arguments to a format extension.  *options* may be surrounded by paranthesis or by colons. See the example below.
+* *Options* are used as arguments to a format extension.  *options* **must** be surrounded by paranthesis. See the example below.
 
 ### Examples
 It's as simple as:
@@ -53,12 +53,10 @@ Smart.Format("{h} {w}", new{ h = "Hello", w = "World" })
 Smart.Format("{0.ToUpper} {1.ToLower}", "Hello", "World") 
 // outputs "HELLO world"
 ```
-Using *options* with and without paranthesis as arguments to the `PluralLocalizationFormatter`:
+Using *options* for the `PluralLocalizationFormatter`:
 ```Csharp
 Smart.Format("{0:plural(en):zero|one|many}", 1);
-// same as:
-Smart.Format("{0:plural:en:zero|one|many}", 1);
-// outputs "one"
+// outputs "one" for the English language option
 ```
 
 ## Output a List Element
