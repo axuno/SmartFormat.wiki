@@ -16,8 +16,8 @@ where `ToUpper` is a parameterless method.
 var person = new 
   {
     FirstName = "John", 
-    LastName = "Long"}, 
-    Address = new {City = "London"
+    LastName = "Long", 
+    Address = new { City = "London" }
   }
 ```
 In *SmartFormat*, you can use nesting to avoid repetition, such as:
