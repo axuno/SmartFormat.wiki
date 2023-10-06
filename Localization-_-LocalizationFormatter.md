@@ -57,6 +57,11 @@ Smart.Format("{0} {1:L(en):has {:#,#} inhabitants}", "X-City", 8900000);
 Smart.Format("{0} {1:L(es):has {:#,#} inhabitants}", "X-City", 8900000);
 // outputs: "X-City tiene 8.900.000 habitantes"
 ```
+#### The string to localize may contain nested placeholders
+Nested formats are also supported. This is useful, if the string to localize contains a placeholder instead of pure text.
+
+**Example**: If the format is `"{:L(fr):{ProductType}}"`, the `ProductType` placeholder will be replaced with the variable content "pen". "pen" will in turn be localiced to "bic" for the `FR` locale.
+
 #### Use Localization together with other formatters
 By example of *pluralization*
 ```CSharp

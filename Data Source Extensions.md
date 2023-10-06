@@ -104,11 +104,13 @@ Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" }
 
 | Criteria  | Details    |
 | ----------| :--------- |
-| Data type | `Dictionary<string, object>`, `dynamic`      |
+| Data types | `IDictionary`, `IDictionary<string, object>`, `IReadOnlyDictionary`, `dynamic`      |
 | Looks for | Dictionary key names, dynamic property names |
 | Example   | `Smart.Format("{Key}", new Dictionary<string, object>(){ { "Key", 999 } } )`<br/>`Smart.Format("{Key}", (dynamic)(new { Key = 999 }))` |
 
 Dictionaries may be nested.
+
+For classes that only implement the generic `IReadOnlyDictionary` interface, property `DictionarySource.IsIReadOnlyDictionarySupported` must be set to `true`. Although caching is used, this is still slower than the other types.
 
 
 ## KeyValuePairSource
