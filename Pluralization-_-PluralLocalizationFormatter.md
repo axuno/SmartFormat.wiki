@@ -1,5 +1,7 @@
 The `PluralFormatter` uses language-specific pluralization rules to choose different text for **singular** and **plural** forms.  Some languages can have as many as 5 different forms.
 
+The rules used in `PluralFormatter` are inferred from the [Langue Plural Rules published on unicode.org](https://www.unicode.org/cldr/charts/44/supplemental/language_plural_rules.html).
+
 ### Syntax Details
 > { **Number** *: plural(lang)* : **singular** | **plural** *| more...* }
 
