@@ -13,17 +13,20 @@ where `ToUpper` is a parameterless method.
 ## Nesting
 
 ```CSharp 
-var person = new 
-  {
-    FirstName = "John", 
-    LastName = "Long", 
-    Address = new { City = "London" }
-  }
+var person = new
+{
+    Person = new
+    {
+        FirstName = "John",
+        LastName = "Long",
+        Address = new { City = "London" }
+    }
+};
 ```
 In *SmartFormat*, you can use nesting to avoid repetition, such as:
 
 ```Csharp
-Smart.Format("{Person:{Address:City: {City}, Name: {FirstName}}}", person)
+Smart.Format("City: {Person:{Address:{City}}, Name: {FirstName}}", person);
 // Outputs: "City: London, Name: John"
 ```
 
@@ -31,10 +34,12 @@ Nesting is often used with conditionals, plurals, and lists:
 
 ```CSharp
 var data = new 
-  {
-     People = new List<object> 
-       {new {Name = "Name 1", Age = 20}}
-  };
+{
+    People = new List<object> 
+    {
+        new {Name = "Name 1", Age = 20}
+    }
+};
 Smart.Format("There {People.Count:is a person.|are {} people.}", data);
 // Outputs: "There is a person."
 
