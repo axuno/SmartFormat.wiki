@@ -70,9 +70,9 @@ or
 Example:
 
 ```Csharp
-var data = new {Numbers = new List<int>{0,1,2,3};
-Smart.Format("Numbers[1]", data);
-Smart.Format("Numbers.1", data);
+var data = new {Numbers = new List<int>{0,1,2,3}};
+Smart.Format("{Numbers[1]}", data);
+Smart.Format("{Numbers.1}", data);
 // both output "1"
 ```
 
