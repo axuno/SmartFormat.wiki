@@ -70,3 +70,37 @@ var custom = new CustomPluralRuleProvider(PluralRules.GetPluralRule("fr"));
 Smart.Format(custom, "{0:plural:une personne|deux personnes|plusieurs personnes|beaucoup de personnes}", 99);
 // Outputs: "beaucoup de personnes"
 ```
+
+#### Modify a `PluralRuleDelegate` for a specific language globally
+
+`Dictionary<string, PluralRuleDelegate> PluralRule.IsoLangToDelegate` holds `delegate`s with the pluralization rule per language. Changing a value of this dictionary will change the pluralization rules globally. This is not recommended, but possible. 
+
+After a change calling `PluralRules.RestoreDefault()` will restore the default rules.
+
+```Csharp
+// Note: This test changes a default rule delegate *globally*.
+//       It is not recommended, but possible.
+PluralRules.IsoLangToDelegate["en"] = (value, wordsCount) =>
+{
+    if (wordsCount != 6) return -1;
+
+    return value switch
+    {
+        <= 0 => 0,
+        > 0 and < 2 => 1,
+        >= 2 and < 3 => 2,
+        > 2 and < 10 => 3,
+        >= 10 and < 20 => 4,
+        >= 20 => 5
+    };
+};
+
+var ciEnglish = CultureInfo.GetCultureInfo("en");
+var count = 6;
+
+Smart.Format(ciEnglish, "{0:plural:nobody|{} person|{} people|a couple of people|many people|a lot of people}", count);
+// Outputs: "a lot of people" for count == 6, "nobody" for count == 0
+
+// Restore default rule delegates:
+PluralRules.RestoreDefault();
+```
