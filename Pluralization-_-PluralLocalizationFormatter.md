@@ -78,7 +78,7 @@ Smart.Format(custom, "{0:plural:une personne|deux personnes|plusieurs personnes|
 After a change calling `PluralRules.RestoreDefault()` will restore the default rules.
 
 ```Csharp
-// Note: This test changes a default rule delegate *globally*.
+// Note: This example changes a default rule delegate *globally*.
 //       It is not recommended, but possible.
 PluralRules.IsoLangToDelegate["en"] = (value, wordsCount) =>
 {
