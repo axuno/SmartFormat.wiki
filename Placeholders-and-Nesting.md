@@ -10,6 +10,19 @@ In fact, *SmartFormat* supports several kinds of expressions (parameterless meth
 `Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)`  
 where `ToUpper` is a parameterless method.
 
+## The Special \{\} Placeholder
+
+The `{}` placeholder is a special placeholder that refers to the current scope. It is often used with conditionals, plurals, and lists, but can also be used to access the current scope directly. Read more about this in the [Nesting](#nesting) section.
+
+```CSharp
+var data = new { City = new { Region = "river side"}};
+// Instead of writing:
+var result = Smart.Format("The city region is {City.Region}.", data);
+// You can also use a nested Placeholder
+// which gets the scope of the parent Placeholder:
+result = Smart.Format("{City.Region:The city region is {}.}", data);
+```
+
 ## Nesting
 
 ```CSharp 
