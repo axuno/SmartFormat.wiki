@@ -1,13 +1,25 @@
-## Named placeholders
+## Indexed placeholders
 
 *string.Format* references all args by index:  
-`string.Format("{0} {1}", person.FirstName, person.LastName)`  
+```CSharp
+string.Format("{0} {1}", person.FirstName, person.LastName)
+```
+*SmartFormat* can do very the same:
+```CSharp
+Smart.Format("{0} {1}", person.FirstName, person.LastName)
+```
 
-*SmartFormat* takes this a step further, and lets you use named placeholders instead:  
-`Smart.Format("{FirstName} {LastName}", person)`  
+## Named placeholders
 
-In fact, *SmartFormat* supports several kinds of expressions (parameterless methods): 
-`Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)`  
+*SmartFormat* takes indexed placeholders a step further, and lets you use named placeholders instead:  
+```CSharp
+Smart.Format("{FirstName} {LastName}", person)
+```
+
+In fact, *SmartFormat* even supports several kinds of expressions (parameterless methods) to be used in placeholders:
+```CSharp
+Smart.Format("{FirstName.ToUpper} {LastName.ToLower}", person)
+```
 where `ToUpper` is a parameterless method.
 
 ## The Special \{\} Placeholder
