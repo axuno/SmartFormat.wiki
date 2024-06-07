@@ -24,7 +24,7 @@ where `ToUpper` is a parameterless method.
 
 ## The Special \{\} Placeholder
 
-The `{}` placeholder is a special placeholder that refers to the current scope. It is often used with conditionals, plurals, and lists, but can also be used to access the current scope directly. Read more about this in the [Nesting](#nesting) section.
+The `{}` placeholder is a special placeholder that refers to the current scope. It is often used with conditionals, plurals, and lists, but can also be used to access the current scope directly. Read more about this in the [Nesting](#nesting) section. 
 
 ```CSharp
 var data = new { City = new { Region = "river side"}};
