@@ -35,6 +35,9 @@ If no matching data can be found  for a `Placeholder` across all `ISource`s, a `
 
 After the selector was successfully evaluated, `IFormatter`(s) will be invoked.
 
+For `SmartSettings.CaseSensitivity == CaseSensitivityType.CaseInsensitive`, and multiple members share the same name but differ in case, the first encountered member will be selected.
+
+
 ## Overview
 
   * [`DefaultSource`](#defaultsource)
@@ -100,6 +103,11 @@ Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" }
 | Example   | `Smart.Format("{Item}", new { Item = 999 })` |
 | Remarks   | Uses caching for accessing object members for best performance. |
 
+The cache is `static` and shared among all instances of `ReflectionSource`.
+
+By default, the cache is enabled. To disable the cache, set `ReflectionSource.IsTypeCacheEnabled` to `false`. The size of the cache can be set with `ReflectionSource.MaxCacheSize`; defaults to `ReflectionSource.DefaultCacheSize`. When the cache exceeds the maximum size limit, it removes the oldest entry first, adhering to a First-In-First-Out (FIFO) strategy.
+
+
 ## DictionarySource
 
 | Criteria  | Details    |
@@ -110,7 +118,7 @@ Smart.Format("{0:list:{}|, |, and }", new List<string> { "one", "two", "three" }
 
 Dictionaries may be nested.
 
-For classes that only implement the generic `IReadOnlyDictionary` interface, property `DictionarySource.IsIReadOnlyDictionarySupported` must be set to `true`. Although caching is used, this is still slower than the other types.
+For classes that only implement the generic `IReadOnlyDictionary` interface, property `DictionarySource.IsIReadOnlyDictionarySupported` must be set to `true`. Although caching (for the current instance) is used, this is still slower than the other types.
 
 
 ## KeyValuePairSource
