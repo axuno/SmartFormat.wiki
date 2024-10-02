@@ -7,20 +7,24 @@ While processing pure HTML works absolutely fine, the result becomes unpredictab
 
 The reason is obvious: *SmartFormat* uses braces to identify `Placeholder`s, which are at the same time part of the CSS/JavaScript notation.
 
+> **Important**:
+>
+> Whenever you are dealing with HTML, CSS, or JavaScript, it is highly recommended to sanitize the content and check for malicious code before processing it with *SmartFormat*, especially when the content is user input or third-party content.
+
 ## Solutions
 
 ### 1. Modify `SmartSettings`
 
 In v2, you **could** get the desired results, when setting `Settings.ParseErrorAction = ErrorAction.MaintainTokens`. This may still help with v3.
 
-#### New in v3:
+#### Recommended in v3:
 
-We introduced an experimental `bool ParserSettings.ParseInputAsHtml`.
+We introduced `bool ParserSettings.ParseInputAsHtml`.
 The default is `false`.
 
-If `true`, the`Parser` will parse all content inside &lt;script&gt; and &lt;style&gt; tags as `LiteralText`. All other places may still contain `Placeholder`s.
+If `true`, the`Parser` will parse all content inside &lt;script&gt; and &lt;style&gt; tags as `LiteralText`. `LiteralText` does not parse `Placeholder`s. All other places may still contain `Placeholder`s.
 
-This is because &lt;script&gt; and &lt;style&gt; tags may contain curly or square braces, that interfere with the *SmartFormat* {`Placeholder`}.
+This is because &lt;script&gt; and &lt;style&gt; tags may contain curly or square braces, that interfere with the *SmartFormat* {`Placeholder`} syntax.
 
 Best results can only be expected with clean HTML: balanced opening and closing tags, single and double quotes. Also, do not use angle brackets, single and double quotes in script or style comments.
 
@@ -29,6 +33,7 @@ Best results can only be expected with clean HTML: balanced opening and closing 
 *SmartFormat* is not a fully-fledged HTML parser. If this is required, use [AngleSharp](https://anglesharp.github.io/) or [HtmlAgilityPack](https://html-agility-pack.net/).
 
 Therefore, it is **strongly recommended to pre-process HTML with CSS/JavaScript** using the [`AngleSharp`](https://anglesharp.github.io/) library.
+
 The following sample shows that only three extra lines of code will help.
 
 Note: The example assumes, that CSS/JavaScript is located outside the `<body>`tag.
