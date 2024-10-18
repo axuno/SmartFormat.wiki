@@ -38,7 +38,7 @@ The culture-specific results shown here are included in embedded resource files,
 // are entries in the resource file
 
 // culture supplied as a format option
-Smart.Format(culture, "{:L(es):WeTranslateText}");
+Smart.Format("{:L(es):WeTranslateText}");
 
 // culture supplied as an argument to the formatter
 var culture = CultureInfo.GetCultureInfo("es");
