@@ -22,7 +22,7 @@ In v2, you **could** get the desired results, when setting `Settings.ParseErrorA
 We introduced `bool ParserSettings.ParseInputAsHtml`.
 The default is `false`.
 
-If `true`, the`Parser` will parse all content inside &lt;script&gt; and &lt;style&gt; tags as `LiteralText`. `LiteralText` does not parse `Placeholder`s. All other places may still contain `Placeholder`s.
+If `true`, the`Parser` will parse all content inside &lt;script&gt; and &lt;style&gt; tags as `LiteralText`. `LiteralText` does not parse `Placeholder`s. All other places may still contain `Placeholder`s. Note: the **script** and **style** tags **must not** contain whitespace. `< script >` or alike will not work.
 
 This is because &lt;script&gt; and &lt;style&gt; tags may contain curly or square braces, that interfere with the *SmartFormat* {`Placeholder`} syntax.
 
