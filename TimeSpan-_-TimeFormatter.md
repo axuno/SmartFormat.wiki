@@ -27,11 +27,11 @@ With the language as a format option:<br/>
 >
 > **DefaultFormatOptions:** default is `TimeSpanUtility.DefaultFormatOptions`<br/>
 > which is<br/>
-> `TimeSpanFormatOptions.AbbreviateOff
-                | TimeSpanFormatOptions.LessThan
-                | TimeSpanFormatOptions.TruncateAuto
-                | TimeSpanFormatOptions.RangeSeconds
-                | TimeSpanFormatOptions.RangeDays`
+> <pre>TimeSpanFormatOptions.AbbreviateOff
+>                | TimeSpanFormatOptions.LessThan
+>                | TimeSpanFormatOptions.TruncateAuto
+>                | TimeSpanFormatOptions.RangeSeconds
+>                | TimeSpanFormatOptions.RangeDays</pre>
 >
 > **FallbackLanguage:** default is "en"<br/>
 > Fallback language that is used if no supported language was found.
@@ -65,6 +65,8 @@ Custom languages can easily be added to `CommonLanguagesTimeTextInfo`. Custom la
 
 
 ### Examples
+
+#### TimeSpan
 
 ```CSharp
 var args = new object[] {
@@ -103,6 +105,62 @@ Smart.Format("{2:time(en):days milliseconds fill}", args);
 Smart.Format("{2:time(en):days milliseconds full}", args);
 // Outputs: "0 days 2 hours 0 minutes 2 seconds 0 milliseconds"
 
-Smart.Format( "{3:time(en):abbr}", args);
-// Outputs:  "3d 3s"
+Smart.Format("{3:time(en):abbr}", args);
+// Outputs: "3d 3s"
+```
+
+#### DateTime and DateTimeOffset
+
+Calculates the time span of the given date to the current system date
+
+```csharp
+Smart.Format("{0:time(en):abbr days noless:}", DateTime.UtcNow.AddDays(5);
+// Outputs: "5d"
+
+Smart.Format("{0:time(en):abbr days noless:}", DateTimeOffset.UtcNow.AddDays(1);
+// Outputs: "1d"
+```
+
+#### Format Output with `ListFormatter`
+
+`TimeFormatter` supports nested formats. 
+
+This is ideal to use a custom format for list the time parts,
+and allows for a more fluent and linguistically correct output.
+
+Compare the examples below to the samples without using the `ListFormatter`
+
+```csharp
+var args = new[]
+{
+    TimeSpan.Zero,
+    new(1, 1, 1, 1, 1),
+    new(0, 2, 0, 2, 0),
+    new(3, 0, 0, 3, 0),
+    new(0, 0, 0, 0, 4),
+    new(5, 0, 0, 0, 0)
+};
+
+var ci = CultureInfo.GetCultureInfo("en");
+
+// Register the TimeFormatter extension
+Smart.Default.AddExtensions(new TimeFormatter());
+
+_ = Smart.Format(ci, "{0:time: {:list:|, | and }}", args);
+// Output: "less than 1 second"
+
+_ = Smart.Format(ci, "{1:time: {:list:|, | and }}", args);
+// Output: "1 day, 1 hour, 1 minute and 1 second"
+
+_ = Smart.Format(ci, "{2:time: {:list:|, | and }}", args);
+// Output: "2 hours and 2 seconds"
+
+_ = Smart.Format(ci, "{3:time: {:list:|, | and }}", args);
+// Output: "3 days and 3 seconds"
+
+_ = Smart.Format(ci, "{4:time: {:list:|, | and }}", args);
+// Output: "less than 1 second"
+
+_ = Smart.Format(ci, "{5:time: {:list:|, | and }}", args);
+// Output: "5 days"
 ```
