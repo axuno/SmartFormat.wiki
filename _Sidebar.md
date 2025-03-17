@@ -5,7 +5,7 @@
 ## Getting started
 * [[Installation]]
 * [[Configuration]]
-* [[Async and Thread Safety]]
+* [[Thread Safety]]
 * [[Error Handling and Tracking]]
 * [[Common Pitfalls]]
 
