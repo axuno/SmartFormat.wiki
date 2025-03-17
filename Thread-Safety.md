@@ -4,11 +4,11 @@ Depending on whether `SmartSettings.IsThreadSafeMode` is set to `true` or `false
 
 ## Multi-Threading
     
-When instantiating `SmartFormatter`s from different threads, `SmartSettings.IsThreadSafeMode=true` **must** be set (which is the default since *v3.1.0*), so that thread-safe containers are used. This brings an inherent performance penalty.
+When using a `SmartFormatter` instance from different threads, `SmartSettings.IsThreadSafeMode=true` **must** be set (which is the default since *v3.1.0*), so that thread-safe containers are used. This brings some inherent performance penalty.
 
 Versions **from v3.6.0** onwards have been optimized for multi-threading:
 
-The `SmartFormatter`s `Format` methods are thread-safe. The same is true for `Smart.Default` static `SmartFormatter` instance. Thread-safety is assured as long as no `SmartSettings` or instance properties are changed while using the `SmartFormatter` instance for formatting.
+The `SmartFormatter`s `Format...` methods are thread-safe. The same is true for `Smart.Default` static `SmartFormatter` instance. Thread-safety is assured as long as no `SmartSettings` or instance properties are changed while using the `SmartFormatter` instance for formatting.
 
 The `Parser` method `ParseFormat` is thread-safe, as long as no `ParserSettings` or instance properties are changed while using the `Parser` instance for parsing.
 
