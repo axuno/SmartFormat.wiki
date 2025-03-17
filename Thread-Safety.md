@@ -18,7 +18,7 @@ If custom `ISource` or `IFormatter` implementations are used, they must be threa
 
 **Note:** 
 
-Version **before v3.6.0** were using the `ThreadStatic` attribute for the `SmartFormatter` instance returned by `Smart.Default`. This means, that a new, isolated `SmartFormatter` instance was created for each thread. Any changes to this instance only had effect within the thread (not for all threads).
+Versions **before v3.6.0** were using the `ThreadStatic` attribute for the `SmartFormatter` instance returned by `Smart.Default`. This means, that a new, isolated `SmartFormatter` instance was created for each thread. Any changes to this instance only had effect within the thread (not for all threads).
 
 ## Single-Threading 
 
