@@ -22,4 +22,4 @@ Versions **before v3.6.0** were using the `ThreadStatic` attribute for the `Smar
 
 ## Single-Threading 
 
-When instantiating `SmartFormatter`s from a single thread, `SmartSettings.IsThreadSafeMode=false` **should** be set for avoiding the multithreading overhead and thus for best performance. The default, however, is `SmartSettings.IsThreadSafeMode=true`
+When instantiating `SmartFormatter`s from a single thread, `SmartSettings.IsThreadSafeMode=false` **should** be set for avoiding the multi-threading overhead and thus for best performance. The default, however, is `SmartSettings.IsThreadSafeMode=true`
