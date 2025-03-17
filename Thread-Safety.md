@@ -1,4 +1,6 @@
-*SmartFormat* makes heavy use of caching and object pooling for expensive operations, which both require `static` containers.
+## Preface
+
+*SmartFormat* makes heavy use of caching and object pooling for expensive operations, which both use `static` containers for best efficiency. That means, that these containers are shared between all instances of `SmartFormatter`.
 
 Depending on whether `SmartSettings.IsThreadSafeMode` is set to `true` or `false`, different containers are used. Containers that are not thread-safe are faster, but can only be used in a single-threaded context.
 
