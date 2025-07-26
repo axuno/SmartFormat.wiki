@@ -75,7 +75,7 @@ In the example above you'll notice the empty placeholder `{}`. It uses the scope
 
 ### Nested Scope
 
-Let's take a closer look at Nested Placeholder example:
+Let's take a closer look at the Nested Placeholders example:
 
 When using nested placeholders, it is necessary to understand the scope that *SmartFormat* will use. A nested placeholder always starts off with the scope of the item that contains it.
 
@@ -83,7 +83,7 @@ The root scope for the template above is *Person*, meaning that `{Person.Address
 
 Within the nested area, however, the "scope" has changed to `Person.Address`, so nested expressions like `{Street}` are evaluated against `Person.Address`.  
 
-To illustrate this, the following are all equivalent, while the last one ist the shortest form: 
+To illustrate this, the following are all equivalent, while the last one is the shortest form: 
 * `{Person.Name} {Person.Address.City} {Person.Address.Street}`
 * `{Person.Name} {Person.Address:{City} {Street}}`
 * `{Person:{Name} {Address:{City} {Street}}}`
