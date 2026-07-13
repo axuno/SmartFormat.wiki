@@ -4,8 +4,8 @@
 ```c#
 public class HelloFormatter : IFormatter
 {
-	private string[] names = new[] {"hello", "hi"};
-	public string[] Names { get { return names; } set { this.names = value; } }
+	public string Name { get; set; } = "hello";
+	public bool CanAutoDetect {get; set; } = false;
 
 	public bool TryEvaluateFormat(IFormattingInfo formattingInfo)
 	{
@@ -30,7 +30,7 @@ Smart.Default.AddExtensions(new HelloFormatter());
 
 Smart.Format("{value:hello(world):earth}", new { value = true });
 // Outputs: "HELLO world"
-Smart.Format("{value:hi(world):earth}", new { value = false });
+Smart.Format("{value:hello(world):earth}", new { value = false });
 // Outputs: "HELLO earth"
 ```
 
