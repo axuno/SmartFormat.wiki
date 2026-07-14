@@ -5,6 +5,7 @@
 public class HelloFormatter : IFormatter
 {
 	public string Name { get; set; } = "hello";
+	public bool CanAutoDetect { get; set; } = true;
 
 	public bool TryEvaluateFormat(IFormattingInfo formattingInfo)
 	{
